@@ -1,4 +1,4 @@
-# Software and Systems Verification (VIMIMA01) course
+# Lab materials for the SWSV course
 
 Materials for the laboratory exercises:
 
