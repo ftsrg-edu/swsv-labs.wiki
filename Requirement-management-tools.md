@@ -1,0 +1,1 @@
+A gyakorlat második felében egy komplex követelménykezelő eszközt fogunk kipróbálni. A gyakorlaton rendelkezésre álló idő nyilvánvalóan nem elégséges az alkalmazás összes funkciójának kipróbálása, a cél csupán annyi, hogy egy-két alapfunkció megismerésével lássuk, hogy milyen többletet nyújt egy ilyen eszköz a kézi (Word, Excel dokumentumok) követelménykezeléshez képest.
