@@ -28,3 +28,41 @@ To run FindBugs on a project, right-click on the project name in the package or 
 To configure FindBugs, right-click on the project and go to _Properties_ / _FindBugs_. On the top of the window, project specific settings can be enabled. (These settings will be saved in a _.settings_ file, which can be committed into version control systems and therefore, all developers will work with the same settings.) Set the minimum rank to report to 20. Did FindBugs find any additional errors?
 
 The error markers can be removed from the files by right-clicking on the project and selecting _Find Bugs_ / _Clear Bug Markers_.
+
+# SonarQube
+
+## Getting SonarQube
+
+1. Download SonarQube from [here](http://www.sonarqube.org/downloads/).
+1. Extract the downloaded archive file to some location.
+1. In order to do static analysis, SonarQube Scanner also has to be downloaded from [here](http://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner) and extracted to some location.
+
+## Running SonarQube
+
+In order to run static analysis, a configuration file with the name _sonar-project.properties_ and the following content is required in the root directory of the project.
+
+	# Required metadata
+	sonar.projectKey=org.json.simple
+	sonar.projectName=json.simple
+	sonar.projectVersion=1.0
+
+	# Comma-separated paths to directories with sources (required)
+	sonar.sources=src
+
+	# Language
+	sonar.language=java
+
+	# Encoding of the source files
+	sonar.sourceEncoding=UTF-8
+
+1. Go to the folder where SonarQube is extracted and go under _bin_. Select the folder corresponding to your OS and inside that folder and run _sonar.sh_ (Linux / Mac) or _StartSonar.bat_ (Win).
+1. Open a new terminal window and go to the root folder of the project (where _sonar-project.properties_ is located). Run _sonar-scanner_ (Linux) or _sonar_scanner.bat_ from the _bin_ folder of SonarQube Scanner.
+1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to go to the SonarQube dashboard.
+
+## Inspecting the results
+
+Click on the name of the project and inspect the results.
+
+1. On the homepage of the project you can see a summary of the bugs, vulnerabilities, code smells and duplications. Clicking on the numbers take you to the details.
+1. On the _Issues_ page you can see and filter the bugs, vulnerabilities and code smells.
+1. On the _Measures_ page you can see different metrics about the project along with estimated efforts.
