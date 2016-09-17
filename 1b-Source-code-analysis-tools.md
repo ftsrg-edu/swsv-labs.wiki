@@ -12,9 +12,9 @@ We will try out two static analysis tools for verifying source code:
 1. At the top of the window, type _http://findbugs.cs.umd.edu/eclipse/_ into the field _Work with_ and press enter.
 1. In the list select FindBugs and proceed with the installation. Restarting Eclipse will be required at the end.
 
-## Importing the sample project
+## Importing a project
 
-A project called _json.simple_ will serve as our example. Import the project with the following steps.
+A project called _json.simple_ will serve as our example on the seminar but you can also use your own projects. Import the project with the following steps.
 
 1. Go to _File_ / _Import_ and select _General_ / _Existing Projects into Workspace_.
 1. Instead of selecting the root directory, go to the option _Select archive file_ and browse the file. Press _Finish_ to import the project.
@@ -39,7 +39,7 @@ The error markers can be removed from the files by right-clicking on the project
 
 ## Running SonarQube
 
-In order to run static analysis, a configuration file with the name _sonar-project.properties_ and the following content is required in the root directory of the project.
+In order to run static analysis, a configuration file with the name _sonar-project.properties_ is required in the root directory of the project. For the _json.simple_ example, put the following content in the file. If you work on your own project, replace the required fields.
 
 	# Required metadata
 	sonar.projectKey=org.json.simple
