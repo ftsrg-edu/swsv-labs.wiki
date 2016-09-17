@@ -6,7 +6,7 @@ We will try out two static analysis tools for verifying source code:
 
 ## Getting FindBugs
 
-[FindBugs](http://findbugs.sourceforge.net/) can be used from command line and from a graphical user interface as well, but in this seminar we will use the Eclipse plug-in. This requires an [Eclipse](http://www.eclipse.org/) IDE. To install the FindBugs plug-in, do the following steps.
+[FindBugs](http://findbugs.sourceforge.net/) can be used from command line and from a graphical user interface as well, but in this lab we will use the Eclipse plug-in. This requires an [Eclipse](http://www.eclipse.org/) IDE. To install the FindBugs plug-in, do the following steps.
 
 1. Go to _Help_ / _Install New Software..._.
 1. At the top of the window, type _http://findbugs.cs.umd.edu/eclipse/_ into the field _Work with_ and press enter.
@@ -14,7 +14,7 @@ We will try out two static analysis tools for verifying source code:
 
 ## Importing a project
 
-A project called _json.simple_ will serve as our example on the seminar but you can also use your own projects. Import the project with the following steps.
+A project called _json.simple_ will serve as our example on the lab but you can also use your own projects. Import the project with the following steps.
 
 1. Go to _File_ / _Import_ and select _General_ / _Existing Projects into Workspace_.
 1. Instead of selecting the root directory, go to the option _Select archive file_ and browse the file. Press _Finish_ to import the project.
