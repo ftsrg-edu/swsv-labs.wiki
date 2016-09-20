@@ -34,3 +34,5 @@ The ProR editor application is called ReqIF Studio and it can be downloaded from
 1. Requirements can be linked by holding down Ctrl + Shift while dragging one requirement on top of another. Link some requirements together! The _Link_ column shows for each requirement the number of incoming (left side) and outgoing (right side) links.
 1. If you also want to see the requirements linked together, select _Toggle all Links_ from the _Studio_ menu.
 1. Now, the _Description_ of the linked requirements can be seen. If you want to see a different attribute (for example _ID_), go back to the main file and go to _General Configuration_ in the _Studio_ menu. Currently there is a Default Label with _Description_. Double click on this line to edit. Add _ID_ as a label. This way, ProR will use _ID_ as a label if it is not empty, otherwise it will use _Description_.
+
+**Check: create a screenshot of the requirements. The ID column and the link should also be visible.**
