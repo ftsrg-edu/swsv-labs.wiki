@@ -23,9 +23,13 @@ A project called _json.simple_ will serve as our example on the lab but you can 
 
 To run FindBugs on a project, right-click on the project name in the package or project explorer window and select _Find Bugs_ / _Find Bugs_. After the process finished switch to _Find Bugs_ perspective under _Window_ / _Perspective_ / _Open Perspective_ / _Other..._. Inspect the errors along with their description and the code. Are these real errors?
 
+**Check: create a screenshot showing the project structure with the number of bugs next to each file. Pick an interesting error and take a screenshot of that too.**
+
 ## Configuring FindBugs
 
 To configure FindBugs, right-click on the project and go to _Properties_ / _FindBugs_. On the top of the window, project specific settings can be enabled. (These settings will be saved in a _.settings_ file, which can be committed into version control systems and therefore, all developers will work with the same settings.) Set the minimum rank to report to 20. Did FindBugs find any additional errors?
+
+**Check: create a screenshot showing the project structure with the number of bugs next to each file with the new configuration.**
 
 The error markers can be removed from the files by right-clicking on the project and selecting _Find Bugs_ / _Clear Bug Markers_.
 
@@ -66,3 +70,5 @@ Click on the name of the project and inspect the results.
 1. On the homepage of the project you can see a summary of the bugs, vulnerabilities, code smells and duplications. Clicking on the numbers take you to the details.
 1. On the _Issues_ page you can see and filter the bugs, vulnerabilities and code smells.
 1. On the _Measures_ page you can see different metrics about the project along with estimated efforts.
+
+**Check: create a screenshot of the homepage, the issues page and the measures page. Pick an interesting bug and tale a screenshot of that too.**
