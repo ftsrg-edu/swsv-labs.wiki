@@ -14,7 +14,7 @@ We will try out two static analysis tools for verifying source code:
 
 ## Importing a project
 
-A project called _json.simple_ will serve as our example on the lab but you can also use your own projects. Import the project with the following steps.
+A project called [json.simple](https://github.com/fangyidong/json-simple) will serve as our example on the lab but you can also use your own projects. Import the project with the following steps.
 
 1. Go to _File_ / _Import_ and select _General_ / _Existing Projects into Workspace_.
 1. Instead of selecting the root directory, go to the option _Select archive file_ and browse the file. Press _Finish_ to import the project.
