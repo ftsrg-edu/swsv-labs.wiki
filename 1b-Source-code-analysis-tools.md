@@ -31,6 +31,8 @@ Figure 1: FindBugs perspective.
 
 **CHECK: create a screenshot showing the project structure with the number of bugs next to each file.**
 
+See: [Bug Descriptions](http://findbugs.sourceforge.net/bugDescriptions.html) for a list of bugs that can be detected by FindBugs.
+
 ## Configuring FindBugs
 
 To configure FindBugs, right-click on the project and go to _Properties_ / _FindBugs_ (Figure 2). On the top of the window, project specific settings can be enabled. (These settings will be saved in a _.settings_ file, which can be committed into version control systems and therefore, all developers will work with the same settings.) Set the minimum rank to report to 20. Did FindBugs find any additional errors?
