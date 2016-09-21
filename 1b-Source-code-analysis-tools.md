@@ -21,13 +21,21 @@ A project called _json.simple_ will serve as our example on the lab but you can 
 
 ## Running FindBugs
 
-To run FindBugs on a project, right-click on the project name in the package or project explorer window and select _Find Bugs_ / _Find Bugs_. After the process finished switch to _Find Bugs_ perspective under _Window_ / _Perspective_ / _Open Perspective_ / _Other..._. Inspect the errors along with their description and the code. Are these real errors?
+To run FindBugs on a project, right-click on the project name in the package or project explorer window and select _Find Bugs_ / _Find Bugs_. After the process finished switch to _Find Bugs_ perspective (Figure 1) under _Window_ / _Perspective_ / _Open Perspective_ / _Other..._. Inspect the errors along with their description and the code. Are these real errors?
+
+![FindBugs perspective](images/sourceanalysis/findbugs.png)
+
+Figure 1: FindBugs perspective.
 
 **Check: create a screenshot showing the project structure with the number of bugs next to each file. Pick an interesting error and take a screenshot of that too.**
 
 ## Configuring FindBugs
 
-To configure FindBugs, right-click on the project and go to _Properties_ / _FindBugs_. On the top of the window, project specific settings can be enabled. (These settings will be saved in a _.settings_ file, which can be committed into version control systems and therefore, all developers will work with the same settings.) Set the minimum rank to report to 20. Did FindBugs find any additional errors?
+To configure FindBugs, right-click on the project and go to _Properties_ / _FindBugs_ (Figure 2). On the top of the window, project specific settings can be enabled. (These settings will be saved in a _.settings_ file, which can be committed into version control systems and therefore, all developers will work with the same settings.) Set the minimum rank to report to 20. Did FindBugs find any additional errors?
+
+![FindBugs configuration](images/sourceanalysis/findbugs_config.png)
+
+Figure 2: FindBugs configuration.
 
 **Check: create a screenshot showing the project structure with the number of bugs next to each file with the new configuration.**
 
@@ -61,7 +69,11 @@ In order to run static analysis, a configuration file with the name _sonar-proje
 
 1. Go to the folder where SonarQube is extracted and go under _bin_. Select the folder corresponding to your OS and inside that folder and run _sonar.sh_ (Linux / Mac) or _StartSonar.bat_ (Win).
 1. Open a new terminal window and go to the root folder of the project (where _sonar-project.properties_ is located). Run _sonar-scanner_ (Linux) or _sonar_scanner.bat_ from the _bin_ folder of SonarQube Scanner.
-1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to go to the SonarQube dashboard.
+1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to go to the SonarQube dashboard (Figure 3).
+
+![SonarQube dashboard](images/sourceanalysis/sonarqube.png)
+
+Figure 3: SonarQube dashboard.
 
 ## Inspecting the results
 
