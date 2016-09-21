@@ -23,8 +23,8 @@ Figure 1: Main page of a RIF file.
 ### Adding requirements
 
 1. Inspect the opened specification: in ProR, every line represents a requirement. There is already one requirement generated in the specification by default.
-1. A new requirement can be added by right-clicking on the first one and selecting _New Sibling_ / _SpecObject (Requirement Type)_. Double-click in the second line to edit the requirement. When a requirement is selected, pressing Ctrl + Enter adds a new requirement under the current one. Add some more requirements! Requirements can be rearranged by drag-and-drop.
-1. ProR also supports nested requirements by right-clicking a requirement and selecting _New Child_ / _SpecObject (Requirement Type)_. You can see that it is nested by its number and also by its indentation. Add some nested requirements! Your specification should look similar to the one in Figure 2.
+1. A new requirement can be added by right-clicking on the first one and selecting _New Sibling_ / _SpecObject (Requirement Type)_. Double-click in the second line to edit the requirement. When a requirement is selected, pressing Ctrl + Enter adds a new requirement under the current one. Add some more requirements (at least 5)! Requirements can be rearranged by drag-and-drop.
+1. ProR also supports nested requirements by right-clicking a requirement and selecting _New Child_ / _SpecObject (Requirement Type)_. You can see that it is nested by its number and also by its indentation. Add some nested requirements (at least 3)! Your specification should look similar to the one in Figure 2.
 1. Requirements can also be copied and pasted, but note that these are only references. Therefore, changing for example the description will affect all of the copies.
 
 ![Adding some sample requirements](images/reqman/requirements.png)
@@ -59,4 +59,4 @@ Figure 5: Label configuration.
 
 Figure 6: ID as label.
 
-**Check: create a screenshot of the requirements. The ID column and the link should also be visible.**
+**Check: create a screenshot of the requirements. The ID column and the link should also be visible. You should have at least 8 requirements with 3 of them nested.**
