@@ -71,4 +71,4 @@ Click on the name of the project and inspect the results.
 1. On the _Issues_ page you can see and filter the bugs, vulnerabilities and code smells.
 1. On the _Measures_ page you can see different metrics about the project along with estimated efforts.
 
-**Check: create a screenshot of the homepage, the issues page and the measures page. Pick an interesting bug and tale a screenshot of that too.**
+**Check: create a screenshot of the homepage, the issues page and the measures page. Pick an interesting bug and take a screenshot of that too.**
