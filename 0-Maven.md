@@ -2,13 +2,13 @@
 
 [Maven](https://maven.apache.org) is software project management tool that can help to build, test and manage the dependencies of Java projects.
 
-In the home assignment we will use an application that can be built with Maven, therefore it is essential to know at least the basics of Maven.
+In the home assignment we will use an application that is built with Maven, therefore it is essential to know at least the basics of Maven.
 
 ## Main features of Maven
 
 - _Declarative approach_: build steps are declared in an XML file called Project Object Model (POM) instead of creating script files.
 - _Dependency management_: correct versions of declared dependencies are automatically downloaded and used in the project.
-- _Convention over configuration_: Maven uses conventions (e.g. on project structure, task orders), these defaults do not need to be specified, only when the developer wants to change these conventions.
+- _Convention over configuration_: Maven uses conventions (e.g. on project structure, task orders), these defaults need not to be specified, only when the developer wants to deviate from these conventions.
 
 ### Maven directory structure
 
@@ -94,5 +94,69 @@ See: [POM reference](https://maven.apache.org/pom.html)
 
 ## Maven tooling
 
-- CLI
-- Eclipse M2
+Maven can be invoked in several ways:
+
+- CLI: the `mvn` command is the command-line interface for Maven.
+- Eclipse: the M2Eclipse (or m2e for short) is a plugin for integrating Maven into the Eclipse IDE.
+
+### Maven CLI
+
+Try out the most basic use case of Maven.
+
+See: [Maven in 5 Minutes](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) for a detailed description of the following steps.
+
+1. Create a default project
+
+  ```
+  mvn archetype:generate -DgroupId=com.mycompany.app -DartifactId=my-app -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+  ```
+
+1. Examine the generated project structure and pom.xml.
+1. Compile the project
+
+  ```
+  mvn compile
+  ```
+
+1. Examine the contents of the `target` directory. What folders and files have been generated?
+1. Compile and run the unit tests (notice in the output that the plugin called _surfire_ is responsible for running unit tests)
+
+  ```
+  mvn test
+  ```
+
+1. Examine the contents of the `target` directory again. What new folders and files have been generated?
+1. Create a JAR package from the project
+
+  ```
+  mvn package
+  ```
+
+**CHECK: create a screenshot from the command line output of the last run of Maven.**
+
+See: [Maven Getting Started Guide](https://maven.apache.org/guides/getting-started/index.html) for further details on how to add resources and configure plugins.
+
+### Maven in Eclipse
+
+1. Download/open an Eclipse IDE and install the [m2e](http://www.eclipse.org/m2e/) plugin if it is not already installed.
+1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_
+1. You can invoke Maven builds from the _Run As_ menu (Figure 1)
+
+![Running Maven build inside Eclipse](images/maven/eclipse-maven-runas.png)
+
+Figure 1: Running Maven build inside Eclipse
+
+**CHECK: create a screenshot showing a successful Maven build inside Eclipse**
+
+#### Tips
+
+- _Problem_: The Maven compilation fails in Eclipse:
+
+  ```
+  [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project my-app: Compilation failure
+  [ERROR] No compiler is provided in this environment. Perhaps you are running on a JRE rather than a JDK?
+  ```
+
+  *Solution:* Modify the Eclipse settings so that it uses your JDK installation instead of JRE. See more [here]( http://stackoverflow.com/questions/19655184/no-compiler-is-provided-in-this-environment-perhaps-you-are-running-on-a-jre-ra).
+- If the `pom.xml` has errors on lines containing `<execution>` tags, press Ctrl+1 and click "Search for connectors" (or "Discover new m2e connectors" in Eclipse Neon). This will install "m2e connector for build-helper-maven-plugin".
+- If there is a problem try to go to the command line, clean then build the project to see whther the problem is with the pom.xml or if something was cached/not refreshed in Eclipse.
