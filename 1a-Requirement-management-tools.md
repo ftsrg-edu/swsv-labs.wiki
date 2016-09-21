@@ -59,4 +59,4 @@ Figure 5: Label configuration.
 
 Figure 6: ID as label.
 
-**Check: create a screenshot of the requirements. The ID column and the link should also be visible. You should have at least 8 requirements with 3 of them nested.**
+**Check: create a screenshot of the main page of your RIF file and the requirements. The ID column and the link should also be visible. You should have at least 8 requirements with 3 of them nested.**
