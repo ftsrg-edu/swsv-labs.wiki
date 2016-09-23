@@ -95,7 +95,7 @@ See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/
   sonar.sourceEncoding=UTF-8
   ```
 
-1. Open a new terminal window and go to the root folder of the project (where _sonar-project.properties_ is located). Call  `sonar-scanner` (Linux) or `sonar_scanner.bat` from the _bin_ folder of SonarQube Scanner using its _full path_.
+1. Open a new terminal window and go to the root folder of the project (where _sonar-project.properties_ is located). Call  `sonar-scanner` (Linux) or `sonar_scanner.bat` (Windows) from the _bin_ folder of SonarQube Scanner using its _full path_.
 1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to go to the SonarQube dashboard (Figure 3).
 
 ![SonarQube dashboard](images/sourceanalysis/sonarqube.png)
