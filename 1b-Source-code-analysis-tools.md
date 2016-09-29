@@ -79,7 +79,7 @@ See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/
 
 1. In order to run static analysis from the command line, SonarQube Scanner also has to be downloaded from [here](http://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner) and extracted to some location.
 
-1. Create a configuration file with the name _sonar-project.properties_ in the root directory of the project to analyze. For the _json.simple_ example, put the following content in the file. If you work on your own project, replace the required fields.
+1. Create a configuration file with the name _sonar-project.properties_ in the **root directory of the project to analyze**. For the _json.simple_ example, put the following content in the file. If you work on your own project, replace the required fields.
 
   ```
   # Required metadata
