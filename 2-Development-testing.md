@@ -1,6 +1,17 @@
-Unit tests
+# Simple example of test design
+In the first part of the exercise, we will analyze and test a simple project that implements a cache. This cache implementation is abstract and is also generic (`AbstractCache<K,V>`), thus a derived class is needed with concrete generic type parameters for testing purposes. For the first part of the exercise, we are going to use it with Integers through a simple derived class (`TestingCache extends AbstractCache<Integer,Integer>`). The cache has a restricted method (for public usage), which only allows a limited number of elements to put into the cache at once. The signature of the method is the following.
 
-Code coverage
+`public boolean putAllRestricted(Map<? extends Integer, ? extends Integer> m)`
+
+The behaviour of the method is the following. Parameter **m** shall have at least 10 elements, or else it throws an exception indicating that the number of elements are below the minimum. If the number of elements in **m** is less than 100, then the elements are put into the cache, otherwise an exception is thrown showing that the number of elements is above the limit. The task is to define test cases to this method.
+
+1. Based on the description of behavior, what are the most important cases that must be analyzed? Suggest test cases (inputs, expected outputs)!
+2. What boundary values would be worth checking?
+
+**CHECK: create a screenshot about a table you filled with the relevant cases.**
+
+# Implementation and execution of tests
+
 
 # Testing in isolation
 One of the most important tasks during unit testing is to ensure that the dependencies of the unit is replaced and it is executed in an isolated environment. Instead of manually creating controllable and observable stubs, we are going to use the [Mockito](http://mockito.org) framework to automatically generate them.
