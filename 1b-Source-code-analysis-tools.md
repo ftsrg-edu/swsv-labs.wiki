@@ -59,7 +59,9 @@ See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/
 ## Starting SonarQube
 
 1. Go to the folder where SonarQube is extracted and go under _bin_.
-1. Select the folder corresponding to your OS and inside that folder and run `sonar.sh console` (Linux / Mac) or `StartSonar.bat` (Win).
+1. Select the folder corresponding to your OS and inside that folder and run `./sonar.sh console` (Linux / Mac) or `StartSonar.bat` (Win). 
+ 1. On Linux you can use the `uname -a` command to find out whether you are running a 32-bit or 64-bit kernel.
+ 1. On Linux pay attention that the actual folder (.) is not in the path, therefore the command has to be prefixed with `./` as above.
 1. It takes time to start all three components of SonarQube Server (Compute engine, Search server, Web server), wait until you see all these three lines in the log:
 
   ```
