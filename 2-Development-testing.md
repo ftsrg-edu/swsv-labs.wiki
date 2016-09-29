@@ -12,6 +12,31 @@ The behaviour of the method is the following. Parameter **m** shall have at leas
 
 # Implementation and execution of tests
 
+The implementation of the previously introduced `AbstractCache<K,V>` is the following.
+
+TODO figure about methods of the AbstractCache
+
+The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The following project structure is available to work.
+
+TODO figure about the project structure
+
+* `src/test/java` folder is dedicated to the test files.
+* `sut` folder contains the _system under test_ in a JAR file.
+
+## Exercises
+
+**CHECK: create a screenshot for each exercise below indicating the essence of your solution.**
+
+1. Implement two of the previously designed test cases.
+2. The initialization phase of every test case is very similar. Migrate the same parts into a common method (`setUp`) by using the `@Before` annotation.
+3. Most of the test cases still only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test cases. Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). Use parameterized tests for the remaining test cases you defined manually.
+4. Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help).
+5. If the expected outcome is throwing an exception, then use the `@Test(expected = Exception.class)` annotation, where the `Exception.class` is the class of exception you expect.
+6. The users are complaining about the slowness of method `delete`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
+7. Create a test suite, which involves all of the implemented test cases so far. See the `@SuiteClasses` annotation for details.
+
+# Measuring code coverage
+
 
 # Testing in isolation
 One of the most important tasks during unit testing is to ensure that the dependencies of the unit is replaced and it is executed in an isolated environment. Instead of manually creating controllable and observable stubs, we are going to use the [Mockito](http://mockito.org) framework to automatically generate them.
@@ -73,8 +98,6 @@ In addition, the following features can be useful:
 * `when` rules can override each other (the last one stays active).
 
 Further descriptions can be found in the [documentation of Mockito](http://docs.mockito.googlecode.com/hg/latest/org/mockito/Mockito.html).
-
-**CHECK: create a screenshot about the features you tried out from the previous descriptions.**
 
 ## Exercises
 
