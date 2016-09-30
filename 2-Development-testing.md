@@ -16,7 +16,7 @@ The implementation of the previously introduced `AbstractCache<K,V>` is the foll
 
 ![Outline of the class under test](images/junit/abstractcache-outline.png)
 
-The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The following project structure is available to work.
+The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The project is located in the `C:\code\EX3\AbstractCacheTest` workspace. The following project structure is available to work.
 
 ![Outline of the test project](images/junit/abstractcache-test-project.png)
 
@@ -39,7 +39,7 @@ The task is to implement the test cases you specified previously. We are going t
 
 One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use [JaCoCo](http://www.eclemma.org/jacoco/) to measure the coverage of the previously created test cases.
 
-The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
+Open the workspace located in the `C:\code\EX3\AbstractCache` directory. Copy your previously written test cases to the test skeleton of the one and only project located in this workspace. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
 
 **CHECK: create a screenshot about the generated HTML coverage report that shows the coverage your test cases achieved.**
 
