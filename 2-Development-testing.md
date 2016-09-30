@@ -27,7 +27,7 @@ TODO figure about the project structure
 
 **CHECK: create a screenshot for each exercise below indicating the essence of your solution.**
 
-1. Implement two of the previously designed test cases.
+1. Implement two of the previously designed test cases using an arbitrary type parameter in a new derived class.
 2. The initialization phase of every test case is very similar. Migrate the same parts into a common method (`setUp`) by using the `@Before` annotation.
 3. Most of the test cases still only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test cases. Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). Use parameterized tests for the remaining test cases you defined manually.
 4. Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help).
