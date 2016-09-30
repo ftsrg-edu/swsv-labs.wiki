@@ -14,11 +14,11 @@ The behaviour of the method is the following. Parameter **m** shall have at leas
 
 The implementation of the previously introduced `AbstractCache<K,V>` is the following.
 
-![Outlnie of the class under test](images/junit/abstractcache-outline.png)
+![Outline of the class under test](images/junit/abstractcache-outline.png)
 
 The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The following project structure is available to work.
 
-TODO figure about the project structure
+![Outline of the test project](images/junit/abstractcache-test-project.png)
 
 * `src/test/java` folder is dedicated to the test files.
 * `sut` folder contains the _system under test_ in a JAR file.
