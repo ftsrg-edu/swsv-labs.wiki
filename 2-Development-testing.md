@@ -14,7 +14,7 @@ The behaviour of the method is the following. Parameter **m** shall have at leas
 
 The implementation of the previously introduced `AbstractCache<K,V>` is the following.
 
-TODO figure about methods of the AbstractCache
+![Outlnie of the class under test](images/junit/abstractcache-outline.png)
 
 The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The following project structure is available to work.
 
