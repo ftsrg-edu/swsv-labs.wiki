@@ -37,11 +37,11 @@ TODO figure about the project structure
 
 # Measuring code coverage
 
-One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use JaCoCo to measure the coverage of the previously created test cases.
+One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use [JaCoCo](http://www.eclemma.org/jacoco/) to measure the coverage of the previously created test cases.
 
-The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC).
+The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
 
-**CHECK: create a screenshot about the your generated HTML coverage report that shows the coverage your test cases have achieved.**
+**CHECK: create a screenshot about the generated HTML coverage report that shows the coverage your test cases achieved.**
 
 # Testing in isolation
 One of the most important tasks during unit testing is to ensure that the dependencies of the unit is replaced and it is executed in an isolated environment. Instead of manually creating controllable and observable stubs, we are going to use the [Mockito](http://mockito.org) framework to automatically generate them.
