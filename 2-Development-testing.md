@@ -16,7 +16,7 @@ The implementation of the previously introduced `AbstractCache<K,V>` is the foll
 
 ![Outline of the class under test](images/junit/abstractcache-outline.png)
 
-The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The project is located in the `C:\code\EX3\AbstractCacheTest` workspace. The following project structure is available to work.
+The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The following project structure is available to work.
 
 ![Outline of the test project](images/junit/abstractcache-test-project.png)
 
