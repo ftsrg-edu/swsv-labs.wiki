@@ -1,9 +1,12 @@
 # Simple example of test design
+
 In the first part of the exercise, we will analyze and test a simple project that implements a cache. This cache implementation is abstract and is also generic (`AbstractCache<K,V>`), thus a derived class is needed with concrete generic type parameters for testing purposes. For the first part of the exercise, we are going to use it with Integers through a simple derived class (`TestingCache extends AbstractCache<Integer,Integer>`). The cache has a restricted method (for public usage), which only allows a limited number of elements to put into the cache at once. The signature of the method is the following.
 
-`public boolean putAllRestricted(Map<? extends Integer, ? extends Integer> m)`
+```Java
+public boolean putAllRestricted(Map<? extends Integer, ? extends Integer> m)
+```
 
-The behaviour of the method is the following. Parameter **m** shall have at least 10 elements, or else it throws an exception indicating that the number of elements are below the minimum. If the number of elements in **m** is less than 100, then the elements are put into the cache, otherwise an exception is thrown showing that the number of elements is above the limit. The task is to define test cases to this method.
+The behaviour of the method is the following. Parameter `m` shall have at least 10 elements, or else it throws an exception indicating that the number of elements are below the minimum. If the number of elements in `m` is less than 100, then the elements are put into the cache, otherwise an exception is thrown showing that the number of elements is above the limit. The task is to define test cases to this method.
 
 1. Based on the description of behavior, what are the most important cases that must be analyzed? Suggest test cases (inputs, expected outputs)!
 2. What boundary values would be worth checking?
@@ -16,7 +19,11 @@ The implementation of the previously introduced `AbstractCache<K,V>` is the foll
 
 ![Outline of the class under test](images/junit/abstractcache-outline.png)
 
-The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) ([short introduction](http://www.vogella.de/articles/JUnit/article.html)) to run the test cases. The following project structure is available to work.
+The task is to implement the test cases you specified previously. We are going to use [JUnit 4](http://junit.org/junit4/) to run the test cases.
+
+See: [short introduction](http://www.vogella.de/articles/JUnit/article.html) to JUnit 4 if you are not already familiar with it.
+
+The following project structure is available to work.
 
 ![Outline of the test project](images/junit/abstractcache-test-project.png)
 
@@ -24,8 +31,6 @@ The task is to implement the test cases you specified previously. We are going t
 * `sut` folder contains the _system under test_ in a JAR file.
 
 ## Exercises
-
-**CHECK: create a screenshot for each exercise below indicating the essence of your solution.**
 
 1. Implement two of the previously designed test cases using an arbitrary type parameter in a new derived class.
 2. The initialization phase of every test case is very similar. Migrate the same parts into a common method (`setUp`) by using the `@Before` annotation.
@@ -35,15 +40,18 @@ The task is to implement the test cases you specified previously. We are going t
 6. The users are complaining about the slowness of method `delete`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
 7. Create a test suite, which involves all of the implemented test cases so far. See the `@SuiteClasses` annotation for details.
 
+**CHECK: Create a screenshot of your final test code.**
+
 # Measuring code coverage
 
 One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use [JaCoCo](http://www.eclemma.org/jacoco/) to measure the coverage of the previously created test cases.
 
-Open the workspace located in the `C:\code\EX3\AbstractCache` directory. Copy your previously written test cases to the test skeleton of the one and only project located in this workspace. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
+Open the workspace with the AbstractCache project. Copy your previously written test cases to the test skeleton of the one and only project located in this workspace. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
 
 **CHECK: create a screenshot about the generated HTML coverage report that shows the coverage your test cases achieved.**
 
 # Testing in isolation
+
 One of the most important tasks during unit testing is to ensure that the dependencies of the unit is replaced and it is executed in an isolated environment. Instead of manually creating controllable and observable stubs, we are going to use the [Mockito](http://mockito.org) framework to automatically generate them.
 
 During the lecture, we learned that what kind of _test doubles_ are available. In this lab, we are going to use two of them that differ in the way the results of the tests are checked:
@@ -55,7 +63,8 @@ During the lecture, we learned that what kind of _test doubles_ are available. I
 _Mockito_ provides both stubs and mocks.
 
 * Checking the state:
-```
+
+```Java
 // create a test double (there is no separate stub() call)
 List mockedList = mock(List.class);
 // specify how the test double should respond to calls from the SUT
@@ -65,8 +74,10 @@ String r = sut.queryList(mockedList, 0);
 // assert the state or the return value of the SUT to decide the outcome of the test
 assertEquals("first", r);
 ```
+
 * Checking the interaction:
-```
+
+```Java
 // create a test double, it automatically records all the calls received
 List mockedList = mock(List.class);
 sut.setList(mockedList);
@@ -106,9 +117,9 @@ Further descriptions can be found in the [documentation of Mockito](http://docs.
 
 ## Exercises
 
-We have a skeleton that is modelling the behaviour of spaceships (`C:\code\EX3\Spaceship` workspace, `hu.bme.mit.spaceship` project). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
+We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
 
-```
+```Java
 /**
 * Tries to fire the torpedo stores of the ship.
 *
@@ -131,11 +142,7 @@ public boolean fireTorpedos(FiringMode firingMode)
 The unit testing of class `GT4500` requires the isolation of external dependencies:
  * Identification of module dependencies.
  * Can all of the dependencies be influenced during testing? Is it easy to control the unit under test? If not, what are the possible solutions?
-
-**CHECK: create a screenshot on the written answers for these questions.**
  * Create unit tests for method `fireTorpedos` based on the description of the module. For isolation, use the Mockito framework.
-
-**CHECK: create a screenshot on the implemented tests including the mocks.**
  * Try to think through, which one is more appropriate in the current situation: checking the state or checking the interaction? Use the most suitable approach when implementing the task.
 
 **CHECK: create and annotate a screenshot about, which one you chose and where did you implement it.**
@@ -143,4 +150,5 @@ The unit testing of class `GT4500` requires the isolation of external dependenci
 _**Note**_: The Spaceship project uses Maven to handle external libraries (such as JUnit, Mockito). Thus, when the class `GT4500` must be modified, the project shall be recompiled using Run As --> Maven Clean, then Run As --> Maven Install. When modifying the tests, this step can be omitted.
 
 # Further reading
+
 Holger Staudacher. "Effective Mockito Part 1", EclipseSource blog, 2011. URL: [http://eclipsesource.com/blogs/2011/09/19/effective-mockito-part-1/](http://eclipsesource.com/blogs/2011/09/19/effective-mockito-part-1/)
