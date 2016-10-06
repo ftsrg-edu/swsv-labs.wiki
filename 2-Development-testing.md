@@ -31,11 +31,12 @@ The following project structure is available to work.
 * `sut` folder contains the _system under test_ in a JAR file.
 
 ## Exercises
+The project for these exercises can be found in workspace `lab2-1`.
 
 1. Implement two of the previously designed test cases using an arbitrary type parameter in a new derived class.
 2. The initialization phase of every test case is very similar. Migrate the same parts into a common method (`setUp`) by using the `@Before` annotation.
 3. Most of the test cases still only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test cases. Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). Use parameterized tests for the remaining test cases you defined manually.
-4. Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help).
+4. Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help). Alternatively, you can use [JUnitParams](https://github.com/Pragmatists/JUnitParams), an open-source project that aims to alleviate the work with parameterized tests.
 5. If the expected outcome is throwing an exception, then use the `@Test(expected = Exception.class)` annotation, where the `Exception.class` is the class of exception you expect.
 6. The users are complaining about the slowness of method `delete`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
 7. Create a test suite, which involves all of the implemented test cases so far. See the `@SuiteClasses` annotation for details.
@@ -46,7 +47,7 @@ The following project structure is available to work.
 
 One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use [JaCoCo](http://www.eclemma.org/jacoco/) to measure the coverage of the previously created test cases.
 
-Open the workspace with the AbstractCache project. Copy your previously written test cases to the test skeleton of the one and only project located in this workspace. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
+Open the `lab2-2` workspace with the AbstractCache project. Copy your previously written test cases to the test skeleton of the one and only project located in this workspace. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC). Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
 
 **CHECK: create a screenshot about the generated HTML coverage report that shows the coverage your test cases achieved.**
 
@@ -117,7 +118,7 @@ Further descriptions can be found in the [documentation of Mockito](http://docs.
 
 ## Exercises
 
-We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
+We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project found in workspace `lab2-3`). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
 
 ```Java
 /**
