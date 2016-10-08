@@ -1,3 +1,5 @@
+Input: [source code for the lab](https://github.com/FTSRG/swsv/tree/master/lab/development-testing)
+
 # 1. Unit tests
 
 In the first part of the exercise, we will analyze and test a simple project that implements a cache. This cache implementation is abstract and is also generic (`AbstractCache<K,V>`), thus a derived class is needed with concrete generic type parameters for testing purposes. One of the main features of the cache is the time-to-live (TTL) counter. Each element gets a predefined number that indicates its time until the removal from the cache. When an element in the cache is accessed, then its TTL is reset to the initial, while all of the other elements will lose from their TTL value. For the first part of the exercise, we are going to use it with Integers as values and Strings as keys through a simple derived class (`TestingCache extends AbstractCache<Integer,Integer>`).
