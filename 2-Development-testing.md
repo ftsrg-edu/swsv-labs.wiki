@@ -12,7 +12,7 @@ The following project structure is available to work (`hu.bme.mit.swsv.cache`).
 * `src/test/java` folder is dedicated to the test files.
 
 
- _Define_ at least 3 different task cases for method `put(K, V, boolean)` based on the previous specification and the source code found in `AbstractCache.java`!
+ _Define_ at least 3 different test cases for method `put(K, V, boolean)` based on the previous specification and the source code found in `AbstractCache.java`!
 
 **CHECK: create a screenshot about a table you filled with the relevant cases.**
 
