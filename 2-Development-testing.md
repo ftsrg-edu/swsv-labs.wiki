@@ -1,4 +1,4 @@
-# 1. Test design
+# 1. Unit tests
 
 In the first part of the exercise, we will analyze and test a simple project that implements a cache. This cache implementation is abstract and is also generic (`AbstractCache<K,V>`), thus a derived class is needed with concrete generic type parameters for testing purposes. One of the main features of the cache is the time-to-live (TTL) counter. Each element gets a predefined number that indicates its time until the removal from the cache. When an element in the cache is accessed, then its TTL is reset to the initial, while all of the other elements will lose from their TTL value. For the first part of the exercise, we are going to use it with Integers as values and Strings as keys through a simple derived class (`TestingCache extends AbstractCache<Integer,Integer>`).
 
@@ -16,6 +16,8 @@ The following project structure is available to work (`hu.bme.mit.swsv.cache`).
 
 **CHECK: create a screenshot about a table you filled with the relevant cases.**
 
+## Writing unit tests
+
 We are going to use [JUnit 4](http://junit.org/junit4/) to implement and run the test cases. See [short introduction](http://www.vogella.de/articles/JUnit/article.html) to JUnit 4 if you are not already familiar with it.
 
 * _Implement_ all of the previously defined test cases for method `put(K, V, boolean)` into the `src/test/java/AbstractCacheTest.java` file!
@@ -27,6 +29,8 @@ We are going to use [JUnit 4](http://junit.org/junit4/) to implement and run the
 * The users are complaining about the slowness of method `remove(K)`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
 
 **CHECK: Create a screenshot of your final test code in AbstractCacheTest.java.**
+
+## Parameterized tests
 
 In the following task, we are going to analyze method `get(String)`.
 
@@ -46,7 +50,11 @@ _Extend_ the parameterized test class `ParameterizedAbstractCacheTest.java` foun
 
 One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use [JaCoCo](http://www.eclemma.org/jacoco/) to measure the coverage of the previously created test cases.
 
-We are going to use the previously implemented tests for this task. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC).
+ * We are going to use the previously implemented tests for this task. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. 
+
+ * Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). 
+
+ * Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC).
 
 Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
 
