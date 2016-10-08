@@ -20,7 +20,9 @@ We are going to use [JUnit 4](http://junit.org/junit4/) to implement and run the
 
 * _Implement_ all of the previously defined test cases for method `put(K, V, boolean)` into the `src/test/java/AbstractCacheTest.java` file!
 
-* The initialization phase of every test case may be very similar. Migrate the same parts into a common method (`setUp`) by using the `@Before` annotation. If the expected outcome is throwing an exception, then use the `@Test(expected = Exception.class)` annotation, where the `Exception.class` is the class of exception you expect.
+* The initialization phase of every test case may be very similar. Migrate the common parts into a setup method that uses the `@Before` annotation. 
+
+* If the expected outcome is throwing an exception, then use the `@Test(expected = Exception.class)` annotation, where the `Exception.class` is the class of exception you expect.
 
 * The users are complaining about the slowness of method `remove(K)`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
 
@@ -28,7 +30,13 @@ We are going to use [JUnit 4](http://junit.org/junit4/) to implement and run the
 
 In the following task, we are going to analyze method `get(String)`.
 
-Most of the test cases for this method may only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test case. Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature  too (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help). Alternatively, you can use [JUnitParams](https://github.com/Pragmatists/JUnitParams), an open-source project that aims to alleviate the work with parameterized tests.
+Most of the test cases for this method may only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test case. 
+
+ * Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). 
+
+ * Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature  too (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help). 
+
+ * Alternatively, you can use [JUnitParams](https://github.com/Pragmatists/JUnitParams), an open-source project that aims to alleviate the work with parameterized tests.
 
 _Extend_ the parameterized test class `ParameterizedAbstractCacheTest.java` found in `src/test/java/ParameterizedAbstractCacheTest.java` file with at least 3 new test cases. At first, you shall try to get an overview of the process of parameterized tests in JUnit.
 
