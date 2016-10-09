@@ -40,7 +40,7 @@ Most of the test cases for this method may only differ in the inputs and the exp
 
  * Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). 
 
- * Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature  too (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help). 
+ * Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature  too (see [this discussion](http://stackoverflow.com/questions/650894/changing-names-of-parameterized-tests) for help). 
 
  * Alternatively, you can use [JUnitParams](https://github.com/Pragmatists/JUnitParams), an open-source project that aims to alleviate the work with parameterized tests.
 
