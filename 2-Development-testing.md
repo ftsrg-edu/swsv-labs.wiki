@@ -30,6 +30,8 @@ We are going to use [JUnit 4](http://junit.org/junit4/) to implement and run the
 
 * The users are complaining about the slowness of method `remove(K)`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
 
+* You can disable with the `@Ignore` annotation. Use it to disable the above test, which required timeout.
+
 **CHECK: Create a screenshot of your final test code in AbstractCacheTest.java.**
 
 ## Parameterized tests
