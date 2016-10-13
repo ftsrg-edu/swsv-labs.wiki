@@ -129,7 +129,7 @@ Further descriptions can be found in the [documentation of Mockito](http://docs.
 
 ## Exercises
 
-We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project found in workspace `lab2-3`). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
+We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project found in workspace `lab2-2`). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
 
 ```Java
 /**
