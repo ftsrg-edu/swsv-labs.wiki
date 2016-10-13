@@ -56,7 +56,9 @@ One way to decide on the quality of a test suite is to measure the coverage it p
 
  * We are going to use the previously implemented tests for this task. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. 
 
- * Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). 
+ * Try to run the predefined Maven run configuration (`Verify.launch`, use in Run As -> Verify). Note: the JaCoCo report generation goal is bound to the *package* phase, thus the Maven *test* phase will not execute it.
+
+ * Check the produced coverage report (`target/site/jacoco/index.html`). 
 
  * Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC).
 
