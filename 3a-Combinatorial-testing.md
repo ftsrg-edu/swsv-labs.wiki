@@ -6,6 +6,8 @@ You can use one of the following tools:
 * [ACTS](http://csrc.nist.gov/groups/SNS/acts/index.html): Java program, has a GUI; free, but registration required,
 * [PICT](https://github.com/microsoft/pict): C++ program (can be built on Windows/Linux/Mac), only CLI; open source.
 
+See [the materials](https://inf.mit.bme.hu/en/edu/courses/materials/software-and-systems-verification/2016-%C5%91sz/tools) on the course website (only visible after logging in with your BME eduID).
+
 Both tools have detailed user guides.
 
 The method to test is the following:
