@@ -28,7 +28,7 @@ To try out the plug-in a **new Eclipse instance** has to be started that already
 
 ![Counting files View](images/integration-testing/counting-files-view.png)
 
-## Method to test
+## Method under test
 
 The plug-in has a very simple "business logic" (counting the file extensions) and a GUI (showing the Eclipse view).
 
