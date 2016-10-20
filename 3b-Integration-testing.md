@@ -18,7 +18,11 @@ Double-click on the `filecounter.target` file and click _Set as Target Platform_
 
 ### Run-time Eclipse
 
-To try out the plug-in a **new Eclipse instance** has to be started that already contains the plug-in.
+We will need two Eclipse instances:
+* _Host_: contains the SUT and test projects and starts the run-time instance,
+* _Run-time_: contains a running version of the plug-in and the workspace and files that are used by the plug-in.
+
+To try out the plug-in a **new Eclipse instance** has to be started that already contains the plug-in. 
 
 1. Create a new _Run configuration_ with the type _Eclipse Application_. In the settings of the run configuration you can see that it will open a new workspace (_Main / Workspace Data_).
 1. After starting the Run configuration a new run-time Eclipse instance is started.
@@ -100,10 +104,10 @@ Let's take a look at the settings of the JUnit Plug-in Test run configuration!
 
 The problem is that test is run in a separate, new workspace called `junit-workspace` instead of the previously created `runtime-EclipseApplication` workspace. Handling the test environment is really not trivial!
 
-Let's use the most simplistic solution. 
+Let's use the most simplistic solution. In the _host_ Eclipse: 
 
-1. Uncheck the _Clear_ option to disable clearing the content of the workspace before each execution. (Danger: different test executions will be not independent!) 
-1. Switch to the `junit-workspace` workspace and create the test project and files there.
+1. Uncheck the _Clear_ option to disable clearing the content of the workspace before each execution, then close the run configuration settings dialog. (Danger: different test executions will be not independent!) 
+1. Switch to the `junit-workspace` workspace (_File / Switch workspace_) and create the test project and files there.
 1. Run the test, it should now compile.
 
 **CHECK** Create a screenshot showing the test code and that it was successful.
