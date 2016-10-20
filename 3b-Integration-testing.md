@@ -109,3 +109,5 @@ Let's use the most simplistic solution.
 
 1. Keeping the state of the test workspace could pose problems later. Now the plug-in only reads the content of the workspace, but if it would write them, then it would create hard to debug problems. How would you overcome this problem? Try to implement a simple solution for handling test data! 
 1. Our testing is quite minimal now. Using one of the test design techniques design more tests for the FileCounter plug-in.
+
+**CHECK** Create a screenshot of your new tests.
