@@ -17,7 +17,7 @@ However, Eclipse does not know about this new plug-in, we have to create a new *
 1. Target definition: select the _Current Target: Copy settings from the current target platform_ options.
 1. Target content:
  1. Type _FileCounter Target_ as name.
- 1. Locations / Add… / Directory, the path to the folder should be `${workspace_loc}/hu.mit.bme.filecounter.sut/dist` (in this way it will be a relative path).
+ 1. Locations / Add… / Directory, the path to the folder should be `${workspace_loc}/hu.bme.mit.filecounter.sut/dist` (in this way it will be a relative path).
  1. The preview should display that there is one plug-in in the directory.
 1. Select the new target platform as the active one.
 
