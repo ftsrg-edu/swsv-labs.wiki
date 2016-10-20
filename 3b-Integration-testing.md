@@ -24,6 +24,7 @@ To try out the plug-in a **new Eclipse instance** has to be started that already
 1. After starting the Run configuration a new run-time Eclipse instance is started.
 1. Create a new, empty project in the workspace, and add a few files to it (their contents do no matter).
 1. Show the _Counting files_ view provided by the plug-in under test (_Windows / Show view_). You can observe the main functionality of the plug-in in action.
+1. Clicking on the _i_ icon in the top right corner of the view re-executes the file counting.
 
 ![Counting files View](images/integration-testing/counting-files-view.png)
 
