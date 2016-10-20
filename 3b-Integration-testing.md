@@ -53,6 +53,8 @@ We will use this third option, a test project is available in the lab's reposito
 
 Import the test project into the workspace!
 
+You need the _Plug-in Development Environment (PDE)_ component installed in Eclipse to build the test project (_Help / Install New Software..._).
+
 ![Skeleton of the test project](images/integration-testing/project-structure.png)
 
 How should the test code check the behavior of the project? If we would test it manually through the GUI, then probably we would create a project with some test data, start a run-time Eclipse, open the view, and finally check that number displayed for the different extensions.
