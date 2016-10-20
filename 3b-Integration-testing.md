@@ -17,7 +17,7 @@ However, Eclipse does not know about this new plug-in, we have to create a new *
 1. Target definition: select the _Current Target: Copy settings from the current target platform_ options.
 1. Target content:
  1. Type _FileCounter Target_ as name.
- 1. Locations / Add… / Directory, the path to the folder should be `${workspace_loc}/hu.mit.bme.filecounter.sut/dist` (in this way it will be a relative path).
+ 1. Locations / Add… / Directory, the path to the folder should be `${workspace_loc}/hu.bme.mit.filecounter.sut/dist` (in this way it will be a relative path).
  1. The preview should display that there is one plug-in in the directory.
 1. Select the new target platform as the active one.
 
@@ -29,3 +29,5 @@ To try out the plug-in a **new Eclipse instance** has to be started that already
 1. After starting the Run configuration a new run-time Eclipse instance is started.
 1. Create a new, empty project in the workspace, and add a few files to it (their contents do no matter).
 1. Show the _Counting files_ view provided by the plug-in under test (_Windows / Show view_). You can observe the main functionality of the plug-in in action.
+
+![Counting files View](images/integration-testing/counting-files-view.png)
