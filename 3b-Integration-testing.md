@@ -31,3 +31,18 @@ To try out the plug-in a **new Eclipse instance** has to be started that already
 1. Show the _Counting files_ view provided by the plug-in under test (_Windows / Show view_). You can observe the main functionality of the plug-in in action.
 
 ![Counting files View](images/integration-testing/counting-files-view.png)
+
+## Method to test
+
+The plug-in has a very simple "business logic" (counting the file extensions) and a GUI (showing the Eclipse view).
+
+Our test object is the business logic that has the following API:
+
+```java
+public static Hashtable<String, Integer> getFileNumbersByExtension(IProject project)
+```
+
+The method gets an Eclipse project as an input and returns a hash table, where each element is an <extension, number> pair.
+
+One test condition could be to check that if there is only one file with a given extension, then the value for this given extension in the hash table returned is 1. 
+
