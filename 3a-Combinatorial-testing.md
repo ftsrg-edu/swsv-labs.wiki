@@ -4,7 +4,7 @@ We will try out combinatorial testing by creating a test input set satisfying n-
 
 You can use one of the following tools:
 * [ACTS](http://csrc.nist.gov/groups/SNS/acts/index.html): Java program, has a GUI; free, but registration required,
-* [PICT](https://github.com/microsoft/pict): C++ program (builds on Windows/Linux/Mac with clang), only CLI; open source.
+* [PICT](https://github.com/microsoft/pict): C++ program (can be built on Windows/Linux/Mac), only CLI; open source.
 
 Both tools have detailed user guides.
 
