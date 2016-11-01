@@ -14,13 +14,9 @@ IntelliTest is currently available only in the Enterprise version of Visual Stud
 
 In this part of the exercise, the basic functions of IntelliTest are introduced through very simple code samples.
 
-**The solution to be used can be found in the following folder: ```c:\code\EX5\SWSV.Simple\SWSV.Simple.sln```. Open this solution in Visual Studio.**
+**Open the `SWSV.Simple` solution in Visual Studio.**
 
-IntelliTest is able to generate inputs by simply right-clicking on a method without having parameterized test methods (in the background, the tool creates temporary files). In the class ```Simple```, **right click on the method ```IfBranching``` and select Run IntelliTest**. This triggers the execution and opens a new tool window in the bottom as seen in the figure below.
-
-![IntelliTest UI in Visual Studio](images/intellitest/intellitest-ui.png)
-
-Figure 1: The user interface of IntelliTest.
+IntelliTest is able to generate inputs by simply right-clicking on a method without having parameterized test methods (in the background, the tool creates temporary files). In the class ```Simple```, **right click on the method ```IfBranching``` and select Run IntelliTest**.
 
 The tool exposes several information regarding the test generation process and its results. In the second row of the window (starting with a green tick), the aggregated results can be found. The number next to the tick indicates the number of tests finished without errors, while the number next to the cross means the number of failing tests. Right after this, a coverage indicator is placed, which measures the overall block coverage (see [this thread](http://stackoverflow.com/a/4966843/4849526) for explanation) of the generated test cases.
 
@@ -35,7 +31,7 @@ The selected test cases can be persisted for further usage by clicking on the sa
 
 #### 2.2 Exercises
 
-Try to answer the following questions for the methods `SwitchBranching`, `ForLoop` and `SwitchAndFor`.
+Try to answer the following questions for the methods `SwitchBranching`, `ForLoop` and `SwitchAndFor`. See the required artefacts below.
 
 1. What input values shall be chosen for testing?
 2. Run IntelliTest. What kind of inputs were generated? Do they match the expectations?
@@ -43,37 +39,52 @@ Try to answer the following questions for the methods `SwitchBranching`, `ForLoo
 4. Save the generated test cases and right-click on the saved test cases and select Run Tests.
 5. Select Test in the Visual Studio menu bar and choose Analyze Code Coverage -> All Tests. What is the coverage achieved of the test suite?
 
+**CHECK: Create a screenshot containing the generated test cases for two of the tree classes.**
+
+**CHECK: Create a screenshot about the coverage results of method `SwitchBranching`. The screenshot shall contain both the overall coverage metrics and the colored source code.**
+
 ### 3. Advanced test generation
 
-**Open the ```c:\code\EX5\SWSV.Complex\SWSV.Complex.sln``` solution.** The solution contains a project, which has three classes: `Service`, `ServiceManager` and `ServiceConsumer`. In this exercise, the scenario is that the `ServiceConsumer` consumes a `Service` that can be only obtained using the `ServiceManager`.
+**Open the `SWSV.Complex` solution.** The solution contains a project, which has three classes: `Service`, `ServiceManager` and `ServiceConsumer`. In this exercise, the scenario is that the `ServiceConsumer` consumes a `Service` that can be only obtained using the `ServiceManager`. The testing goal is to reach high code coverage with generated tests for classes `ServiceConsumer` and `Service`.
 
 1. The unit under test is the ServiceConsumer class and its one and only method `ConsumeService`.
 2. Create a PUT method for `ConsumeService` by right-clicking on the method and selecting Create IntelliTest. This will show a window which asks for details for the new test project. In the current exercise, the default values are acceptable, thus just accept them.
-3. Try running IntelliTest on the PUT. What is your expectations? What are the results?
+3. Try running IntelliTest on the PUT. What are your expectations? What are the results?
 4. Click on the yellow warning sign found in the top bar of the IntelliTest window. The warning message states the following: `could not guess how to create SWSV.Complex.ServiceManager`
 5. This indicates that IntelliTest could not create an instance of `ServiceManager`. Take a look at the `ServiceManager` class and try to guess what could be the problem.
 6. These kind of issues can be resolved using factory methods, which guide IntelliTest on how to create an instance of a class in a desired state. Right-click on the warning message mentioned before and select Fix. This will generate a new `Factories` folder in the Test project and a new file called `ServiceManagerFactory`. This static class has a method, which is annotated with a `PexFactoryMethod` attribute that denotes the type of the factory. The method, by default, throws an exception. Delete this statement and add a statement that is able to create and return an instance of `ServiceManager` by using the appropriate method (property).
-7. Run IntelliTest again. What improvements can be noticed? What problem can be noticed? Try to guess the cause.
+7. Run IntelliTest again. What improvements can be noticed? What problem can be noticed?
 
-The class `ServiceManager` has another method called `ReplaceService`. In the next part of the exercise, this is the unit under test.
+**CHECK: Create a screenshot of the factory method you created for `ServiceManager`.**
 
-1. Create a PUT for the `ReplaceService` method. The new PUT shall be placed in the previously created Test project, thus when the test project settings window pops up, select the existing project.
-2. Run IntelliTest on the newly created PUT. What are the experiences?
-3. In the current exercise, an assumption is made to this method, which is the following: the caller of the `ReplaceService` method never passes null as an argument (e.g., it is by specification, or guaranteed by an API). IntelliTest supports these kind of assumptions with the `PexAssume.XXX` static methods. If these methods are called in the PUT before the unit under test, the tool will generate inputs in respect of these assumptions. Try to create two assumptions that guides IntelliTest to generate only non-null values for the `newService` parameter and its `Name` property too.
-4. IntelliTest also supports assertions in the PUT. By specification, when the `ReplaceService` is called, the stored `Service` instance in the `ServiceManager` is only replaced when the names of `Service`s do not match. Thus, the tests shall verify this too. Create two assertions using the `PexAssert.XXX` methods in an if-else construct that verify the equality of the new and the old `Service` instances. (Hint: store the `target.Service` in a local variable before calling the method under test.)
-5. Run IntelliTest on the PUT and try to get an overview about what happened.
+Now IntelliTest is able to obtain an instance of `ServiceManager`. However, the documentation of the method has constraints on its behavior that must be also taken into account during test generation. For this purpose, pre- and postconditions can be used with special statements in the PUT method. The documentation of method `ConsumeService` states that parameter `manager` is known to non-null. Moreover, the result of this method can be only chosen from the following values: -1, 0, 1, 2. The task here is to define these requirements into the PUT using assumptions ([`PexAssume.XXX()`](https://msdn.microsoft.com/en-us/library/microsoft.pex.framework.pexassume.aspx)) and assertions ([`PexAssert.XXX()`](https://msdn.microsoft.com/en-us/library/microsoft.pex.framework.pexassert.aspx)).
 
-Now, there is a PUT that is able to verify the implementation based on the specification too. When, in the future, the implementation changes somehow (but the specification does not), IntelliTest only has to be re-executed to regenerate tests and to verify the functionality.
+**CHECK: Create a screenshot of the PUT you filled with assumptions and assertions for method `ConsumeService`.**
 
-### 4. Visualizing test generation
+After executing IntelliTest again, it can be noticed that only test case is being generated. Taking a closer look at class `Service` will reveal that the service itself is stateful, and the behavior of method `DoService()` depends on the state. Also, this state can be changed only via calling some methods.
 
-The previous parts of the exercise ignored the background functionality of IntelliTest. Taking a little bit deeper look into IntelliTest may help understanding the workflow of symbolic execution-based test generation. Thus, in the final part of this exercise, visualization of symbolic execution is applied for that purpose.
+The only way to alleviate this is to parameterize the previously created factory method with the required state of
+the service. This enables IntelliTest to choose from a specific state of the service. Extend your factory method for class `ServiceManager` with new parameter(s). Based on the new parameter(s), the method should be able to return the `ServiceManager` and its `Service` instance in various states.
+
+**CHECK: Create a screenshot of the extended factory method.**
+
+Run IntelliTest again on the PUT. What did you experience? What is the coverage of the generated test cases in classes `ServiceConsumer` and `Service`?
+
+**CHECK: Create a screenshot of the generated test cases that use the extended factory method.**
+
+### 4. Visualizing test generation [OPTIONAL]
+
+**NOTE: This task is only for those, who are interested in the background of symbolic execution. It is optional, no extra reward will be given.**
+
+The previous parts of the lab exercise ignored the background functionality of IntelliTest. Taking a little bit deeper look into IntelliTest may help understanding the workflow of symbolic execution-based test generation. Thus, in the final part of this exercise, visualization of symbolic execution is applied for that purpose.
 
 A symbolic execution of a program can be represented in a so-called symbolic execution tree. The nodes are representing places in the source code, while directed edges are drawn when a symbolic execution path is executed through the connected nodes. The visual representation also contains several additional information regarding the nodes and the execution.
 
-1. **Open the ```c:\code\EX5\SWSV.Simple\SWSV.Simple.sln``` solution again**, which was used in the tutorial.
-2. Create PUTs (and a test project) for the four methods found in class `Simple` by right-clicking on the class name and selecting Create IntelliTest.
-3. Add ``c:\code\ref\SEViz.Monitoring.dll`` as reference to the previously created test project by right-clicking on the References in the test project tree and selecting Add Reference.
+0. Download the source code of SEViz from [here](http://github.com/ftsrg/seviz). This is a Visual Studio extension that is able to visualize the test generation process of IntelliTest.
+0. Follow the instructions provided on the website of the tool for building the solution and installing it into Visual Studio using its `.vsix` file. Alternatively, you can run SEViz in an experimental instance of Visual Studio.
+1. **Open the `SWSV.Simple` solution again**, which was used previously in the tutorial part.
+2. Create PUTs for the four methods found in class `Simple` by right-clicking on the class name and selecting Create IntelliTest.
+3. Add `SEViz.Monitoring.dll` as reference to the previously created test project by right-clicking on the References in the test project tree and selecting Add Reference. The dll can be found in the SEViz build directory (`..\SEViz\SEViz.Monitoring\bin\Debug\`).
 4. Add the `[SEViz]` attribute on top of the `[PexMethod]` attribute for the method `IfBranchingTest` (Visual Studio will require to add the `using SEViz.Monitoring` statement to the top of the file).
 5. Run IntelliTest on method `IfBranchingTest`. When the execution finishes, a popup will appear that indicates new SEViz graph availability. Select yes for loading.
 6. In the opening window, the symbolic execution tree starting from the method `IfBranching` is being visualized interactively.
