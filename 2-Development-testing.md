@@ -1,6 +1,8 @@
-# 1. Test design
+Input: [source code for the lab](https://github.com/FTSRG/swsv/tree/master/lab/development-testing)
 
-In the first part of the exercise, we will analyze and test a simple project that implements a cache. This cache implementation is abstract and is also generic (`AbstractCache<K,V>`), thus a derived class is needed with concrete generic type parameters for testing purposes. One of the main features of the cache is the time-to-live (TTL) counter. Each element gets a predefined number that indicates its time until the removal from the cache. When an element in the cache is accessed, then its TTL is reset to the initial, while all of the other elements will lose from their TTL value. For the first part of the exercise, we are going to use it with Integers as values and Strings as keys through a simple derived class (`TestingCache extends AbstractCache<Integer,Integer>`).
+# 1. Unit tests
+
+In the first part of the exercise, we will analyze and test a simple project that implements a cache. This cache implementation is abstract and is also generic (`AbstractCache<K,V>`), thus a derived class is needed with concrete generic type parameters for testing purposes. One of the main features of the cache is the time-to-live (TTL) counter. Each element gets a predefined number that indicates its time until the removal from the cache. When an element in the cache is accessed, then its TTL is reset to the initial, while all of the other elements will lose from their TTL value. For the first part of the exercise, we are going to use it with Integers as values and Strings as keys through a simple derived class (`TestingCache extends AbstractCache<String,Integer>`).
 
 The implementation outline of the previously introduced `AbstractCache<K,V>` is the following.
 
@@ -12,23 +14,37 @@ The following project structure is available to work (`hu.bme.mit.swsv.cache`).
 * `src/test/java` folder is dedicated to the test files.
 
 
- _Define_ at least 3 different task cases for method `put(K, V, boolean)` based on the previous specification and the source code found in `AbstractCache.java`!
+ _Define_ at least 3 different test cases for method `put(K, V, boolean)` based on the previous specification and the source code found in `AbstractCache.java`!
 
 **CHECK: create a screenshot about a table you filled with the relevant cases.**
+
+## Writing unit tests
 
 We are going to use [JUnit 4](http://junit.org/junit4/) to implement and run the test cases. See [short introduction](http://www.vogella.de/articles/JUnit/article.html) to JUnit 4 if you are not already familiar with it.
 
 * _Implement_ all of the previously defined test cases for method `put(K, V, boolean)` into the `src/test/java/AbstractCacheTest.java` file!
 
-* The initialization phase of every test case may be very similar. Migrate the same parts into a common method (`setUp`) by using the `@Before` annotation. If the expected outcome is throwing an exception, then use the `@Test(expected = Exception.class)` annotation, where the `Exception.class` is the class of exception you expect.
+* The initialization phase of every test case may be very similar. Migrate the common parts into a setup method that uses the `@Before` annotation. 
+
+* If the expected outcome is throwing an exception, then use the `@Test(expected = Exception.class)` annotation, where the `Exception.class` is the class of exception you expect.
 
 * The users are complaining about the slowness of method `remove(K)`. Create a test case with an appropriate time limit that addresses this issue. Use the `@Test(timeout = <value>)` annotation for the test case.
 
+* You can disable with the `@Ignore` annotation. Use it to disable the above test, which required timeout.
+
 **CHECK: Create a screenshot of your final test code in AbstractCacheTest.java.**
+
+## Parameterized tests
 
 In the following task, we are going to analyze method `get(String)`.
 
-Most of the test cases for this method may only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test case. Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature  too (see [this discussion](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html) for help). Alternatively, you can use [JUnitParams](https://github.com/Pragmatists/JUnitParams), an open-source project that aims to alleviate the work with parameterized tests.
+Most of the test cases for this method may only differ in the inputs and the expected outcomes. It is unnecessary to create a method for each test case. 
+
+ * Instead, use parameterized tests (see e.g., [tutorial](http://www.ibm.com/developerworks/java/tutorials/j-junit4/section6.html)). 
+
+ * Since JUnit 4.11, it is possible to name each case when using parameterized test. Try out this feature  too (see [this discussion](http://stackoverflow.com/questions/650894/changing-names-of-parameterized-tests) for help). 
+
+ * Alternatively, you can use [JUnitParams](https://github.com/Pragmatists/JUnitParams), an open-source project that aims to alleviate the work with parameterized tests.
 
 _Extend_ the parameterized test class `ParameterizedAbstractCacheTest.java` found in `src/test/java/ParameterizedAbstractCacheTest.java` file with at least 3 new test cases. At first, you shall try to get an overview of the process of parameterized tests in JUnit.
 
@@ -38,7 +54,13 @@ _Extend_ the parameterized test class `ParameterizedAbstractCacheTest.java` foun
 
 One way to decide on the quality of a test suite is to measure the coverage it produces. Note that coverage may not indicate the real quality and bug-finding capability of a test suite, as it was already mentioned during the structure-based test design lecture. During this exercise, we are going to use [JaCoCo](http://www.eclemma.org/jacoco/) to measure the coverage of the previously created test cases.
 
-We are going to use the previously implemented tests for this task. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. Try to run the predefined Maven run configuration and check the produced coverage report (`target/site/jacoco/index.html`). Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC).
+ * We are going to use the previously implemented tests for this task. The project is already configured through Maven to produce HTML coverage reports, when running the compilation. 
+
+ * Try to run the predefined Maven run configuration (`Verify.launch`, use in Run As -> Verify). Note: the JaCoCo report generation goal is bound to the *package* phase, thus the Maven *test* phase will not execute it.
+
+ * Check the produced coverage report (`target/site/jacoco/index.html`). 
+
+ * Think about how can you improve your different coverage statistics, including the ones JaCoCo cannot measure (e.g., C/DC, MC/DC).
 
 Several commercial tools exist for various programming languages (e.g., [CTC++](http://www.verifysoft.com/en_ctcpp.html)), which are able to measure a wide range of coverage statistics.
 
@@ -111,7 +133,7 @@ Further descriptions can be found in the [documentation of Mockito](http://docs.
 
 ## Exercises
 
-We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project found in workspace `lab2-3`). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
+We have a skeleton that is modelling the behaviour of spaceships (`hu.bme.mit.spaceship` project found in workspace `lab2-2`). The task is to unit test the firing routine of a concrete spaceship of type `GT4500`. The definition is the following:
 
 ```Java
 /**

@@ -1,3 +1,0 @@
-Combinatorial testing
-
-Integration testing
