@@ -43,7 +43,7 @@ Try to answer the following questions for the methods `SwitchBranching`, `ForLoo
 4. Save the generated test cases and right-click on the saved test cases and select Run Tests.
 5. Select Test in the Visual Studio menu bar and choose Analyze Code Coverage -> All Tests. What is the coverage achieved of the test suite?
 
-**CHECK: Create a screenshot containing the generated test cases for one of the tree classes.**
+**CHECK: Create a screenshot containing the generated test cases for one of the three methods.**
 
 **CHECK: Create a screenshot about the coverage results of method `SwitchBranching`. The screenshot shall contain both the overall coverage metrics and the colored source code.**
 
