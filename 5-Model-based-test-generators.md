@@ -13,13 +13,13 @@ GraphWalker in a nutshell: GraphWalker
 
 ### Modeling
 
- - Models are stored in the _GraphML_ format and can be created in the [yED](http://www.yworks.com/en/products_yed_about.html) model editor. (The model can created using Java code, but it is not recommended.)
+ - Models are stored in the _GraphML_ format and can be created in the [yED](http://www.yworks.com/en/products_yed_about.html) model editor. (The model can be created using Java code, but it is not recommended.)
  - The model is a combination of a **Usage and System model** (according to the terminology used in the lecture). The SUT is modeled from a testing point of view:
   - Edges represent the **input events** coming from the users or the environment of the SUT. Input events do not have parameters.
-  - Output actions of the SUT are not modeled, but the nodes of the model represent the **states**, where the SUT should be after the given input events.
+  - Output actions of the SUT are not modeled, but the nodes of the model represent the **states**, where the SUT should move after the given input events.
  - The model can contain **variables** that can be initialized in nodes and manipulated in actions on edges. The variables are to be used in **guards** on edges.
  - GraphWalker can work with several models to create hiearchical models using the SHARED keyword in nodes.
- - Many GraphWalker examples use the `v_` prefix for noded (vertex) and `e_` for edges, but it is not mandatory.
+ - Many GraphWalker examples use the `v_` prefix for nodes (vertex) and `e_` for edges, but it is not mandatory.
 
 **Paths** generated from the model are the test sequences:
  - edges represent receiving inputs and performing some action in the SUT, and
