@@ -82,7 +82,7 @@ There are several goals for GraphWalker, e.g.:
 
  The generator and stopping conditions can be specified as parameters in the `@GraphWalker` annotation. In this case no `@Test` methods are needed. For example:
 
- ```
+ ```java
  @GraphWalker(start = "e_Init", pathGenerator = RandomPath.class, stopCondition = VertexCoverage.class, stopConditionValue = "100")
  ```
 
@@ -105,6 +105,8 @@ The GraphWalker website contains a good tutorial for getting familiar with the b
  - run tests using GraphWalker.
 
 Note: The tutorial does not use any real implementation, just println-s to simulate calling the SUT.
+
+Note: The test implementation defines a `TestBuilder()` to specify generators and stopping conditions. This is not recommended any more, use the `@GraphWalker` annotation instead.
 
 **CHECK**: create a screenshot the output of the `runFunctionalTest` test.
 
