@@ -118,7 +118,7 @@ Use the WindshieldWiper skeleton project from the `lab/model-based-testing` fold
   - `wiper-api`: interface of the SUT,
   - `wiper-impl`: implementation of the SUT only available as a JAR file,
   - `wiper-test`: project for the MBT model and test code.
-  1. The actual SUT is available in a jar file. In the `wiper-impl` folder execute the following command to install it to the local Maven repository:
+ 1. The actual SUT is available in a jar file. In the `wiper-impl` folder execute the following command to install it to the local Maven repository:
 
   ```
   mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file   -Dfile=wiper-impl-1.0-SNAPSHOT.jar
