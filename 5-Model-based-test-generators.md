@@ -80,7 +80,11 @@ There are several goals for GraphWalker, e.g.:
  - `graphwalker:generate-test-sources`: generates the interface from the model. The interface is placed inside the `target/generated-test-sources/graphwalker/` folder.
  - `graphwalker:test`: will call GraphWalker for all classes annotated with the `@GraphWalker` annotation.
 
- The generator and stopping conditions can be specified as parameters in the `@GraphWalker` annotation. In this case no `@Test` methods are needed.
+ The generator and stopping conditions can be specified as parameters in the `@GraphWalker` annotation. In this case no `@Test` methods are needed. For example:
+
+ ```
+ @GraphWalker(start = "e_Init", pathGenerator = RandomPath.class, stopCondition = VertexCoverage.class, stopConditionValue = "100")
+ ```
 
  An other option is to specify generators and stopping conditions imperatively in Java code in JUnit `@Test` methods. In this case the usual `test` goal should be called instead of `graphwalker:test`.
 
