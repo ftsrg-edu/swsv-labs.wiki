@@ -145,7 +145,7 @@ Use the WindshieldWiper skeleton project from the `lab/model-based-testing` fold
  1. Generate an interface from the model with `mvn graphwalker:generate-test-sources`.
    - It will create an interface in the `target` folder. Eclipse will not find it there, thus add `target/generated-test-sources/graphwalker` as a new source folder.
    - Run the `mvn graphwalker:test` command, it will not find any tests yet, but will compile the `WiperModel` interface.
-   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `Vertex` annotations for the model elements.
+   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
  1. The task is now to implement this interface in a test adaptation code.
   - Create a class called `WiperModelTest` under `src/test/java` in the proper package hierarchy.
   - Add the following annotation, extends and implements directives to the class:
