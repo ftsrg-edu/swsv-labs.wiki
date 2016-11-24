@@ -25,7 +25,7 @@ GraphWalker in a nutshell: GraphWalker
  - edges represent receiving inputs and performing some action in the SUT, and
  - nodes represent performing some validation that the SUT indeed behaved as expected and responded and/or moved to the expected state.
 
-The recommendation of the authors of GraphWalker is to try to model first with simple FSMs, and use only EFSMs (variables) when necessary, as  
+The recommendation of the authors of GraphWalker is to try to model first with simple FSMs, and use only EFSMs (variables) when necessary, as it greatly increases complexity.
 
 SEE: [GraphWalker modeling syntax](http://graphwalker.github.io/yed_model_syntax/)
 
