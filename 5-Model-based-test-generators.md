@@ -138,7 +138,8 @@ Use the WindshieldWiper skeleton project from the `lab/model-based-testing` fold
 
  1. Create a model representing the behavior of the SUT.
   - Use the `WiperModel.graphml` file in `wiper-test/test/resources`
-  - Pay attention that the model should be abstract and not necessarily contain every detail.
+  - Pay attention that the model should be abstract and not necessarily contain every detail. The model should use keywords (events, states) from the specification and the domain, and not from the implementation.
+  - Try to work in an iterative way: create first a model without the auto mode.
   - Did you find anything ambiguous or missing in the specification during model development?
  1. Check the syntax of your model with the command `mvn graphwalker:validate-test-models`
  1. Take a look at the `wiper-api` project. It consists of the following main parts:
