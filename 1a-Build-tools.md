@@ -1,3 +1,8 @@
+Prerequisites
+ * Java 1.8
+ * Apache Maven 3.5
+ * Eclipse
+
 # Maven basics
 
 [Maven](https://maven.apache.org) is software project management tool that can help to build, test and manage the dependencies of Java projects.
