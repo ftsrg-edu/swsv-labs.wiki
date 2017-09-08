@@ -1,15 +1,21 @@
-Prerequisites
+**Prerequisites**
  * Java 1.8
  * Apache Maven 3.5
  * Eclipse
 
-# Maven basics
+# Build automation
+
+Building complex software projects is a challenging task. Building the different modules and artifacts, tracking the dependencies and doing the integration build requires systematic solution.
+
+In this course we'll use Maven to build Java projects.
+
+## Maven basics
 
 [Maven](https://maven.apache.org) is software project management tool that can help to build, test and manage the dependencies of Java projects.
 
 In the home assignment we will use an application that is built with Maven, therefore it is essential to know at least the basics of Maven.
 
-## Main features of Maven
+### Main features of Maven
 
 - _Declarative approach_: build steps are declared in an XML file called Project Object Model (POM) instead of creating script files.
 - _Dependency management_: correct versions of declared dependencies are automatically downloaded and used in the project.
@@ -97,14 +103,14 @@ The first part defines the metadata of the project. Next, the dependencies of th
 
 See: [POM reference](https://maven.apache.org/pom.html)
 
-## Maven tooling
+### Maven tooling
 
 Maven can be invoked in several ways:
 
 - CLI: the `mvn` command is the command-line interface for Maven.
 - Eclipse: the M2Eclipse (or m2e for short) is a plugin for integrating Maven into the Eclipse IDE.
 
-### Maven CLI
+#### Maven CLI
 
 Try out the most basic use case of Maven.
 
@@ -141,7 +147,7 @@ See: [Maven in 5 Minutes](https://maven.apache.org/guides/getting-started/maven-
 
 See: [Maven Getting Started Guide](https://maven.apache.org/guides/getting-started/index.html) for further details on how to add resources and configure plugins.
 
-### Maven in Eclipse
+#### Maven in Eclipse
 
 1. Download/open an Eclipse IDE and install the [m2e](http://www.eclipse.org/m2e/) plugin if it is not already installed.
 1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_
@@ -153,7 +159,7 @@ Figure 1: Running Maven build inside Eclipse
 
 **CHECK: create a screenshot showing a successful Maven build inside Eclipse**
 
-#### Tips
+##### Tips
 
 - _Problem_: The Maven compilation fails in Eclipse:
 
@@ -165,3 +171,38 @@ Figure 1: Running Maven build inside Eclipse
   *Solution:* Modify the Eclipse settings so that it uses your JDK installation instead of JRE. See more [here]( http://stackoverflow.com/questions/19655184/no-compiler-is-provided-in-this-environment-perhaps-you-are-running-on-a-jre-ra).
 - If the `pom.xml` has errors on lines containing `<execution>` tags, press Ctrl+1 and click "Search for connectors" (or "Discover new m2e connectors" in Eclipse Neon). This will install "m2e connector for build-helper-maven-plugin".
 - If there is a problem try to go to the command line, clean then build the project to see whther the problem is with the pom.xml or if something was cached/not refreshed in Eclipse.
+
+#### Maven in IntelliJ
+
+TODO
+
+# Continuous Integration
+
+Continuous Integration (CI) usually refers to integrating, building, and testing code frequently. It means a pipeline, that starts at the version control system and goes through on the building, testing and also deployment phases (sometimes called also continuous delivery or continuous deployment).
+
+A continuous integration framework provides support to execute the required tools in the continuous integration pipeline and manages the build artifacts.
+
+* **Hudson** and its fork **Jenkins** share the same code base and very similar set of features. Both are easy to extend, powerful and free. Their main advantage is in the number of plugins and community support. They are a self-hosted solution and use a web-based GUI to configure and execute the pipelines. Starting from version 2 they provide also support for declarative pipeline description by using a Jenkinsfile.
+* **Travis CI** is a hosted continuous integration service for the open source community and is very well integrated with GitHub. The main strength of Travis is its simplicity. Unlike Jenkins, which allows almost unlimited plugins, complicated flows, etc., Travis is based on a single file, `.travis.yml`, that resides in the root of your code and describes the build pipeline.
+
+During the laboratory we'll use Travis to learn the basics of the CI frameworks.
+
+## Travis
+
+For most of the time, Travis knows what should be done without any need to explicitly define the flow. For example, if there is the `build.gradle` file, Travis will understand that it should be compiled, tested, etc. using Gradle. It inspects your code and acts accordingly. One can switch from Ant to Maven to Gradle without making any changes to Travis or the configuration file.
+
+Travis has a strong dependency with Git. In cases when some other version controls system is used, Travis is not a good option. If, on the other hand, you are using Git, working with Travis is like forgetting that CI even exists. Whenever the code is pushed to the repo Travis will detect it and act depending on changes in the code (including `.travis.yml`). If there is a problem, you will be notified by email. Travis notifications can also be integrated to other services such as Slack.
+
+Keeping CI configuration (`.travis.yml`) as integral part of the code brings advantages. Through that configuration, you tell it what to do and it does it.
+
+To use Travis CI four steps are needed:
+
+1. Register to [Travis CI](https://travis-ci.org) (for public projects) or [Travis CI](https://travis-ci.com) (for private projects).
+2. Activate your GitHub Repositories in your Travis profile.
+3. Add `.travis.yml` file to your repository.
+4. Trigger your first build with a `git push`.
+
+For more information see the following Travis tutorials:
+* [Travis CI for Complete Beginners](https://docs.travis-ci.com/user/for-beginners)
+* [Getting started](https://docs.travis-ci.com/user/getting-started/)
+* [Customizing the Build](https://docs.travis-ci.com/user/customizing-the-build) (until the *Breaking the Build* section)
