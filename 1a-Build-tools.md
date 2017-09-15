@@ -1,7 +1,7 @@
 **Prerequisites**
  * Java 1.8
  * Apache Maven 3.5
- * Eclipse
+ * Eclipse Oxygen for Java Developers or IntelliJ Community
 
 # Build automation
 
@@ -150,8 +150,10 @@ See: [Maven Getting Started Guide](https://maven.apache.org/guides/getting-start
 #### Maven in Eclipse
 
 1. Download/open an Eclipse IDE and install the [m2e](http://www.eclipse.org/m2e/) plugin if it is not already installed.
-1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_
+1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_ (IMPORTANT: always import it as a Maven project and not as a normal project!)
 1. You can invoke Maven builds from the _Run As_ menu (Figure 1)
+1. If you choose _3 Maven build_, then you can specify in the dialog window the goal to execute (e.g. compile or test). Otherwise, you can select one of the predefined goals from the list.
+1. Check the console output to see whether the build was successful.
 
 ![Running Maven build inside Eclipse](images/maven/eclipse-maven-runas.png)
 
