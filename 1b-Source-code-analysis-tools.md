@@ -1,10 +1,14 @@
-We will try out two static analysis tools for verifying source code:
-* [FindBugs](http://findbugs.sourceforge.net/)
-* [SonarQube](http://www.sonarqube.org/)
+**Prerequisites**:
+* [FindBugs](http://findbugs.sourceforge.net/) Eclipse plug-in
+* [SonarQube](http://www.sonarqube.org/) 6.5
+
+Goal: We will try out two static analysis tools for verifying source code.
 
 # FindBugs
 
 ## Getting FindBugs
+
+FindBugs is a simple tool that concentrates on finding problems that matter without many false positives. It has not been updated recently, but it still works well, that is why we recommend.
 
 [FindBugs](http://findbugs.sourceforge.net/) can be used from command line and from a graphical user interface as well, but in this lab we will use the Eclipse plug-in. This requires an [Eclipse](http://www.eclipse.org/) IDE. To install the FindBugs plug-in, do the following steps.
 
