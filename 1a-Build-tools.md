@@ -183,6 +183,8 @@ Figure 1: Running Maven build inside Eclipse
 
 ![Running Maven build inside IntelliJ](images/maven/intellij-maven-project-window.png)
 
+Figure 2: Running Maven build inside IntelliJ
+
 If you update later the pom.xml (e.g. with new dependencies), do not forget to re-import it to reflect the changes inside the IntelliJ IDE.
 
 See: [Maven in IntelliJ](https://www.jetbrains.com/help/idea/maven.html) for more details.
@@ -200,7 +202,7 @@ During the laboratory we'll use Travis to learn the basics of the CI frameworks.
 
 ## Travis
 
-For most of the time, Travis knows what should be done without any need to explicitly define the flow. For example, if there is the `build.gradle` file, Travis will understand that it should be compiled, tested, etc. using Gradle. It inspects your code and acts accordingly. One can switch from Ant to Maven to Gradle without making any changes to Travis or the configuration file.
+For most of the time, Travis knows what should be done without any need to explicitly define the flow. For example, if there is the `pom.xml` file, Travis will understand that it should be compiled, tested, etc. using Maven. It inspects your code and acts accordingly. One can switch from Ant to Maven to Gradle without making any changes to Travis or the configuration file.
 
 Travis has a strong dependency with Git. In cases when some other version controls system is used, Travis is not a good option. If, on the other hand, you are using Git, working with Travis is like forgetting that CI even exists. Whenever the code is pushed to the repo Travis will detect it and act depending on changes in the code (including `.travis.yml`). If there is a problem, you will be notified by email. Travis notifications can also be integrated to other services such as Slack.
 
@@ -208,10 +210,11 @@ Keeping CI configuration (`.travis.yml`) as integral part of the code brings adv
 
 To use Travis CI four steps are needed:
 
+1. Upload the sample project to a new public GitHub repository under your own account. (Or if you have a small public project, you can use that also.)
 1. Register to [Travis CI](https://travis-ci.org) (for public projects) or [Travis CI](https://travis-ci.com) (for private projects).
-2. Activate your GitHub Repositories in your Travis profile.
-3. Add `.travis.yml` file to your repository.
-4. Trigger your first build with a `git push`.
+1. Activate your GitHub Repositories in your Travis profile.
+1. Add the `.travis.yml` file to your repository.
+1. Trigger your first build with a new commit and `git push`.
 
 For more information see the following Travis tutorials:
 * [Travis CI for Complete Beginners](https://docs.travis-ci.com/user/for-beginners)
