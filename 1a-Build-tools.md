@@ -176,7 +176,16 @@ Figure 1: Running Maven build inside Eclipse
 
 #### Maven in IntelliJ
 
-TODO
+1. Open IntelliJ and select _Import project_ from the start screen. Select the folder where the application's pom.xml is located.
+1. Check the import options (the defaults will be good for now).
+1. You can execute Maven goals from the _Maven Projects_ window (docked on the right side initially).
+1. Execute one of the life cycle goals, and check the output in the Run window.
+
+![Running Maven build inside IntelliJ](images/maven/intellij-maven-project-window.png)
+
+If you update later the pom.xml (e.g. with new dependencies), do not forget to re-import it to reflect the changes inside the IntelliJ IDE.
+
+See: [Maven in IntelliJ](https://www.jetbrains.com/help/idea/maven.html) for more details.
 
 # Continuous Integration
 
