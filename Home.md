@@ -2,7 +2,7 @@
 
 Materials for the laboratory exercises:
 
-1. Static techniques: Verifying specification and source code
+1. Build automation and static code analysis
     1. [[Build tools|1a-Build-tools]] 
     1. [[Static source code analysis tools|1b-Source-code-analysis-tools]]
 
