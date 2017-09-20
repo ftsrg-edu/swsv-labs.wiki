@@ -149,8 +149,10 @@ See: [Maven Getting Started Guide](https://maven.apache.org/guides/getting-start
 
 #### Maven in Eclipse
 
+(If you are more familiar with the IntelliJ IDE, see the next section instead of this one.)
+
 1. Download/open an Eclipse IDE and install the [m2e](http://www.eclipse.org/m2e/) plugin if it is not already installed.
-1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_ (IMPORTANT: always import it as a Maven project and not as a normal project!)
+1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_ (**IMPORTANT**: always import it as a Maven project and not as a normal project!)
 1. You can invoke Maven builds from the _Run As_ menu (Figure 1)
 1. If you choose _3 Maven build_, then you can specify in the dialog window the goal to execute (e.g. compile or test). Otherwise, you can select one of the predefined goals from the list.
 1. Check the console output to see whether the build was successful.
@@ -171,7 +173,7 @@ Figure 1: Running Maven build inside Eclipse
   ```
 
   *Solution:* Modify the Eclipse settings so that it uses your JDK installation instead of JRE. See more [here]( http://stackoverflow.com/questions/19655184/no-compiler-is-provided-in-this-environment-perhaps-you-are-running-on-a-jre-ra).
-- If the `pom.xml` has errors on lines containing `<execution>` tags, press Ctrl+1 and click "Search for connectors" (or "Discover new m2e connectors" in Eclipse Neon). This will install "m2e connector for build-helper-maven-plugin".
+- If the `pom.xml` has errors on lines containing `<execution>` tags, press Ctrl+1 and click "Search for connectors" (or "Discover new m2e connectors" in other Eclipse versions). This will install "m2e connector for build-helper-maven-plugin".
 - If there is a problem try to go to the command line, clean then build the project to see whther the problem is with the pom.xml or if something was cached/not refreshed in Eclipse.
 
 #### Maven in IntelliJ
@@ -186,6 +188,8 @@ Figure 1: Running Maven build inside Eclipse
 Figure 2: Running Maven build inside IntelliJ
 
 If you update later the pom.xml (e.g. with new dependencies), do not forget to re-import it to reflect the changes inside the IntelliJ IDE.
+
+**CHECK: create a screenshot showing a successful Maven build inside IntelliJ**
 
 See: [Maven in IntelliJ](https://www.jetbrains.com/help/idea/maven.html) for more details.
 
@@ -215,6 +219,8 @@ To use Travis CI four steps are needed:
 1. Activate your GitHub Repositories in your Travis profile.
 1. Add the `.travis.yml` file to your repository.
 1. Trigger your first build with a new commit and `git push`.
+
+**CHECK: create a screenshot showing a successful Travis build**
 
 For more information see the following Travis tutorials:
 * [Travis CI for Complete Beginners](https://docs.travis-ci.com/user/for-beginners)
