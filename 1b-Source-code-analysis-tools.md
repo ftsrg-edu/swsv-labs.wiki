@@ -79,29 +79,23 @@ See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/
 1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to see the (currently empty) SonarQube dashboard.
 1. You can log in with the default _admin / admin_ credential to configure settings (but it we won't need it for the current exercises).
 
-## Running SonarQube from command line
+## Running SonarQube from Maven
 
-1. In order to run static analysis from the command line, SonarQube Scanner also has to be downloaded from [here](http://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner) and extracted to some location.
+SonarQube analysis can be easily integtrated into a Maven build.
 
-1. Create a configuration file with the name _sonar-project.properties_ in the **root directory of the project to analyze**. For the _json.simple_ example, put the following content in the file. If you work on your own project, replace the required fields.
+1. Open the _pom.xml_ of the json.simple project and understand it contents. Use the Maven documentation to identify a setting you are not familiar with.
+1. Build the project and run its tests
 
   ```
-  # Required metadata
-  sonar.projectKey=com.googlecode.json-simple
-  sonar.projectName=JSON.simple
-  sonar.projectVersion=1.1.1
-
-  # Comma-separated paths to directories with sources (required)
-  sonar.sources=src
-
-  # Language
-  sonar.language=java
-
-  # Encoding of the source files
-  sonar.sourceEncoding=UTF-8
+  mvn test
   ```
 
-1. Open a new terminal window and go to the root folder of the project (where _sonar-project.properties_ is located). Call  `sonar-scanner` (Linux) or `sonar_scanner.bat` (Windows) from the _bin_ folder of SonarQube Scanner using its _full path_.
+1. For running a default SonarQube analysis there is no need to add anything to the pom.xml, just execute the `sonar:sonar` goal.
+
+  ```
+  mvn sonar:sonar
+  ```
+
 1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to go to the SonarQube dashboard (Figure 3).
 
 ![SonarQube dashboard](images/sourceanalysis/sonarqube.png)
@@ -116,28 +110,7 @@ Click on the name of the project and inspect the results.
 1. On the _Issues_ page you can see and filter the bugs, vulnerabilities and code smells.
 1. On the _Measures_ page you can see different metrics about the project along with estimated efforts.
 
-**CHECK: create a screenshot of the project's homepage. Pick an interesting bug and take a screenshot of that too.**
-
-## Running SonarQube from Maven
-
-SonarQube analysis can be easily integtrated into a Maven build.
-
-1. Open the _pom.xml_ of the json.simple project and understand it contents. Use the Maven documentation to identify a setting you are not familiar with.
-1. Build the project and run its tests
-
-  ```
-  mvn test
-  ```
-
-1. For running a default SonarQube analysis there is no need to add anything to the pom.xml, just execute the _sonar:sonar_ goal.
-
-  ```
-  mvn sonar:sonar
-  ```
-
-1. View the results on the SonarQube dashboard.
-
-**CHECK: create a screenshot from the command line output of the scan started from Maven.**
+**CHECK: Pick an interesting bug and take a screenshot.**
 
 The code analysis can be customized with additional parameters.
 
