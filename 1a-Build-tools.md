@@ -214,15 +214,15 @@ Keeping CI configuration (`.travis.yml`) as integral part of the code brings adv
 
 To use Travis CI four steps are needed:
 
-1. Upload the sample project to a new public GitHub repository under your own account. (Or if you have a small public project, you can use that also.)
-1. Register to [Travis CI](https://travis-ci.org) (for public projects) or [Travis CI](https://travis-ci.com) (for private projects).
-1. Activate your GitHub Repositories in your Travis profile.
-1. Add the `.travis.yml` file to your repository.
-1. Trigger your first build with a new commit and `git push`.
+ 1. Upload the sample project to a new public GitHub repository under your own account. (Or if you have a small public project, you can use that also.)
+ 1. Register to [Travis CI](https://travis-ci.org) (for public projects) or [Travis CI](https://travis-ci.com) (for private projects).
+ 1. Activate your GitHub Repositories in your Travis profile.
+ 1. Add the `.travis.yml` file to your repository. Be sure to add it to the root of the repository.
+ 1. See the [Getting started](https://docs.travis-ci.com/user/getting-started/) document for what to write in the file.
+ 1. Trigger your first build with a new commit and `git push`.
 
 **CHECK: create a screenshot showing a successful Travis build**
 
 For more information see the following Travis tutorials:
 * [Travis CI for Complete Beginners](https://docs.travis-ci.com/user/for-beginners)
-* [Getting started](https://docs.travis-ci.com/user/getting-started/)
 * [Customizing the Build](https://docs.travis-ci.com/user/customizing-the-build) (until the *Breaking the Build* section)
