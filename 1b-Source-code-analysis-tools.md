@@ -8,7 +8,7 @@ Goal: We will try out two static analysis tools for verifying source code.
 
 ## Getting FindBugs
 
-FindBugs is a simple tool that concentrates on finding problems that matter without many false positives. It has not been updated recently, but it still works well, that is why we recommend.
+FindBugs is a simple tool that concentrates on finding problems that matter without many false positives. It has not been updated recently, but it still works well, that is why we recommend it.
 
 [FindBugs](http://findbugs.sourceforge.net/) can be used from command line and from a graphical user interface as well, but in this lab we will use the Eclipse plug-in. This requires an [Eclipse](http://www.eclipse.org/) IDE. To install the FindBugs plug-in, do the following steps.
 
@@ -77,7 +77,7 @@ See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/
   ```
 
 1. Open [http://localhost:9000/](http://localhost:9000/) in a browser to see the (currently empty) SonarQube dashboard.
-1. You can log in with the default _admin / admin_ credential to configure settings (but it we won't need it for the current exercises).
+1. You can log in with the default _admin / admin_ credential to configure settings (but we won't need it for the current exercises).
 
 ## Running SonarQube from Maven
 
