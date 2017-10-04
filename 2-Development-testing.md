@@ -1,4 +1,10 @@
-Input: [source code for the lab](https://github.com/FTSRG/swsv/tree/master/lab/development-testing)
+**Prerequisites**:
+* Some Java IDE (Eclipse, IntelliJ...)
+* JUnit 4, Mockito 2 (through Maven)
+
+**Goal**: get familiar with unit testing, code coverage and isolation with mocks and stubs..
+
+**Input**: [source code for the lab](https://github.com/FTSRG/swsv-labs/tree/master/development-testing)
 
 # 1. Unit tests
 
