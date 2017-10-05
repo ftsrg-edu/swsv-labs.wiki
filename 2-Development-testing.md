@@ -169,7 +169,7 @@ The unit testing of class `GT4500` requires the isolation of external dependenci
 
 **CHECK: create and annotate a screenshot about, which one you chose and where did you implement it.**
 
-_**Note**_: The Spaceship project uses Maven to handle external libraries (such as JUnit, Mockito). Thus, when the class `GT4500` must be modified, the project shall be recompiled using Run As --> Maven Clean, then Run As --> Maven Install. When modifying the tests, this step can be omitted.
+_**Note for Eclipse**_: The Spaceship project uses Maven to handle external libraries (such as JUnit, Mockito). Thus, when the class `GT4500` must be modified, the project shall be recompiled using Run As --> Maven Clean, then Run As --> Maven Install. When modifying the tests, this step can be omitted.
 
 # Further reading
 
