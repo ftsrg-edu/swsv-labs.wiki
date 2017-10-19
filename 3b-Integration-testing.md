@@ -1,3 +1,8 @@
+**Prerequisites**
+ * Java 1.8
+ * Eclipse Neon or Oxygen (please use the updated Oxygen 1A version)
+  * Install the _Eclipse Plug-in Development Environment (PDE)_ (Help / )
+
 # Integration testing
 
 The goal of the lab is to experience how non-trivial is to test a SUT if it is integrated into a complex environment. Our example will be a simple plug-in for the Eclipse platform that presents in a view the numbers of different extensions the files in the current workspace have.
@@ -108,7 +113,8 @@ Let's use the most simplistic solution. In the _host_ Eclipse:
 
 1. Uncheck the _Clear_ option to disable clearing the content of the workspace before each execution, then close the run configuration settings dialog. (Danger: different test executions will be not independent!) 
 1. Switch to the `junit-workspace` workspace (_File / Switch workspace_) and create the test project and files there.
-1. Run the test, it should now compile.
+1. Switch back to the workspace, where the filecounter projects are. If the projects do not compile, reload the target platform.
+1. Run the test, it should be successful now.
 
 **CHECK** Create a screenshot showing the test code and that it was successful.
 
