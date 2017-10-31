@@ -1,12 +1,14 @@
 Author: [Dávid Honfi](https://github.com/davidhonfi)
 
+**Prerequisites**
+ * .NET framework 4.5 or higher
+ * Visual Studio 2015 Enterprise or higher
+
 ### 1. Introduction
 
 In this exercise, students will get familiar with **Microsoft IntelliTest** (formerly known as Microsoft Pex), a state-of-the-art code-based test generator tool. IntelliTest is able to automatically generate test inputs for source code written in C#. In the background, IntelliTest uses the symbolic execution technique, which attempts deriving inputs that are able to execute reachable parts of the source code.
 
 IntelliTest uses **Parameterized Unit Tests (PUTs)**, which are test methods extended with parameters. This idea was also introduced in the Developer Testing with JUnit exercise of this course. PUTs can be filled with the commonly used testing statements (Arrange/Act/Assert). By using IntelliTest, there is no need for defining inputs for the PUTs, because the tool generates them during a so-called Exploration phase (this is where symbolic execution is applied).
-
-IntelliTest is currently available only in the Enterprise version of Visual Studio 2015. Thus, during this exercise, this IDE will be used.
 
 ### 2. Simple test generation
 
