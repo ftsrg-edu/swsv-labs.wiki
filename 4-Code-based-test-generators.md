@@ -57,7 +57,7 @@ Try to answer the following questions for the methods `SwitchBranching`, `ForLoo
 
  1. Create a PUT method for `ConsumeService` by right-clicking on the method and selecting Create IntelliTest. This will show a window which asks for details for the new test project. In the current exercise, the default values are acceptable.
 
- 1. Try running IntelliTest on the PUT. What are your expectations? What are the results?
+ 1. Try running IntelliTest on the PUT by right-clicking on the newly generated method. What are your expectations? What are the results?
 
  1. Click on the yellow warning sign found in the top bar of the IntelliTest window. The warning message states the following: `could not guess how to create SWSV.Complex.ServiceManager`
 
@@ -73,11 +73,11 @@ Try to answer the following questions for the methods `SwitchBranching`, `ForLoo
 
 Now IntelliTest is able to obtain an instance of `ServiceManager`. However, the documentation of the method has constraints on its behavior that must be also taken into account during test generation. 
 
- 1. For specifying additional constraints pre- and postconditions can be used with special statements in the PUT method. 
+ 1. For specifying additional constraints pre- and postconditions can be used with special statements in the PUT method. These are assumptions and assertions that are able to guide IntelliTest to generate relevant test cases.
  
  1. The documentation of method `ConsumeService` states that parameter `manager` is known to non-null. Moreover, the result of this method can be only chosen from the following values: -1, 0, 1, 2. 
 
- 1. Define these requirements into the PUT using assumptions ([`PexAssume.XXX()`](https://msdn.microsoft.com/en-us/library/microsoft.pex.framework.pexassume.aspx)) and assertions ([`PexAssert.XXX()`](https://msdn.microsoft.com/en-us/library/microsoft.pex.framework.pexassert.aspx)).
+ 1. Define these requirements **into the PUT** using assumptions ([`PexAssume.XXX()`](https://msdn.microsoft.com/en-us/library/microsoft.pex.framework.pexassume.aspx)) and assertions ([`PexAssert.XXX()`](https://msdn.microsoft.com/en-us/library/microsoft.pex.framework.pexassert.aspx)). Note that assumptions are only usable if they are located before calling into the method under test. Accordingly, assertions are only used after the invocation to the method under test.
 
 **CHECK: Create a screenshot of the PUT you filled with assumptions and assertions for method `ConsumeService`.**
 
