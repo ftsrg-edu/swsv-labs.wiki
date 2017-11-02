@@ -111,7 +111,7 @@ The previous parts of the lab exercise ignored the background functionality of I
 
 A symbolic execution of a program can be represented in a so-called symbolic execution tree. The nodes are representing places in the source code, while directed edges are drawn when a symbolic execution path is executed through the connected nodes. The visual representation also contains several additional information regarding the nodes and the execution.
 
-*Building from source:** Download the source code of SEViz from [here](http://github.com/ftsrg/seviz). This is a Visual Studio extension that is able to visualize the test generation process of IntelliTest. Follow the instructions provided on the website of the tool for building the solution and installing it into Visual Studio using its `.vsix` file. Alternatively, you can run SEViz in an experimental instance of Visual Studio.
+**Building from source:** Download the source code of SEViz from [here](http://github.com/ftsrg/seviz). This is a Visual Studio extension that is able to visualize the test generation process of IntelliTest. Follow the instructions provided on the website of the tool for building the solution and installing it into Visual Studio using its `.vsix` file. Alternatively, you can run SEViz in an experimental instance of Visual Studio.
 **Using the release:** Another option is to download the release of the tool from [here for VS2015](https://share.mit.bme.hu/index.php/s/5G7hT3u3ruX2JGK) or [here for VS2017](https://share.mit.bme.hu/index.php/s/W9jv9CFO4EkxWBm).
 
 1. **Open the `SWSV.Simple` solution again**, which was used previously in the tutorial part.
