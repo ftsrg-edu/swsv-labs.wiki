@@ -92,7 +92,7 @@ After executing IntelliTest again, it can be noticed that only one test case is 
 1. The only way to alleviate this is to parameterize the previously created factory method with the required state of
 the service. This enables IntelliTest to choose from a specific state of the service. 
 
-1. Extend your factory method for class `ServiceManager` with new parameter(s). Based on the new parameter(s), the method should be able to return the `ServiceManager` and its `Service` instance in various states.
+1. Extend your factory method for class `ServiceManager` with new parameter(s). Based on the new parameter(s), the method should be able to return the `ServiceManager` and its `Service` instance in various states. **NOTE:** After changing the parameters of the factory, the already generated tests will not compile. To tackle this issue, delete the file containing the already generated tests (seek for a .g.cs file underneath the file containing the PUT).
 
 **CHECK: Create a screenshot of the extended factory method.**
 
