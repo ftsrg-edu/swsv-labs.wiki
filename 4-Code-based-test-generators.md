@@ -105,16 +105,15 @@ Run IntelliTest again on the PUT.
 **CHECK: Create a screenshot of the generated test cases that use the extended factory method.**
 
 ### 4. Visualizing test generation [OPTIONAL]
-**NOTE: The tool used in this task works only with Visual Studio 2015 Enterprise.**
 **NOTE: This task is only for those, who are interested in the background of symbolic execution. It is optional, no extra reward will be given.**
 
 The previous parts of the lab exercise ignored the background functionality of IntelliTest. Taking a little bit deeper look into IntelliTest may help understanding the workflow of symbolic execution-based test generation. Thus, in the final part of this exercise, visualization of symbolic execution is applied for that purpose.
 
 A symbolic execution of a program can be represented in a so-called symbolic execution tree. The nodes are representing places in the source code, while directed edges are drawn when a symbolic execution path is executed through the connected nodes. The visual representation also contains several additional information regarding the nodes and the execution.
 
-0. Download the source code of SEViz from [here](http://github.com/ftsrg/seviz). This is a Visual Studio extension that is able to visualize the test generation process of IntelliTest.
-0. Follow the instructions provided on the website of the tool for building the solution and installing it into Visual Studio using its `.vsix` file. Alternatively, you can run SEViz in an experimental instance of Visual Studio.
-0. Another option is to download the release of the tool from [here](https://share.mit.bme.hu/index.php/s/5G7hT3u3ruX2JGK).
+*Building from source:** Download the source code of SEViz from [here](http://github.com/ftsrg/seviz). This is a Visual Studio extension that is able to visualize the test generation process of IntelliTest. Follow the instructions provided on the website of the tool for building the solution and installing it into Visual Studio using its `.vsix` file. Alternatively, you can run SEViz in an experimental instance of Visual Studio.
+**Using the release:** Another option is to download the release of the tool from [here for VS2015](https://share.mit.bme.hu/index.php/s/5G7hT3u3ruX2JGK) or [here for VS2017](https://share.mit.bme.hu/index.php/s/W9jv9CFO4EkxWBm).
+
 1. **Open the `SWSV.Simple` solution again**, which was used previously in the tutorial part.
 2. Create PUTs for the four methods found in class `Simple` by right-clicking on the class name and selecting Create IntelliTest.
 3. Add `SEViz.Monitoring.dll` as reference to the previously created test project by right-clicking on the References in the test project tree and selecting Add Reference. The dll can be found in the SEViz build directory (`..\SEViz\SEViz.Monitoring\bin\Debug\`).
