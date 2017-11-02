@@ -114,6 +114,7 @@ A symbolic execution of a program can be represented in a so-called symbolic exe
 
 0. Download the source code of SEViz from [here](http://github.com/ftsrg/seviz). This is a Visual Studio extension that is able to visualize the test generation process of IntelliTest.
 0. Follow the instructions provided on the website of the tool for building the solution and installing it into Visual Studio using its `.vsix` file. Alternatively, you can run SEViz in an experimental instance of Visual Studio.
+0. Another option is to download the release of the tool from [here](https://share.mit.bme.hu/index.php/s/5G7hT3u3ruX2JGK).
 1. **Open the `SWSV.Simple` solution again**, which was used previously in the tutorial part.
 2. Create PUTs for the four methods found in class `Simple` by right-clicking on the class name and selecting Create IntelliTest.
 3. Add `SEViz.Monitoring.dll` as reference to the previously created test project by right-clicking on the References in the test project tree and selecting Add Reference. The dll can be found in the SEViz build directory (`..\SEViz\SEViz.Monitoring\bin\Debug\`).
