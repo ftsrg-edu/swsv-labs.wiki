@@ -110,50 +110,55 @@ Note: The test implementation defines a `TestBuilder()` to specify generators an
 
 **CHECK**: create a screenshot the output of the `runFunctionalTest` test.
 
-### Exercise
+### Windshield wiper exercise
 
 In this exercise we will create the model from a specification, and write the adaptation code interacting with a Java implementation. (The system to model is greatly simplified compared to reality to fit the timeframe of the lab.)
 
-**Specification**: The system under test is an automatic, rain-sensing windshield wiper controller. The controller receives the position the user sets for the wiper switch with possible values _off_, _speed one_, _speed two_ or _auto_. The controller in response sets the wiping interval for the wiper motor: for speed one it is 1 second and for speed two it is 0.5 seconds. In the auto mode the controller acts accordingly to the data received from the rain sensor: if the rain sensor reports light rain then it sets the interval to the same as used for speed one, while for heavy rain it sets the interval of speed two. If there is no rain, then it turns off the wiper (interval value 0).
+#### Specification
+
+The system under test is an automatic, rain-sensing windshield wiper controller. The controller receives the position the user sets for the wiper switch with possible values _off_, _speed one_, _speed two_ or _auto_. The controller in response sets the wiping interval for the wiper motor: for speed one it is 1 second and for speed two it is 0.5 seconds. In the auto mode the controller acts accordingly to the data received from the rain sensor: if the rain sensor reports light rain then it sets the interval to the same as used for speed one, while for heavy rain it sets the interval of speed two. If there is no rain, then it turns off the wiper (interval value 0).
 
 Your task is to test that the controller sets the correct interval values.
 
-Use the WindshieldWiper skeleton project from the `lab/model-based-testing` folder in this repository.
+#### Project setup
 
- 1. The project consists of three sub-modules:
-  - `wiper-api`: interface of the SUT,
-  - `wiper-impl`: implementation of the SUT only available as a JAR file,
-  - `wiper-test`: project for the MBT model and test code.
- 1. The actual SUT is available in a jar file. In the `wiper-impl` folder execute the following command to install it to the local Maven repository:
+Use the WindshieldWiper skeleton project from the `model-based-testing` folder in this repository.
+
+* The project consists of three sub-modules:
+  * `wiper-api`: interface of the SUT,
+  * `wiper-impl`: implementation of the SUT only available as a JAR file,
+  * `wiper-test`: project for the MBT model and test code.
+* The actual SUT is available in a jar file. In the `wiper-impl` folder execute the following command to install it to the local Maven repository:
 
   ```
   mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file   -Dfile=wiper-impl-1.0-SNAPSHOT.jar
   ```
 
-  1. Change back to the `WindshieldWiper` folder and install the other projects in the local repository (in this way the test module will always find the api module).
+* Change back to the `WindshieldWiper` folder and install the other projects in the local repository (in this way the test module will always find the api module).
 
   ```
   mvn install
   ```
 
- 1. Create a model representing the behavior of the SUT.
+#### Tasks
+
+* Create a model representing the behavior of the SUT.
   - Use the `WiperModel.graphml` file in `wiper-test/test/resources`
   - Pay attention that the model should be abstract and not necessarily contain every detail. The model should use keywords (events, states) from the specification and the domain, and not from the implementation.
   - Try to work in an iterative way: create first a model without the auto mode.
   - Did you find anything ambiguous or missing in the specification during model development?
- 1. Check the syntax of your model with the command `mvn graphwalker:validate-test-models`
- 1. Take a look at the `wiper-api` project. It consists of the following main parts:
+* Check the syntax of your model with the command `mvn graphwalker:validate-test-models`
+* Take a look at the `wiper-api` project. It consists of the following main parts:
   - Interface of the SUT: `WiperController`
   - Two enums used in the interface: `WiperMode`, `RainMode`
   - The SUT calls the wiper motor, which has the following interface: `WiperMotor`
-
- 1. Take a look at the `wiper-test` project. From now on work in this project.
+* Take a look at the `wiper-test` project. From now on work in this project.
   - A sample method in `WiperControllerTest` shows how the SUT can be instantiated (the implementation for the WiperMotor is not available, therefore some kind of test double needs to be used).
- 1. Generate an interface from the model with `mvn graphwalker:generate-test-sources`.
-   - It will create an interface in the `target` folder. Eclipse will not find it there, thus add `target/generated-test-sources/graphwalker` as a new source folder.
-   - Run the `mvn graphwalker:test` command, it will not find any tests yet, but will compile the `WiperModel` interface.
-   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
- 1. The task is now to implement this interface in a test adaptation code.
+* Generate an interface from the model with `mvn graphwalker:generate-test-sources`.
+  - It will create an interface in the `target` folder. Eclipse will not find it there, thus add `target/generated-test-sources/graphwalker` as a new source folder.
+  - Run the `mvn graphwalker:test` command, it will not find any tests yet, but will compile the `WiperModel` interface.
+  - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
+* The task is now to implement this interface in a test adaptation code.
   - Create a class called `WiperModelTest` under `src/test/java` in the proper package hierarchy.
   - Add the following annotation, extends and implements directives to the class:
 
@@ -163,11 +168,11 @@ Use the WindshieldWiper skeleton project from the `lab/model-based-testing` fold
  ```
 
   - Implement the methods defined in the interface:
-   - Methods for edges need to call the SUT and perform the appropriate actions.
-   - Methods for nodes need to check the state or interactions of the SUT.
+    - Methods for edges need to call the SUT and perform the appropriate actions.
+    - Methods for nodes need to check the state or interactions of the SUT.
 
- 1. Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
- 1. You can start test generation with `mvn graphwalker:test`
- 1. Did you find any problems in the implementation?
+* Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
+* You can start test generation with `mvn graphwalker:test`
+* Did you find any problems in the implementation?
 
 **CHECK**: Create a screenshot of your final test code and create a screenshot from the output of GraphWalker.
