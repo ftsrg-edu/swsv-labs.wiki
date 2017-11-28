@@ -108,7 +108,6 @@ Note: The tutorial does not use any real implementation, just println-s to simul
 
 Note: The test implementation defines a `TestBuilder()` to specify generators and stopping conditions. This is not recommended any more, use the `@GraphWalker` annotation instead.
 
-**CHECK**: create a screenshot the output of the `runFunctionalTest` test.
 
 ### Windshield wiper exercise
 
@@ -174,5 +173,7 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
 * Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
 * You can start test generation with `mvn graphwalker:test`
 * Did you find any problems in the implementation?
+
+**CHECK**: create a screenshot the your final model.
 
 **CHECK**: Create a screenshot of your final test code and create a screenshot from the output of GraphWalker.
