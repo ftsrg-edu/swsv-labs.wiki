@@ -174,6 +174,6 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
 * You can start test generation with `mvn graphwalker:test`
 * Did you find any problems in the implementation?
 
-**CHECK**: create a screenshot the your final model.
+**CHECK**: create a screenshot of your final model.
 
 **CHECK**: Create a screenshot of your final test code and create a screenshot from the output of GraphWalker.
