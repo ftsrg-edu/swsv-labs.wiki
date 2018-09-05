@@ -3,7 +3,7 @@
  * Apache Maven 3.5.x
  * Eclipse Oxygen for Java Developers OR IntelliJ Community OR any other text editor / IDE
 
-NOTE: If you are familiar with Maven or Travis, you can skip these exercises.
+**NOTE**: If you are familiar with Maven or Travis, you can skip these exercises.
 
 # Build automation
 
