@@ -1,7 +1,9 @@
 **Prerequisites**
  * Java 1.8
- * Apache Maven 3.5
- * Eclipse Oxygen for Java Developers or IntelliJ Community
+ * Apache Maven 3.5.x
+ * Eclipse Oxygen for Java Developers OR IntelliJ Community OR any other text editor / IDE
+
+NOTE: If you are familiar with Maven or Travis, you can skip these exercises.
 
 # Build automation
 
