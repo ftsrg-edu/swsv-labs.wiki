@@ -17,3 +17,7 @@ The goal of this lab session is to get familiar with all the tools we will use f
 1. A couple of issues have been opened to guide you. Finish those issues with your team.
 
 Please take the time to practice these basic tools if you are not familiar with them, they would be essential for the subsequent phases of the home assignment.
+
+To complete LAB0, finish all issues tagged with HF0 in the team's repository.
+
+CHECK: create a screenshot showing the updated team's repository.
