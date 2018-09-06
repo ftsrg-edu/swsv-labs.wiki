@@ -1,10 +1,10 @@
 # Lab materials for the SWSV course
 
-NOTE: updates for 2018 are still in progress, wait for the first lab session before starting the exercises.
+**NOTE**: updates for 2018 are still in progress, wait for the first lab session before starting the exercises.
 
 Materials for the laboratory exercises:
 
-1. [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Travis, Sonar, JUnit, Mockito...). If you are not familiar with these tools, check out these detailed exercises:
+1. [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Travis, Sonar...). If you are not familiar with these tools, check out these detailed exercises:
     1. [[Build tools (Maven, Travis)|0b-Build-tools]]
     1. [[Source code analysis tools (SonarQube)|0c-Source-code-analysis-tools]]
     1. [[Code review (GitHub pull requests)|0d-Code-review-in-GitHub]].
