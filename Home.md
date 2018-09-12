@@ -4,7 +4,7 @@
 
 Materials for the laboratory exercises:
 
-1. LAB0: [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Travis, Sonar...). 
+1. **LAB0**: [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Travis, Sonar...). 
    If you are not familiar with these tools, check out these detailed exercises:
     1. [[Build tools (Maven, Travis)|0b-Build-tools]]
     1. [[Source code analysis tools (SonarQube)|0c-Source-code-analysis-tools]]
