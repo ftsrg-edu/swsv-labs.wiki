@@ -6,6 +6,8 @@ Goal: We will try out two static analysis tools for verifying source code.
 
 # FindBugs
 
+**NOTE**: You could try out FindBugs successor called [SpotBugs](https://spotbugs.github.io/) instead of FindBugs. 
+
 ## Getting FindBugs
 
 FindBugs is a simple tool that concentrates on finding problems that matter without many false positives. It has not been updated recently, but it still works well, that is why we recommend it.
