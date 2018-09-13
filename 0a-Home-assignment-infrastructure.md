@@ -26,6 +26,6 @@ If you are not familiar with these tools, check out these detailed exercises. If
 
 Please take the time to practice these basic tools if you are not familiar with them, they would be essential for the subsequent phases of the home assignment.
 
-To complete LAB0, finish all issues tagged with HF0 in the team's repository.
+To complete LAB0, finish all issues tagged with HA0 in the team's repository.
 
 **CHECK**: create a screenshot showing the updated team's repository after all issues have been finished and upload it in the lab branch of your team's repository.
