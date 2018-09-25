@@ -14,9 +14,10 @@ The goal of this lab session is to get familiar with all the tools we will use f
 
 If you are not familiar with these tools, check out these detailed exercises. If you know how to use these tools, then these exercises are optional and you can proceed to the mandatory exercises.
 
- - [[Build tools (Maven, Travis)|0b-Build-tools]]
- - [[Source code analysis tools (SonarQube)|0c-Source-code-analysis-tools]]
- - [[Code review (GitHub pull requests)|0d-Code-review-in-GitHub]].
+ - [[Build tools (Maven, Travis)|0b-Build-tools]],
+ - [[Source code analysis tools (SonarQube)|0c-Source-code-analysis-tools]],
+ - [[Code review (GitHub pull requests)|0d-Code-review-in-GitHub]],
+ - [[Development testing (JUnit, Mockito)|0e-Development-testing]].
 
 ## Mandatory Exercises
 
