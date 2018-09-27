@@ -1,6 +1,6 @@
 # Preparation
 
-If you are working on the virtual machine in the lab, all tools are prepared in the `/home/meres/swsv` directory and you can **skip this preparation step**. Otherwise, if you are working on your own computer, you have to download and install [Infer](http://fbinfer.com/docs/getting-started.html) and [CPAchecker](https://cpachecker.sosy-lab.org/download.php).
+If you are working on the virtual machine in the lab, all tools are prepared in the `/home/meres/swsv` directory and you can **skip this preparation step**. Otherwise, if you are working on your own computer, you have to download and install [Infer](http://fbinfer.com/docs/getting-started.html) and [CPAchecker](https://cpachecker.sosy-lab.org/download.php). *Note, that Infer has binaries for OS X and Linux, whereas CPAchecker has binares for Linux and Windows.*
 
 # Infer
 
@@ -24,7 +24,7 @@ Infer supports various build systems, including Maven ([see full list](http://fb
 * Examine the results! As of the commit [9ae21a5](https://github.com/pedrovgs/Algorithms/commit/9ae21a5c070c9a97e05ef56b2d1f6d764b609f9e) there should be 5 bugs found, but the project might have changed since then.
   * Classify the bugs found! Are there any false alarms? If yes, was it trivial to detect that it is a false alarm?
   * Are there any potential bugs?
-  * **CHECK:** Create a screenshot of the list of bugs. Write next to each bug whether it is a false alarm or a pontential bug.
+  * **CHECK:** Create a screenshot of the list of bugs. Write next to each bug whether it is a false alarm or a pontential bug. *Hint: you can open the `infer-out/bugs.txt` file and write below/above each bug.*
   * If there are potential bugs, fix one of them! Run Infer again and examine the results!
   
 ## TripleGeo project
@@ -49,5 +49,5 @@ Infer supports various build systems, including Maven ([see full list](http://fb
   * The Source tab shows the original code.
 * Introduce an error in the program, e.g., by replacing `a = 0` with `a = 5` in the initialization!
 * Run CPAchecker again! Make sure to remove the `./output` folder first.
-* Examine the result again! CPAchecker should highlight the counterexample in the Control Flow Graph.
-* **CHECK:** Create a screenshot of the modified program and the counterexample on the CFG tab.
+* Examine the result again! CPAchecker should highlight the counterexample in the Control Flow Automata.
+* **CHECK:** Create a screenshot of the modified program and the counterexample on the CFA tab.
