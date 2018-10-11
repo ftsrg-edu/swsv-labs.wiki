@@ -10,7 +10,7 @@ Materials for the laboratory exercises:
 
 - **LAB2**: Test design and integration testing 
     - [[Combinatorial testing|2a-Combinatorial-testing]]
-    - [[Integration testing|2b-Integration-testing]]
+    - [[Integration testing|2b-Integration-testing]] (microservices)
 
 - **LAB3**: [[Code-based test generators|3-Code-based-test-generators]]
 
