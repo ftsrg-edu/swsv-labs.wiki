@@ -42,7 +42,7 @@ Figure 1: Contract tests ensure that the provider and all consumers of an interf
 [REST-assured](https://github.com/rest-assured/rest-assured) is a library that gives you a DSL (domain-specific language) for firing real HTTP requests against an API and evaluating the responses you receive.
 
 # Example project
-This lab is created from the article [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html#DatabaseIntegration) written by Ham Vocke. If you don't understand something you can look first there. We made modifications so, that only going through step-by-step on the article is not enough to complete this lab exercise.
+This lab is created from the article [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) written by Ham Vocke. If you don't understand something you can look first there. We made modifications so, that only going through step-by-step on the article is not enough to complete this lab exercise.
 
 Here are some useful diagram showing how the system was built up.
 
