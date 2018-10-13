@@ -8,8 +8,9 @@ Otherwise, if you are working on your computer you have to download and install 
  * Java JDK 1.8
  * Gradle
  * Postman for Windows/Linux
+  * Google Chrome Driver
 
-## Start a PostgreSQL database
+__Start a PostgreSQL database__
 
  You need to install and config a PostgreSQL database with the following configuration:
 
@@ -27,6 +28,12 @@ Otherwise, if you are working on your computer you have to download and install 
 ## Postman
  Postman makes API development faster and easier. Postman is a tool used to send requests and receive responses through a REST API, and you can use it to organize and save your API tests.
 
+## Wiremock
+[WireMock](http://wiremock.org/) is a tool that can mimic the behaviour of an HTTP API and capture the HTTP requests sent to that API. We can use it when we have to implement a feature which uses an HTTP API that is not ready, when we write unit tests for classes which use HTTP APIs or when we have to write integration, API, or end-to-end tests for features which use external HTTP APIs.
+
+## Rest-assured
+[REST-assured](https://github.com/rest-assured/rest-assured) is a library that gives you a DSL (domain-specific language) for firing real HTTP requests against an API and evaluating the responses you receive.
+
 ## Pact
 Contract testing is a way to ensure that services (such as an API provider and a client) can communicate with each other. [Pact](https://docs.pact.io/) is a CDC (consumer-driven contract) testing tool. This means the contract is written as part of the consumer tests. A major advantage of this pattern is that only parts of the communication that are actually used by the consumer(s) get tested.
 It has a sophisticated approach of writing tests for the consumer and the provider side, gives you stubs for separate services out of the box and allows you to exchange CDC tests with other teams.
@@ -35,11 +42,6 @@ It has a sophisticated approach of writing tests for the consumer and the provid
 
 Figure 1: Contract tests ensure that the provider and all consumers of an interface stick to the defined interface contract. With CDC tests consumers of an interface publish their requirements in the form of automated tests; the providers fetch and execute these tests continuously
 
-## Wiremock
-[WireMock](http://wiremock.org/) is a tool that can mimic the behaviour of an HTTP API and capture the HTTP requests sent to that API. We can use it when we have to implement a feature which uses an HTTP API that is not ready, when we write unit tests for classes which use HTTP APIs or when we have to write integration, API, or end-to-end tests for features which use external HTTP APIs.
-
-## Rest-assured
-[REST-assured](https://github.com/rest-assured/rest-assured) is a library that gives you a DSL (domain-specific language) for firing real HTTP requests against an API and evaluating the responses you receive.
 
 # Example project
 This lab is created from the article [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) written by Ham Vocke. If you don't understand something you can look first there. We made modifications so, that only going through step-by-step on the article is not enough to complete this lab exercise.
@@ -67,12 +69,39 @@ The project can be found here [https://github.com/FTSRG-VIMIMA01/lab02-integrati
 
  The Travis CI page of the project can be found here: [https://travis-ci.com/FTSRG-VIMIMA01/lab02-integration](https://travis-ci.com/FTSRG-VIMIMA01/lab02-integration)
 
+
+## Tips and recommendations
+
+### IntelliJ Idea
+
+ * You can find Gradle window in the IDE under View -> Tool Windows -> Gradle.
+ ![](images/integration-testing-services/view-gradle.png)
+
+ * You can open a terminal inside the IDE under View -> Tool Windows -> Terminal.
+ ![](images/integration-testing-services/view-terminal.png)
+
+ * You can run tests from terminal or from IDE.
+   * From terminal the output will be short, no stack trace, ...
+   ![](images/integration-testing-services/running-test-from-terminal.png)
+   * When you run test(s) from IDE, than you will get a more verbose output with stack trace in case of failing tests.
+   ![](images/integration-testing-services/running-test-from-ide.png)
+
+![](images/integration-testing-services/verbose-output.png)
+
+
+ * On some platform the IntelliJ Idea will not run test from default config. The following error may occur:
+ ![](images/integration-testing-services/running-test-error.png)
+    * You should choose JAR manifest to shorten command line, as the following picture shows:
+    ![](images/integration-testing-services/running-test-solution.png)
+
+
 ## Build & deploy
 
 1. Clone the repository to your machine.   
  ```
  git clone https://github.com/FTSRG-VIMIMA01/lab02-integration.git
   ```
+
 1. Claim a DarkSky API key (the external Weather API).
  * Sign up here [https://darksky.net/dev](https://darksky.net/dev) .
  * Get your private API key.   
@@ -81,13 +110,39 @@ The project can be found here [https://github.com/FTSRG-VIMIMA01/lab02-integrati
 ```
 weather.api_secret=a7f0fee465477b551444385b1*******
 ```
-1. Open IntelliJ Idea developer IDE and import the previously downloaded project. Choose Gradle project import.
+
+1. Claim your Google Places API key.
+ * Use [Google Developers Console](https://console.developers.google.com).
+ * It is easy and free, only thing you need is a Google account. [link](https://developers.google.com/maps/documentation/javascript/get-api-key#step-1-get-an-api-key)
+ * Make sure, that Places API is enabled.
+ ![](images/integration-testing-services/google-api-todo-1.png)
+ ![](images/integration-testing-services/google-api-todo-2.png)
+ * See more about Places API [here](https://developers.google.com/places/web-service/search#PlaceSearchRequests).
+ * **IMPORTANT** Modify the following file: _src\main\resources\application.properties_
+ ```
+ places.api_secret=AIzaSyCLlLCt-Wmu9J5oDMvYR9M_***********
+ ```
+
+1. Open IntelliJ Idea developer IDE and import the previously downloaded project as a Gradle project.
+  * Before importing the project into the IDE, make sure that Gradle plugin is enabled. Configure -> Plugins -> Gradle <= check in.
+  ![](images/integration-testing-services/intellij-plugins.png)
+  * Make sure, the import will be as Gradle project.
+  ![](images/integration-testing-services/import-gradle-0.png)
+  * Use default gradle wrapper.
+  ![](images/integration-testing-services/import-gradle.png)
+
 1. Build and then run test from Gradle.
  * There are several gradle targets you can use e.g. _build_, _check_.
  ```
  gradlew check
  ```
- * If some tests do not pass, then try to find the problem and repair it.
+   * If HelloE2ESeleniumTest fails, then there is a high probability, that you don't have chromedriver installed.
+    * On linux:
+    ```
+    sudo apt-get install chromium-chromedriver
+    ```
+    * On Windows, you should install Google Chrome.
+
 1. Now you should deploy the aplication to your local machine.
  * Make sure you added your API key to _application.properties_ file.
  * Make sure, that the database is running, accessible on the right port.   
@@ -102,36 +157,30 @@ weather.api_secret=a7f0fee465477b551444385b1*******
  _http://localhost:8080/weather_
  * __CHECK__ Create a screenshot with the REST API response.
 
-# Exercise I.
-Last night one of the developers committed a feature to the Person REST API. You can see it here:      [045f270](https://github.com/FTSRG-VIMIMA01/lab02-integration/commit/045f2708417c5fba9e952fd4fcdf41562d06fdf4).
-1. Your job is to extend the CDC testing (_with Pact_) to cover this new feature.
- * You can see an example of a contract test method in the example project [here](https://martinfowler.com/articles/practical-test-pyramid.html#ContractTests).
-  * You can find out more about _matching_ in the [docs](https://docs.pact.io/getting_started/matching).
-1. Run the new feature test again.
- * **CHECK** Create a screenshot from the tests, the new pact file and pact test output.
 
-# Excercise II.
+# Excercise I.
 During the day a new feature appeared. After dinner, you drank your coffee and you are ready to develop more tests. Here is the new feature: [github-compare](https://github.com/FTSRG-VIMIMA01/lab02-integration/compare/045f2708417c5fba9e952fd4fcdf41562d06fdf4...FTSRG-VIMIMA01:master#diff-7969c96e0d94d3e23d9f8a50f67f891dR68).   
-Long story short, our costumers really, really like coffee. We needed a feature to suggest them places nearby where they can drink delicious coffee.   
-Your job is to create integration tests for this new feature:
+Long story short, our costumers really, really like coffee. We needed a feature to suggest to them places nearby where they can drink delicious coffee.   
+Your job is to integration test this new feature:
  * firstly when the external dependency Google Places API is mocked (_with WireMock_),  
  * secondly create an end-to-end test (_use Rest-assured_).
 
-1. Claim your Google Places API key.
- * It is easy and free, only thing you need is a Google account. [link](https://developers.google.com/maps/documentation/javascript/get-api-key#step-1-get-an-api-key)
- * See more about Places API [here](https://developers.google.com/places/web-service/search#PlaceSearchRequests).
- * **IMPORTANT** Modify the following file: _src\main\resources\application.properties_
- ```
- places.api_secret=AIzaSyCLlLCt-Wmu9J5oDMvYR9M_***********
- ```
-1. Generate a response with this url using your key. (_Use Postman_)
+1. Generate a response with this URL using your key. (_Use Postman_)
 ```
 https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=47.472614,19.059616&radius=10&keyword=university&key=<API_key>
 ```
 1. Use WireMock to mock the Google server.
- * You can use the prepared API response which can be found at _src/test/resources/placesApiResponse.json_.
-*
+ * Acquire a sample response from the real google server with Postman.
  * **CHECK** Create a screenshot from the test class and the test output.
 1. Use Rest-assured to perform an end-to-end test.
  * You need to find a way how to parameter this test with your API key and places API URL. Here is some documentation of [Spring Boot Testing](https://docs.spring.io/spring/docs/5.0.9.RELEASE/spring-framework-reference/testing.html#integration-testing).
  * **CHECK** Create a screenshot from the test class and test output.
+
+
+# Exercise II. (optional)
+ Last night one of the developers committed a feature to the Person REST API. You can see it here:      [045f270](https://github.com/FTSRG-VIMIMA01/lab02-integration/commit/045f2708417c5fba9e952fd4fcdf41562d06fdf4).
+ 1. Your job is to extend the CDC testing (_with Pact_) to cover this new feature.
+  * You can see an example of a contract test method in the example project [here](https://martinfowler.com/articles/practical-test-pyramid.html#ContractTests).
+   * You can find out more about _matching_ in the [docs](https://docs.pact.io/getting_started/matching).
+ 1. Run the new feature test again.
+  * **CHECK** Create a screenshot from the tests, the new pact file and pact test output.
