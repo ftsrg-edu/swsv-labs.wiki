@@ -12,7 +12,9 @@ Materials for the laboratory exercises:
     - [[Combinatorial testing|2a-Combinatorial-testing]]
     - [[Integration testing|2b-Integration-testing]] (microservices)
 
-- **LAB3**: [[Code-based test generators|3-Code-based-test-generators]]
+- **LAB3**: 
+    - [[Code-based test generators (Java)|3a-Code-based-test-generators-java]]
+    - [[Code-based test generators (.NET) [Optional] |3b-Code-based-test-generators-dotnet]]
 
 - **LAB4**: [[Model-based test generators|4-Model-based-test-generators]]
 
