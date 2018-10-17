@@ -6,6 +6,8 @@ We will try out two tools working on Java bytecode:
  * [EvoSuite](http://www.evosuite.org/) uses search-based techniques (genetic algorithms),
  * [Randoop](https://randoop.github.io/randoop/) uses  feedback-directed random test generation.
 
+**WARNING**: These tools will call the methods in the classes under test with random parameters. Be careful and do not run these tools on code that writes/deletes files, as during test generation it could delete your data!
+
 ## EvoSuite
 
 **Read** the [short introduction](http://www.evosuite.org/evosuite/) about EvoSuite summarizing its main features.
@@ -87,3 +89,9 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 **CHECK**: Create a screenshot about the output of the tests.
 
 ## Randoop
+
+ * **Read** the [introduction](https://randoop.github.io/randoop/manual/index.html#Introduction) and [stages of test generaiton](https://randoop.github.io/randoop/manual/index.html#generation_stages) sections of Randoop's manual to get a quick overview about the tool.
+
+ * Download the latest version from the (releases)[https://github.com/randoop/randoop/releases]. As of now it is `randoop-all-4.1.0.jar`.
+
+ *  
