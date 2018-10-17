@@ -102,7 +102,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 
  * **Read** the [introduction](https://randoop.github.io/randoop/manual/index.html#Introduction) and [stages of test generaiton](https://randoop.github.io/randoop/manual/index.html#generation_stages) sections of Randoop's manual to get a quick overview about the tool.
 
- * Download the latest version from the (releases)[https://github.com/randoop/randoop/releases]. As of now it is `randoop-all-4.1.0.jar`.
+ * Download the latest version from the [releases](https://github.com/randoop/randoop/releases). As of now it is `randoop-all-4.1.0.jar`.
 
  * Set an environment variable pointing to the downloaded jar file. On Linux adjust the following command to point to the correct location:
 ```
