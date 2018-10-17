@@ -94,4 +94,30 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 
  * Download the latest version from the (releases)[https://github.com/randoop/randoop/releases]. As of now it is `randoop-all-4.1.0.jar`.
 
- *  
+ * Set an environment variable pointing to the downloaded jar file. On Linux adjust the following command to point to the correct location:
+```
+  export RANDOOP_JAR=/home/.../randoop-all-4.1.0.jar
+```
+
+ * Run the following command to print the help message for generating tests:
+```
+  java -cp $RANDOOP_JAR randoop.main.Main help
+```
+
+ * Generate tests for the Stack class from EvoSuite tutorial. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not found it.
+ * Navigate to the `target\classes` folder of `Tutorial_Maven`. The `Stack.class` is located inside the folder `tutorial`, and its fully qualified name is `tutorial.Stack`. 
+ * Call Randoop to generate tests for Stack:
+   * In `-cp` the `.` means that Java should also search for classes in the current directory. The `:` character is the separator in the class path. Note that the testclass is given with its fully qualified name, and the `.class` extension is not needed.
+```
+  java -cp .:$RANDOOP_JAR randoop.main.Main gentests --testclass=tutorial.Stack
+```
+
+* **NOTE**: On Windows you can use the following commands:
+   * Pay attention that in Windows the `;` character is the separator in the class path.
+   * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main). 
+```
+  set RANDOOP_JAR="C:\code\randoop-all-4.1.0.jar"
+  java -cp .;%RANDOOP_JAR% randoop.main.Main gentests --testclass=tutorial.Stack
+```
+
+  
