@@ -117,10 +117,10 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
  * Clone the Randoop [tutorial](https://github.com/randoop/tutorial-examples.git). The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
 
  * Move to the first part of the tutorial and run the existing manually created tests:
-{{{
+```
   ./gradlew first
   ./gradlew test
-}}}
+```
 
  * Generate tests for the MyInteger class. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not found it.
  * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/main/math`, and its fully qualified name is `math.MyInteger`. 
