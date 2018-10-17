@@ -137,9 +137,9 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * Can you find the problem in the implementation?
 
  * Use the following command to load a fixed version of the implementation.
-{{{
+```
   ./gradlew second
-}}}
+```
 
  * See the source of the implementation and run again the test to validate the fixes.
 
