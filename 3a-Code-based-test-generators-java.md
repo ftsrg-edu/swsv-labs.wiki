@@ -103,21 +103,37 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 ```
   java -cp $RANDOOP_JAR randoop.main.Main help
 ```
+ 
+ * Clone the Randoop [tutorial](https://github.com/randoop/tutorial-examples.git). The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
 
- * Generate tests for the Stack class from EvoSuite tutorial. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not found it.
- * Navigate to the `target\classes` folder of `Tutorial_Maven`. The `Stack.class` is located inside the folder `tutorial`, and its fully qualified name is `tutorial.Stack`. 
+ * Move to the first part of the tutorial and run the existing manually created tests:
+{{{
+  ./gradlew first
+  ./gradlew test
+}}}
+
+ * Generate tests for the MyInteger class. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not found it.
+ * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/main/math`, and its fully qualified name is `math.MyInteger`. 
  * Call Randoop to generate tests for Stack:
-   * In `-cp` the `.` means that Java should also search for classes in the current directory. The `:` character is the separator in the class path. Note that the testclass is given with its fully qualified name, and the `.class` extension is not needed.
+   * The `:` character is the separator in the class path (`-cp`). Note that the testclass is given with its fully qualified name, and the `.class` extension is not needed.
+   * The `--testclass` specifies the class to generate tests for.
+   * The `--junit-output-dir` sets the folder where the generated tests are placed.
+   * The `--output-limit` parameter sets the limit for the number of generated tests.
 ```
-  java -cp .:$RANDOOP_JAR randoop.main.Main gentests --testclass=tutorial.Stack
+  java -cp build/classes/main:$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
-
 * **NOTE**: On Windows you can use the following commands:
    * Pay attention that in Windows the `;` character is the separator in the class path.
-   * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main). 
+   * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main) or try to directly call `java.exe` from the `bin` folder of a JDK and not a JRE.
 ```
   set RANDOOP_JAR="C:\code\randoop-all-4.1.0.jar"
-  java -cp .;%RANDOOP_JAR% randoop.main.Main gentests --testclass=tutorial.Stack
+  java -cp build/classes/main;$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
 
-  
+ * Execute the generated tests (`./gradlew test`)
+
+ * Investigate the error-revealing tests!
+   * What are the test checking?
+   * Can you find the problem in the implementation?
+
+ * 
