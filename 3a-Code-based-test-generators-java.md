@@ -12,3 +12,38 @@ We will try out two tools working on Java bytecode:
 
 EvoSuite can be used from the command line, from Maven, and it has a simple IntelliJ and Eclipse plugin. In this lab we will use the Maven plugin from the command line. 
 
+(The rest of this section is based on the [EvoSuite Maven tutorial](http://www.evosuite.org/documentation/tutorial-part-2/), but it adds some other exercises.)
+
+ * Download and unzip the [tutorial project](http://www.evosuite.org/documentation/tutorial-part-2/):
+```
+  wget http://evosuite.org/files/tutorial/Tutorial_Maven.zip
+  unzip Tutorial_Maven.zip
+  cd Tutorial_Maven
+```
+
+ * EvoSuite works on Java bytecode, thus compile it first:
+```
+  mvn compile
+``` 
+
+ * Look at the existing `pom.xml`.
+
+ * Add EvoSuite to the `pom.xml` as a plugin to the Maven build to be able to call its tasks:
+```xml
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.evosuite.plugins</groupId>
+        <artifactId>evosuite-maven-plugin</artifactId>
+        <version>1.0.6</version>
+      </plugin>
+    </plugins>
+  </build>
+```
+
+* See what goals the plugin offers:
+```
+  mvn evosuite:help
+```
+
+ * 
