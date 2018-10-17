@@ -21,6 +21,8 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
   cd Tutorial_Maven
 ```
 
+ * See the source code of the project. It has four classes for simple data structures.
+
  * EvoSuite works on Java bytecode, thus compile it first:
 ```
   mvn compile
@@ -46,4 +48,41 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
   mvn evosuite:help
 ```
 
- * 
+ * The generate goal can be used to start test generation. See its parameters:
+```
+  mvn evosuite:help -Ddetail=true -Dgoal=generate
+```
+
+ * EvoSuite runs its genetic algorithm and searches for new tests until a time limit is reached (`timeInMinutesPerClass`). By default this time limit is 2 minutes, but we will first try to generate tests with a bit lower time limit:
+```
+  mvn evosuite:generate -DtimeInMinutesPerClass=1
+```
+
+ * Observe the output of `generate` (starting a new job for each class).
+
+ * Print the high-level information for the generated tests:
+```
+  mvn evosuite:info
+```
+
+ * We can see that the generated tests reached quite high code coverage. 
+ * The generated tests are located in the hidden folder `.evosuite` right now. That folder contains logs and the generated tests (in the `best-tests` folder) among other. Currently these tests cannot be executed, thus let's export them to the `src/test/java` folder (note: EvoSuite can keep the generated tests separated from the manual tests, see the original tutorial on how to do this if you are interested):
+```
+  mvn evosuite:export
+``` 
+ * Investigate the generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
+
+ * In order to run the tests, EvoSuite needs to be added also as a dependency, as the generated tests will call the EvoSuite runtime. Add the following to `pom.xml`:
+```xml
+<dependency>
+  <groupId>org.evosuite</groupId>
+  <artifactId>evosuite-standalone-runtime</artifactId>
+  <version>1.0.6</version>
+  <scope>test</scope>
+</dependency>
+```
+
+* Run the tests in the usual way:
+```
+ mvn test
+```
