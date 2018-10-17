@@ -79,6 +79,16 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * What do the tests with exceptions do? 
    * Are there any errors in the classes under test?
 
+ * Before we can run the tests, the EvoSuite runtime has to be added as a dependency as it is used by the generated tests. Add the following to the `pom.xml`:
+```xml
+<dependency>
+  <groupId>org.evosuite</groupId>
+  <artifactId>evosuite-standalone-runtime</artifactId>
+  <version>1.0.6</version>
+  <scope>test</scope>
+</dependency>
+```
+
  * Run the tests in the usual way:
 ```
  mvn test
