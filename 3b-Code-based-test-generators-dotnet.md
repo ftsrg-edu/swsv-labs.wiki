@@ -4,8 +4,6 @@ Author: [Dávid Honfi](https://github.com/davidhonfi)
  * .NET framework 4.5 or higher
  * Visual Studio 2015 Enterprise or higher
 
-(2017) You can use the following [virtual machine](https://inf.mit.bme.hu/en/edu/courses/materials/software-and-systems-verification/2017-%C5%91sz/tools) (visible only after signing in).
-
 ### 1. Introduction
 
 In this exercise, students will get familiar with **Microsoft IntelliTest** (formerly known as Microsoft Pex), a state-of-the-art code-based test generator tool. IntelliTest is able to automatically generate test inputs for source code written in C#. In the background, IntelliTest uses the symbolic execution technique, which attempts deriving inputs that are able to execute reachable parts of the source code.
