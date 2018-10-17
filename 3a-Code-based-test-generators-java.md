@@ -136,4 +136,15 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * What are the test checking?
    * Can you find the problem in the implementation?
 
- * 
+ * Use the following command to load a fixed version of the implementation.
+{{{
+  ./gradlew second
+}}}
+
+ * See the source of the implementation and run again the test to validate the fixes.
+
+ * If you have time, see "3.3 Discovering a regression error" in the [original tutorial](https://rawgit.com/randoop/tutorial-examples/master/src/docs/text/randoop-tutorial.pdf) for using Randoop to detect regression errors.
+
+**CHECK** Create a screenshot about the generated tests.
+
+More information can be found in the detailed manual of Randoop.
