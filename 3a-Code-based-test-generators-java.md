@@ -70,19 +70,19 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 ```
   mvn evosuite:export
 ``` 
- * Investigate the generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
+ * Seethe generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
+ * Investigate `Stack_ESTest.java`. 
+  * What kind of test were generated? 
+  * What do these tests do?
+  * What do the tests with exceptions do? Are there any errors in the classes under test?
 
- * In order to run the tests, EvoSuite needs to be added also as a dependency, as the generated tests will call the EvoSuite runtime. Add the following to `pom.xml`:
-```xml
-<dependency>
-  <groupId>org.evosuite</groupId>
-  <artifactId>evosuite-standalone-runtime</artifactId>
-  <version>1.0.6</version>
-  <scope>test</scope>
-</dependency>
-```
-
-* Run the tests in the usual way:
+ * Run the tests in the usual way:
 ```
  mvn test
 ```
+
+ * Inject and error into the code of the Stack class. Run the tests again. Are the tests able to detect the fault?
+
+**CHECK**: Create a screenshot about the output of the tests.
+
+## Randoop
