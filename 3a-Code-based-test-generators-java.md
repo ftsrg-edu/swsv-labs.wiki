@@ -74,7 +74,8 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
  * Investigate `Stack_ESTest.java`. 
    * What kind of test were generated? 
    * What do these tests do?
-   * What do the tests with exceptions do? Are there any errors in the classes under test?
+   * What do the tests with exceptions do? 
+   * Are there any errors in the classes under test?
 
  * Run the tests in the usual way:
 ```
