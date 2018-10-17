@@ -94,7 +94,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
  mvn test
 ```
 
- * Inject and error into the code of the Stack class. Run the tests again. Are the tests able to detect the fault?
+ * Inject an error into the code of the Stack class. Run the tests again. Are the tests able to detect the fault?
 
 **CHECK**: Create a screenshot about the output of the tests.
 
