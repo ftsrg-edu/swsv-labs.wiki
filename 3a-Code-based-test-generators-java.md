@@ -72,7 +72,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 ```
   mvn evosuite:export
 ``` 
- * Seethe generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
+ * See the generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
  * Investigate `Stack_ESTest.java`. 
    * What kind of test were generated? 
    * What do these tests do?
