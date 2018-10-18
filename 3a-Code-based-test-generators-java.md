@@ -1,6 +1,6 @@
 The goal of this lab is to try out tools that can generate tests from source or binary code (code-based or white-box test generators). 
 
-These tools select relevant test inputs achieving high coverage or triggering exceptions. Moreover, they record the observed behavior and return values and encode them in assertions (in this way these test could be used in regression testing).
+These tools select relevant test inputs achieving high coverage or triggering exceptions. Moreover, they record the observed behavior and return values and encode them in assertions (in this way these tests could be used in regression testing).
 
 We will try out two tools working on Java bytecode:
  * [EvoSuite](http://www.evosuite.org/) uses search-based techniques (genetic algorithms),
@@ -23,7 +23,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
   cd Tutorial_Maven
 ```
 
- * See the source code of the project. It has four classes for simple data structures.
+ * Take a look at the source code of the project. It has four classes for simple data structures.
 
  * EvoSuite works on Java bytecode, thus compile it first:
 ```
@@ -50,7 +50,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
   mvn evosuite:help
 ```
 
- * The generate goal can be used to start test generation. See its parameters:
+ * The generate goal can be used to start test generation. Check its parameters:
 ```
   mvn evosuite:help -Ddetail=true -Dgoal=generate
 ```
@@ -72,7 +72,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 ```
   mvn evosuite:export
 ``` 
- * See the generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
+ * Observe the generated tests. Every test has two files. The one ending in `ESTest_scaffolding.java` helps to run the tests in a sandbox (this is important if the code under test uses file system or network calls). The one ending in `ESTest.java` contains the generated tests in JUnit format.
  * Investigate `Stack_ESTest.java`. 
    * What kind of test were generated? 
    * What do these tests do?
