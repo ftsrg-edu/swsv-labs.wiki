@@ -1,6 +1,6 @@
 Author: [Dávid Honfi](https://github.com/davidhonfi)
 
-** (2018) This part is optional, the mandatory part is the Java-based tools.**
+**NOTE**: (2018) This part is optional, the mandatory part is the Java-based tools.
 
 **Prerequisites**
  * .NET framework 4.5 or higher
