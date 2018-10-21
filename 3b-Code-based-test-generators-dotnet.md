@@ -1,5 +1,7 @@
 Author: [Dávid Honfi](https://github.com/davidhonfi)
 
+** (2018) This part is optional, the mandatory part is the Java-based tools.**
+
 **Prerequisites**
  * .NET framework 4.5 or higher
  * Visual Studio 2015 Enterprise or higher
@@ -102,8 +104,8 @@ Run IntelliTest again on the PUT.
 
 **CHECK: Create a screenshot of the generated test cases that use the extended factory method.**
 
-### 4. Visualizing test generation [OPTIONAL]
-**NOTE: This task is only for those, who are interested in the background of symbolic execution. It is optional, no extra reward will be given.**
+### 4. Visualizing test generation
+**NOTE: This task is only for those, who are interested in the background of symbolic execution.**
 
 The previous parts of the lab exercise ignored the background functionality of IntelliTest. Taking a little bit deeper look into IntelliTest may help understanding the workflow of symbolic execution-based test generation. Thus, in the final part of this exercise, visualization of symbolic execution is applied for that purpose.
 
