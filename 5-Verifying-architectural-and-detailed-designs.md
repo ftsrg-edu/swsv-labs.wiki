@@ -10,12 +10,12 @@ If you are not working on the cloud VM, then install Gamma using the following i
 Gamma is tested to work with Eclipse Photon.
 
 - Download a new Eclipse IDE for [Java and DSL Developers package](https://www.eclipse.org/downloads/packages/release/2018-09/r/eclipse-ide-java-and-dsl-developers).
-- Install VIATRA 2.0.2 from update site http://download.eclipse.org/viatra/updates/release/2.0.2
-- Intall the Yakindu Statechart Tools 3.4.2. from update site: http://updates.yakindu.com/statecharts/releases/.
-
-The _Install_ window can be opened via the _Help > Install New Software..._ menu item. In the _Install_ window click _Add..._, and paste the necessary URL in the _Location_ text field. In case of VIATRA, choose the whole _VIATRA Query and Transformation SDK_ package, in case of Yakindu, choose _Yakindu Statechart Tools_, _Yakindu Statechart Tools Base_ and _Yakindu Statechart Tools Java Code Generator_ subpackages in package _Yakindu Statechart Tools Standard Edition_.
-
-- Exit Eclipse and extract the [Gamma zip file](https://inf.mit.bme.hu/sites/default/files/gamma/GammaTutorialPack_2.0.0.zip) into the root folder of Eclipse (this will create the plugins directory in the dropins folder, containing the JAR file of the Gamma).
+- Install the following two packages. The _Install_ window can be opened via the _Help > Install New Software..._ menu item. In the _Install_ window click _Add..._, and paste the necessary URL in the _Location_ text field. 
+  - Install VIATRA 2.0.2 from update site http://download.eclipse.org/viatra/updates/release/2.0.2
+    - Choose the whole _VIATRA Query and Transformation SDK_ package
+ - Intall the Yakindu Statechart Tools 3.4.2. from update site: http://updates.yakindu.com/statecharts/releases/.
+   - From the Yakindu Standard Edition choose _Yakindu Statechart Tools_, _Yakindu Statechart Tools Base_ and _Yakindu Statechart Tools Java Code Generator_ subpackages in package _Yakindu Statechart Tools Standard Edition_.
+- Exit Eclipse and extract the [Gamma zip file](http://inf.mit.bme.hu/sites/default/files/gamma/2_0_2/gamma-tool-2.0.2.zip) into the root folder of Eclipse (this will create the plugins directory in the dropins folder, containing the JAR file of the Gamma).
 - When starting Eclipse for the first time, you might need to start it with the `-clean_` flag.
 - Check if the plugin installed successfully in _Help > About Eclipse_ and by clicking _Installation Details_. On the _Plug-ins_ tab, sort the entries by _Plugin-in Id_ and look for entries starting with _hu.bme.mit.gamma_.
 
