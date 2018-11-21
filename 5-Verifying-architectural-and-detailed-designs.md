@@ -27,6 +27,8 @@ For formal verification, download and extract [UPPAAL](http://www.uppaal.org/). 
 
 ## Presenting the Models
 
+Download the [Gamma tutorial](http://inf.mit.bme.hu/sites/default/files/gamma/2_0_2/gamma-tutorial-2.0.2.zip), and extract its contents.
+
 In this lab, we are going to design the controller of traffic lights in a crossroad. In each direction, the traffic lights are the standard 3-phase lights looping through the red-green-yellow-red sequence. As an extra, there is an interrupted mode that may be triggered by the police – in this state, the traffic lights will be blinking in yellow.
 
 ![Crossroad states](images/verifying-architectural-design/crossroad-states.png "Crossroad states")
