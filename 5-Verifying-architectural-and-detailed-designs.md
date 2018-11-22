@@ -5,7 +5,7 @@ The goal of this lab is to try out a tool for modeling composite architecture an
 [Gamma](http://inf.mit.bme.hu/en/gamma) is a toolset to model, verify and generate code for component-based reactive systems developed at BME.
 
 ## Installation
-If you are not working on the cloud VM, then install Gamma using the following instructions.
+If you are not working on the Windows cloud VM, then install Gamma using the following instructions.
 
 Gamma is tested to work with Eclipse Photon.
 
