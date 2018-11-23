@@ -62,15 +62,15 @@ To interpret the syntax, observe the following figure, which illustrates the sch
 * Then we define the structure of the composite component in three parts:
     * we instantiate components with the following syntax:
 
-    `component <componentID> : <ComponentType>;`
+    `component <componentID> : <ComponentType>`
 
     * define which port of which component should implement the ports of the composite component with the following syntax:
 
-    `bind <systemPortID> -> <componentID>.<componentPortID>;`
+    `bind <systemPortID> -> <componentID>.<componentPortID>`
 
     * connect the ports of subcomponents with channels with the following syntax:
 
-    `channel <componentID>.<componentPortID> -o)- <componentID>.<componentPortID>`
+    `channel [<componentID>.<componentPortID>] -o)- [<componentID>.<componentPortID>]`
 
 _Note_: By default, channels are 1-to-1 connections and no port can connect through more than one channel. The only exception is ports that implement a broadcast interface, an interface which has only outgoing events, in provided mode. Such ports may be connected to multiple listeners, ports that implement the broadcast interface in required mode.
 
@@ -86,7 +86,7 @@ To generate the interface definitions from the existing empty Yakindu statechart
 
 To compile the Yakindu statecharts modeling the two types of controllers, Gamma needs to know how to interpret the interfaces found in them. To specify this, we will use Gamma generator models (_.ggen_).
 
-Open `/model/TrafficLight/Controller.ggen` to see what a Gamma generator model does. You will see that the file specifies the Yakindu statechart to map (this is the _name_ of the statechart, which is by default the same as the filename, but can be changed in the properties view), then a series of mappings. For each interface in the Yakindu model, we have to create a port with an interface matching the Yakindu interface _in the specified mode_ (provided or required). In this file, there are two pairs of ports that implement the same interface in the same mode, as well as one that implements the same but in a different mode.
+Open `/model/Controller/Controller.ggen` to see what a Gamma generator model does. You will see that the file specifies the Yakindu statechart to map (this is the _name_ of the statechart, which is by default the same as the filename, but can be changed in the properties view), then a series of mappings. For each interface in the Yakindu model, we have to create a port with an interface matching the Yakindu interface _in the specified mode_ (provided or required). In this file, there are two pairs of ports that implement the same interface in the same mode, as well as one that implements the same but in a different mode.
 
 With the specified information, Gamma can now compile the Yakindu statecharts.
 
@@ -156,7 +156,7 @@ Right-click `/model/Crossroad.gcd` and select _Gamma Commands > Open Query Gener
 ![Query generator GUI](images/verifying-architectural-design/query-generator-gui.png "Query generator GUI")
 
 The bottom part contains the _Verify_ button – click it after filling the conditions and UPPAAL will check if the model satisfies your requirement or not. Be aware that model checking is performance-intensive, so this operation might take long.
-Let us specify the requirement of not having green light in both directions. Using the presented controls, select the _Must always template_ and specify the condition as "not green for priority and green for secondary at the same time".
+Let us specify the requirement of not having green light in both directions. Using the presented controls, select the _Must always template_ and specify the condition as "not (green for priority and green for secondary at the same time)".
 After clicking the verify button, UPPAAL returns with the result that our model fails to satisfy the requirement, meaning that there is actually a way to reach the undesired state of letting vehicles come in from every direction. Fortunately, UPPAAL also computes a counterexample (or example in desirable behaviors), demonstrating how exactly we can reach the bad state.
 
 **CHECK**: Create a screenshot of the GUI showing the result of the verification.
