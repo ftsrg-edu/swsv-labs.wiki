@@ -1,6 +1,6 @@
 # Lab materials for the SWSV course
 
-**NOTE**: updates for 2018 are still in progress, wait for the first lab session before starting the exercises.
+**NOTE**: updates for 2019 are still in progress, wait for the first lab session before starting the exercises.
 
 Materials for the laboratory exercises:
 
