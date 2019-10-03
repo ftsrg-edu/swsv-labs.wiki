@@ -1,6 +1,6 @@
 # Preparation
 
-If you are working on the virtual machine in the lab, all tools are prepared in the `/home/meres/swsv` directory and you can **skip this preparation step**. Otherwise, if you are working on your own computer, you have to download and install [Infer](http://fbinfer.com/docs/getting-started.html) and [CPAchecker](https://cpachecker.sosy-lab.org/download.php). *Note, that Infer has binaries for OS X and Linux, whereas CPAchecker has binares for Linux and Windows.*
+If you are working on the virtual machine in the lab, all tools are prepared in the `/home/cloud/tools` directory and you can **skip this preparation step**. Otherwise, if you are working on your own computer, you have to download and install [Infer](http://fbinfer.com/docs/getting-started.html) and [CPAchecker](https://cpachecker.sosy-lab.org/download.php). *Note, that Infer has binaries for OS X and Linux, whereas CPAchecker has binares for Linux and Windows.*
 
 # Infer
 
@@ -41,7 +41,7 @@ Infer supports various build systems, including Maven ([see full list](http://fb
   
 # CPAchecker
 
-* The commands for CPAchecker should be executed from its own directory (`/home/meres/swsv/tools/CPAchecker-1.7-unix` on the VM).
+* The commands for CPAchecker should be executed from its own directory (`/home/cloud/tools/cpa/` on the VM).
 * Run CPAchecker on the example program by `scripts/cpa.sh -config config/default.properties -spec config/specification/default.spc doc/examples/example.c`! This will run CPAchecker in the default configuration.
 * The result of verification appears on the console and additional files are generated in the `./output` folder. Examine the results, starting with the html file (`Report.html` or `Counterexample.html` depending on the result)!
   * The CFA (Control Flow Automata) tab contains the graphical representation of the program.
