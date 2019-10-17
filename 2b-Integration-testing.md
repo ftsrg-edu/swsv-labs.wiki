@@ -9,7 +9,7 @@ Otherwise, if you are working on your computer you have to download and install 
  * git
  * PostGreSQL 9.5.14 ([Install for Windows](http://www.postgresqltutorial.com/install-postgresql/))
  * Java JDK 1.8
- * Atom or any text editor
+ * Visual Studio Code or any editor
  * Gradle
  * Postman for Windows/Linux
 
@@ -92,8 +92,9 @@ The project can be found here [https://github.com/FTSRG-VIMIMA01/lab02-integrati
   ```
   * Note: The output of pwd shows where will your repository cloned.
 
-1. Open Atom IDE and add the cloned repository as a Project Folder.
-  - File -> Add Project Folder...
+1. Open Visual Studio Code and add the cloned repository to the workspace.
+  - File -> Add Folder to Workspace...
+  - (You case use any other editor or IDE you are comfortable with.)
 
 1. Claim a DarkSky API key (the external Weather API).
  * Sign up here [https://darksky.net/dev](https://darksky.net/dev) .
@@ -121,6 +122,10 @@ _You would need to add a credit card to your account, if this is not fit for you
  * There are several gradle targets you can use e.g. _build_, _check_.
  ```
  ./gradlew check
+ ```
+ * If you need more details for the tests (e.g. test outputs) use
+ ```
+ ./gradlew check -i
  ```
 
 1. Now you should deploy the aplication to your local machine from terminal.
