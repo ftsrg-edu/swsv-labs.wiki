@@ -117,7 +117,6 @@ _You would need to add a credit card to your account, if this is not fit for you
  ```
  places.api_secret=AIzaSyCLlLCt-Wmu9J5oDMvYR9M_***********
  ```
-
 1. Open a terminal in the root of the project folder, build and then run tests with Gradle.
  * There are several gradle targets you can use e.g. _build_, _check_.
  ```
@@ -127,7 +126,6 @@ _You would need to add a credit card to your account, if this is not fit for you
  ```
  ./gradlew check -i
  ```
-
 1. Now you should deploy the aplication to your local machine from terminal.
  * Make sure you added your API key to _application.properties_ file.
  * Make sure, that the database is running, accessible on the right port.   
@@ -136,6 +134,7 @@ _You would need to add a credit card to your account, if this is not fit for you
  ```
  ./gradlew bootRun
  ```
+ * Once you see in the log, the "ExmampleApplication started", you can use it (gradlew will not exit, and remain at 80%, but it is not a problem).
 1. Try out the REST service.
  * Open Postman application. See help [here](https://medium.com/aubergine-solutions/api-testing-using-postman-323670c89f6d#b626) .
  * Create a new GET request, the URL is the following:   
