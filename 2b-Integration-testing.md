@@ -15,7 +15,7 @@ Otherwise, if you are working on your computer you have to download and install 
 
 __Start a PostgreSQL database__
 
- You need to install and config a PostgreSQL database with the following configuration:
+ You need to install and configure a PostgreSQL database with the following configuration:
 
      port: 15432
      username: postgres
@@ -24,7 +24,7 @@ __Start a PostgreSQL database__
 
  _(In a production system you shall use more secure usernames, passwords and authorization. For this lab we can use these non-secure authentication information.)_
 
-These predefined attributes can be found in [application.properties](https://github.com/FTSRG-VIMIMA01/lab02-integration/blob/master/src/main/resources/application.properties), in case of modification.
+These predefined attributes can be found in [application.properties](https://github.com/FTSRG-VIMIMA01/lab02-integration/blob/master/src/main/resources/application.properties), in case you need to modify them.
 
 ## Technologies
 
