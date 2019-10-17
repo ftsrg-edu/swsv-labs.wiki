@@ -58,15 +58,17 @@ The figure above shows how contract tests ensuring that the provider and all con
 ## Example project
 This lab is created from the article [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) written by Ham Vocke. If you don't understand something you can look first there. We made modifications so, that only going through step-by-step on the article is not enough to complete this lab exercise.
 
+The application can store data about people (first name, last name, location of their home), and offers some REST APIs to query people data, the actual weather (using an external weather API, Dark Sky) and information about locations (using Google Places API).
+
 Here are some useful diagram showing how the system was built up.
 
   ![high level](images/integration-testing-services/testService.png)
 
-Figure 2: the high level structure of the microservice system
+The high level structure of the microservice system
 
   ![internal structure](images/integration-testing-services/testArchitecture.png)
 
-Figure 3: the internal structure of the microservice
+The internal structure of the microservice
 
 The author made this project to demonstrate how to test big systems with various methods:
  * [Unit tests](https://github.com/FTSRG-VIMIMA01/lab02-integration/blob/master/src/test/java/example/ExampleControllerTest.java) for testing the Controller, where the database is mocked. (_with Mockito_)
