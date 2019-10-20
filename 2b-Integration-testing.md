@@ -101,7 +101,7 @@ export WEATHER_API_KEY=a7f0fee465477b551444385b1*******
  mvn package
  ```
 
-1. Now you should deploy the aplication to your local machine from terminal.
+1. Now you should deploy the application to your local machine from terminal.
  * Make sure you added your API key to the `env.sample` file.
  * Make sure, that the database is running, accessible on the right port. See [help](http://www.postgresqltutorial.com/install-postgresql/) in _Verify the installation_ section.
  * Run `env.sample` to define the API key as an environmental variable:
@@ -112,7 +112,7 @@ export WEATHER_API_KEY=a7f0fee465477b551444385b1*******
  ```
  java -jar target/springtesting-0.1.0.jar
  ```
- * Once you see in the log, the "ExmampleApplication started", you can use it.
+ * Once you see in the log, the "ExampleApplication started", you can use it.
 1. Try out the REST services.
  * Open the following URL in a browser: `http://localhost:8080/hello`
  * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database. Open the pgAdmin GUI, and connect to the database (see info for connection in the beginning). Locate the person table in the `public` schema of the `postgres` database. Add a person with first name "John" and last name "Doe" to the table (View Data / View All Data).
@@ -144,9 +144,9 @@ _Tests for the person functionality:_
 
 _Tests for the Weather API:_
 
- * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The extarnal API call can be slow, expensive and return different responses each time. For this reason we are playing back a response saved in a file using WireMock. (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
+ * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The external API call can be slow, expensive and return different responses each time. For this reason we are playing back a response saved in a file using WireMock. (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
  * Open. `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
- * `WeatherAcceptanceTest` is quite similar, but this time the wheater functionality is called trough the application's REST API.
+ * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called trough the application's REST API.
 
 **CHECK** run these tests and create a screenshot about the test results.
 
