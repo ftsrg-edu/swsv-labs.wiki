@@ -142,6 +142,15 @@ _Tests for the person functionality:_
    * We need some test data to work on. Notice how a person is created and saved in the beginning of the `shouldReturnGreeting` test, and how the repository is cleared between every tests in the tearDown method.
    * Note: the tests use an in-memory database and not the PostgreSQL used at runtime.
 
+The following table summarizes the differences between these tests.
+
+Test                     | Public API | Spring web | Controller class | Database
+-------------------------|------------|------------|------------------|---------
+ExampleControllerTest    |    No      |     No     |        Yes       | Mocked
+ExampleControllerAPITest |    No      |     Yes    |        Yes       | Mocked
+HelloE2ERestTest         |    Yes     |     Yes    |        Yes       | Called
+
+
 _Tests for the Weather API:_
 
  * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The external API call can be slow, expensive and return different responses each time. For this reason we are playing back a response saved in a file using WireMock. (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
