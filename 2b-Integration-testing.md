@@ -60,13 +60,13 @@ The application can store data about people (first name, last name), and offers 
 
 Here are some useful diagram showing how the system was built up. The project was built using the [Spring framework](https://docs.spring.io).
 
+The high level structure of the microservice system:
+
   ![high level](images/integration-testing-services/testService.png)
 
-The high level structure of the microservice system
+The internal structure of the microservice:
 
   ![internal structure](images/integration-testing-services/testArchitecture.png)
-
-The internal structure of the microservice
 
 Take some time to get to know the application:
 1. Check out the structure of the source code (`main/java/example`).
@@ -77,51 +77,51 @@ Take some time to get to know the application:
 ## 4. Build & deploy
 
 1. If you are working at home, clone the repository to your machine.   
- ```
- pwd
- git clone https://github.com/FTSRG-VIMIMA01/lab02-integration.git
-  ```
-  * Note: The output of `pwd` shows where will your repository cloned.
-
+   ```
+   pwd
+   git clone https://github.com/FTSRG-VIMIMA01/lab02-integration.git
+   ```
+   * Note: The output of `pwd` shows where will your repository cloned.
 1. Open Visual Studio Code and add the cloned repository to the workspace.
-  - File -> Add Folder to Workspace...
-  - (You case use any other editor or IDE you are comfortable with.)
+   * File -> Add Folder to Workspace...
+   * (You case use any other editor or IDE you are comfortable with.)
 
 1. Claim a DarkSky API key (the external Weather API).
- * Sign up here [https://darksky.net/dev](https://darksky.net/dev) .
- * Get your private API key.   
- (A key like this: _a7f0fee465477b551444385b1\*\*\*\*\*\*\*_, intentionally redacted)
- * **IMPORTANT** Modify the `env.sample` file:
-```
-export WEATHER_API_KEY=a7f0fee465477b551444385b1*******
-```
+   * Sign up here [https://darksky.net/dev](https://darksky.net/dev) .
+   * Get your private API key. (A key like this: _a7f0fee465477b551444385b1\*\*\*\*\*\*\*_, intentionally redacted)
+   * **IMPORTANT** Modify the `env.sample` file:
+   ```
+   export WEATHER_API_KEY=a7f0fee465477b551444385b1*******
+   ```
 
 1. Open a terminal in the root of the project folder. Build, test and package your application .
- ```
- mvn package
- ```
+   ```
+   mvn package
+   ```
 
 1. Now you should deploy the application to your local machine from terminal.
- * Make sure you added your API key to the `env.sample` file.
- * Make sure, that the database is running, accessible on the right port. See [help](http://www.postgresqltutorial.com/install-postgresql/) in _Verify the installation_ section.
- * Run `env.sample` to define the API key as an environmental variable:
- ```
- source env.sample
- ```
- * Start and deploy the application:
- ```
- java -jar target/springtesting-0.1.0.jar
- ```
- * Once you see in the log, the "ExampleApplication started", you can use it.
+   * Make sure you added your API key to the `env.sample` file.
+   * Make sure, that the database is running, accessible on the right port. See [help](http://www.postgresqltutorial.com/install-postgresql/) in _Verify the installation_ section.
+   * Run `env.sample` to define the API key as an environmental variable:
+   ```
+   source env.sample
+   ```
+   * Start and deploy the application:
+   ```
+   java -jar target/springtesting-0.1.0.jar
+   ```
+   * Once you see in the log, the "ExampleApplication started", you can use it.
+
 1. Try out the REST services.
- * Open the following URL in a browser: `http://localhost:8080/hello`
- * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database. Open the pgAdmin GUI, and connect to the database (see info for connection in the beginning). Locate the person table in the `public` schema of the `postgres` database. Add a person with first name "John" and last name "Doe" to the table (View Data / View All Data).
- * Query the person just added: `http://localhost:8080/hello/Doe`
+   * Open the following URL in a browser: `http://localhost:8080/hello`
+   * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database. Open the pgAdmin GUI, and connect to the database (see info for connection in the beginning). Locate the person table in the `public` schema of the `postgres` database. Add a person with first name "John" and last name "Doe" to the table (View Data / View All Data).
+   * Query the person just added: `http://localhost:8080/hello/Doe`
+
 1. Try out the REST services calling the external weather API.
- * Open Postman application. See help [here](https://medium.com/aubergine-solutions/api-testing-using-postman-323670c89f6d#b626) .
- * Create a new GET request, the URL is the following:   
- _http://localhost:8080/weather_
- * __CHECK__ Create a screenshot with the REST API response.
+   * Open Postman application. See help [here](https://medium.com/aubergine-solutions/api-testing-using-postman-323670c89f6d#b626) .
+   * Create a new GET request, the URL is the following: _http://localhost:8080/weather_
+ 
+__CHECK__ Create a screenshot with the REST API response.
 
 If you are done, stop the application. Let's test.
 
@@ -134,13 +134,13 @@ _Tests for the person functionality:_
  * Open `ExampleControllerTest.java`. This is a unit test for the Controller, where its methods are called directly, and the calls to the database trough PersonRepository are mocked with Mockito. In these tests the database is not called and the application is not started.
 
  * Open `ExampleControllerAPITest`. This is an integration test, where the integration with parts of the Spring framework is tested (however, without starting a full web server yet). The database is still mocked.
-  * The API of the Controller is called using the [Spring MVC Test Framework](https://docs.spring.io/spring-framework/docs/current/spring-framework-reference/testing.html#spring-mvc-test-framework) instead of calling the Java methods directly. In this way mappings are also tested.
-  * Check out the syntax used by MockMvc (`perform`, `andExpect`).
+   * The API of the Controller is called using the [Spring MVC Test Framework](https://docs.spring.io/spring-framework/docs/current/spring-framework-reference/testing.html#spring-mvc-test-framework) instead of calling the Java methods directly. In this way mappings are also tested.
+   * Check out the syntax used by MockMvc (`perform`, `andExpect`).
 
  * Finally, open `HelloE2ERestTest`. This is an end-to-end test testing every component. The application is called using its external REST API visible to the clients, and the database is not mocked. This test is considerably slower, as it starts the web server.
-  * For firing up REST calls the code uses RestAssured. Notice the syntax for calling and checking (when/get/then/...).
-  * We need some test data to work on. Notice how a person is created and saved in the beginning of the `shouldReturnGreeting` test, and how the repository is cleared between every tests in the tearDown method.
-  * Note: the tests use an in-memory database and not the PostgreSQL used at runtime.
+   * For firing up REST calls the code uses RestAssured. Notice the syntax for calling and checking (when/get/then/...).
+   * We need some test data to work on. Notice how a person is created and saved in the beginning of the `shouldReturnGreeting` test, and how the repository is cleared between every tests in the tearDown method.
+   * Note: the tests use an in-memory database and not the PostgreSQL used at runtime.
 
 _Tests for the Weather API:_
 
