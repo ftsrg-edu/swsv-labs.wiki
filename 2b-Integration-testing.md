@@ -1,6 +1,3 @@
-## 0. Recommended tutorials at home before lab
-
-[Introduction to WireMock](https://www.baeldung.com/introduction-to-wiremock)
 
 ## 1. If you are working at home (preparation step)
 
@@ -44,6 +41,7 @@ We can use it
  * when we have to implement a feature which uses an HTTP API that is not ready,
  * when we write unit tests for classes which use HTTP APIs (external dependency) or
  * when we have to write integration, API, or end-to-end tests for features which use external HTTP APIs.
+For more details, see [Introduction to WireMock](https://www.baeldung.com/introduction-to-wiremock) tutorial.
 
 ![](images/integration-testing-services/rest-assured-logo-green.png)   
 [REST-assured](https://github.com/rest-assured/rest-assured) is a library that gives you a DSL (domain-specific language) for firing real HTTP requests against an API and evaluating the responses you receive.
