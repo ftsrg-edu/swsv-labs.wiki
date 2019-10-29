@@ -30,16 +30,15 @@ We want to test the combinations of the parameters, but do not want to try all t
 1. Generate a pairwise test set! How many combinations did the tool select?
 
 1. After refining the requirements of the system it turns out that not all combinations are possible: `economyMode` could not be true in case of `Backward`. Add this constraint to the tool, and generate a new test set! What changed?
+   1. ACTS uses similar syntax for constraints (see [user guide](http://csrc.nist.gov/groups/SNS/acts/documents/acts_user_guide_2.92.pdf) for details): 
+    
+      `(OS = "Windows") => (Browser = "IE" || Browser = "FireFox")`
 
- 1. ACTS uses similar syntax for constraints (see [user guide](http://csrc.nist.gov/groups/SNS/acts/documents/acts_user_guide_2.92.pdf) for details): 
- 
-   `(OS = "Windows") => (Browser = "IE" || Browser = "FireFox")`
+   1. PICT uses similar syntax for constraints (see [user guide](https://github.com/Microsoft/pict/blob/master/doc/pict.md) for details): 
 
- 1. PICT uses similar syntax for constraints (see [user guide](https://github.com/Microsoft/pict/blob/master/doc/pict.md) for details): 
+      `IF [File system] = "FAT32" THEN [Size] <= 32000;`
 
-   `IF [File system] = "FAT32" THEN [Size] <= 32000;`
-
-1. In a new version of the system a new parameter was introduced: `BreakStatus` with values `{Pressing, Releasing, None}`. Modify the model and create a new test set!
+1. In a new version of the system a new parameter was introduced: `BrakeStatus` with values `{Pressing, Releasing, None}`. Modify the model and create a new test set!
 
 1. Modify the configuration of the tool to create a test set with 3-wise coverage! How many combinations were selected?
 
