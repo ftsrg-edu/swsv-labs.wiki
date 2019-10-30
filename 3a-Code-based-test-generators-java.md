@@ -158,7 +158,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * The `--junit-output-dir` sets the folder where the generated tests are placed.
    * The `--output-limit` parameter sets the limit for the number of generated tests.
 ```
-  java -cp build/classes/main:$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
+  java -cp build/classes/java/main:$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
 * **NOTE**: On Windows you can use the following commands:
    * Pay attention that in Windows the `;` character is the separator in the class path.
