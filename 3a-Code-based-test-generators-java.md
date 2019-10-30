@@ -106,7 +106,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 
  * Set an environment variable pointing to the downloaded jar file. On Linux adjust the following command to point to the correct location:
 ```
-  export RANDOOP_JAR=/home/.../randoop-all-4.1.0.jar
+  export RANDOOP_JAR=/home/.../randoop-all-4.2.0.jar
 ```
 
  * Run the following command to print the help message for generating tests:
