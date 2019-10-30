@@ -41,11 +41,6 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 
  * Take a look at the source code of the project. It has four classes for simple data structures.
 
- * EvoSuite works on Java bytecode, thus compile it first:
-```
-  mvn compile
-``` 
-
  * Look at the existing `pom.xml`.
 
  * Add EvoSuite to the `pom.xml` as a plugin to the Maven build to be able to call its tasks:
@@ -60,6 +55,19 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
     </plugins>
   </build>
 ```
+
+* and set the compilation level to 1.8
+```
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+<maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+  </properties>
+```
+ * EvoSuite works on Java bytecode, thus compile it first:
+```
+  mvn compile
+``` 
 
 * See what goals the plugin offers:
 ```
