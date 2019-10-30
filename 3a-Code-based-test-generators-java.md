@@ -8,6 +8,22 @@ We will try out two tools working on Java bytecode:
 
 **WARNING**: These tools will call the methods in the classes under test with random parameters. Be careful and do not run these tools on code that writes/deletes files, as during test generation it could delete your data!
 
+## JDK setup
+
+* Make sure that you have java 8 installed. First, get the current version of java:
+```
+java -version
+```
+
+* If your the current version is not "java 8" then install it by
+```
+sdk install java 8.0.232-zulu
+```
+and switch to this version by 
+```
+sdk use java 8.0.232-zulu
+```
+
 ## EvoSuite
 
 **Read** the [short introduction](http://www.evosuite.org/evosuite/) about EvoSuite summarizing its main features.
