@@ -136,7 +136,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * Pay attention that in Windows the `;` character is the separator in the class path.
    * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main) or try to directly call `java.exe` from the `bin` folder of a JDK and not a JRE.
 ```
-  set RANDOOP_JAR="C:\code\randoop-all-4.1.0.jar"
+  set RANDOOP_JAR="C:\code\randoop-all-4.2.0.jar"
   java -cp build/classes/main;$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
 
