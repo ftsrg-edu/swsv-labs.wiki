@@ -103,6 +103,10 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * What do the tests with exceptions do? 
    * Are there any errors in the classes under test?
 
+ * Change the implementation of `Stact.java'.
+   1. Decrease the capacity to 8.
+   1. Return `null` instead of throwing `IllegalArgumentException` if `pop()` is called on an empty stack.
+
  * Before we can run the tests, the EvoSuite runtime has to be added as a dependency as it is used by the generated tests. Add the following to the `pom.xml`:
 ```xml
 <dependency>
