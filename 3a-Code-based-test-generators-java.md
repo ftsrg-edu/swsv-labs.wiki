@@ -118,7 +118,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
  mvn test
 ```
 
- * Inject an error into the code of the Stack class: change the implementation of `Stact.java'.
+ * Inject an error into the code of the Stack class: change the implementation of `Stack.java`.
    1. Decrease the capacity to 8.
    1. Return `null` instead of throwing `IllegalArgumentException` if `pop()` is called on an empty stack.
 
@@ -151,7 +151,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 ```
 
  * Generate tests for the MyInteger class. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not found it.
- * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/main/math`, and its fully qualified name is `math.MyInteger`. 
+ * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/java/main/math`, and its fully qualified name is `math.MyInteger`. 
  * Call Randoop to generate tests for Stack:
    * The `:` character is the separator in the class path (`-cp`). Note that the testclass is given with its fully qualified name, and the `.class` extension is not needed.
    * The `--testclass` specifies the class to generate tests for.
