@@ -96,7 +96,7 @@ Check out the [home page of GraphWalker](https://graphwalker.github.io/), and wa
 
 Try out GraphWalker Studio:
  - Note: Studio was just recently released, and it still lacks some features.
- - Download the latest [https://github.com/GraphWalker/graphwalker-project/releases/download/4.0.1/graphwalker-studio-4.0.1.jar](GraphWalker studio).
+ - Download the latest [GraphWalker studio](https://github.com/GraphWalker/graphwalker-project/releases/download/4.0.1/graphwalker-studio-4.0.1.jar).
  - Start it using the following command:
      ```
      java -jar graphwalker-studio-4.0.1.jar
@@ -142,12 +142,12 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
 #### Tasks
 
 * Create a model representing the behavior of the SUT.
-
-  - Use the `WiperModel.graphml` file in `wiper-test/test/resources`
+  - Open the `WiperModel.json` file from `wiper-test/test/resources` in Studio as a starter.
   - Pay attention that the model should be abstract and not necessarily contain every detail. The model should use keywords (events, states) from the specification and the domain, and not from the implementation.
   - Try to work in an iterative way: create first a model without the auto mode.
   - Did you find anything ambiguous or missing in the specification during model development?
-* Check the syntax of your model with the command `mvn graphwalker:validate-test-models`
+* Save the model in the same json file.
+* Change to the `wiper-test` folder and check the syntax of your model with the command `mvn graphwalker:validate-test-models`
 * Take a look at the `wiper-api` project. It consists of the following main parts:
   - Interface of the SUT: `WiperController`
   - Two enums used in the interface: `WiperMode`, `RainMode`
