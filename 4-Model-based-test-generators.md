@@ -164,10 +164,10 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   - Create a class called `WiperModelTest` under `src/test/java` in the proper package hierarchy.
   - Add the following annotation, extends and implements directives to the class:
 
- ```java
- @GraphWalker(start = "init")
- public class WiperModelTest extends ExecutionContext implements WiperModel{}
- ```
+     ```java
+     @GraphWalker(start = "init")
+     public class WiperModelTest extends ExecutionContext implements WiperModel{}
+     ```
 
   - Implement the methods defined in the interface:
     - Methods for edges need to call the SUT and perform the appropriate actions.
