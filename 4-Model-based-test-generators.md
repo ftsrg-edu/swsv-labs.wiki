@@ -46,7 +46,7 @@ Tests can be generated **offline** or **online**:
  - offline: GraphWalker only prints the generated paths. These can be used to validate the model or store them to execute later in some way.
  - online: GraphWalker is connected to the SUT and executes each step on the SUT before generating the next step. Test adaptation code is required to map events in the model to the actual implementation.
 
-SEE: [Generators and stop conditions](http://graphwalker.github.io/generators_and_stop_conditions/)
+SEE: [Generators and stop conditions](https://github.com/GraphWalker/graphwalker-project/wiki/Generators-and-stop-conditions)
 
 ### Test adaptation
 
