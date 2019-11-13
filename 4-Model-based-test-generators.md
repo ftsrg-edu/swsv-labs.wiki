@@ -88,6 +88,8 @@ SEE: [GraphWalker Maven](https://github.com/GraphWalker/graphwalker-project/wiki
 
 ## Exercises
 
+__IMPORTANT__: Use Java 1.8, as some features are not working on newer JDKs yet.
+
 ### Try out GraphWalker Studio
 
 Check out the [home page of GraphWalker](https://graphwalker.github.io/), and watch the short animations and read the text to understand:
@@ -155,7 +157,7 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
 * Take a look at the `wiper-test` project. From now on work in this project.
   - A sample method in `WiperControllerTest` shows how the SUT can be instantiated (the implementation for the WiperMotor is not available, therefore some kind of test double needs to be used).
 * Generate an interface from the model with `mvn graphwalker:generate-test-sources`.
-  - It will create an interface in the `target` folder. Eclipse will not find it there, thus add `target/generated-test-sources/graphwalker` as a new source folder.
+  - It will create an interface in the `target` folder inside `generated-test-sources`.
   - Run the `mvn graphwalker:test` command, it will not find any tests yet, but will compile the `WiperModel` interface.
   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
 * The task is now to implement this interface in a test adaptation code.
@@ -170,9 +172,10 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   - Implement the methods defined in the interface:
     - Methods for edges need to call the SUT and perform the appropriate actions.
     - Methods for nodes need to check the state or interactions of the SUT.
+  - As WiperMotor is not implemented yet, use Mockito to mock it.
 
 * Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
-* You can start test generation with `mvn graphwalker:test`
+* You can start generating tests with `mvn graphwalker:test`
 * Did you find any problems in the implementation?
 
 **CHECK**: create a screenshot of your final model.
