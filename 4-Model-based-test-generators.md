@@ -158,7 +158,7 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   - A sample method in `WiperControllerTest` shows how the SUT can be instantiated (the implementation for the WiperMotor is not available, therefore some kind of test double needs to be used).
 * Generate an interface from the model with `mvn graphwalker:generate-test-sources`.
   - It will create an interface in the `target` folder inside `generated-test-sources`.
-  - Run the `mvn graphwalker:test` command, it will not find any tests yet, but will compile the `WiperModel` interface.
+  - Run the `mvn graphwalker:test` command. It will result in an error eventually ("No start context found"), but will compile the `WiperModel` interface that can be later used.
   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
 * The task is now to implement this interface in a test adaptation code.
   - Create a class called `WiperModelTest` under `src/test/java` in the proper package hierarchy.
