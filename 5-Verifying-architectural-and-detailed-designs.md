@@ -197,8 +197,10 @@ Run the test cases and make sure they are really present in the implementation. 
 
 As mentioned before, the problem is in the _crossroad controller_. As the last step of this lab, let us fix it and re-run the analysis. Fix the `/model/Controller/Controller.stc` Yakindu statechart to ensure it stays synchronized after a _police interruption_ is received.
 
-1. Recompile the Yakindu model.
-2. Regenerate Java code from the new Crossroad composite model.
+Important: If you do not have a Yakindu license file, you will have to make the fix in the generated `Controller.gcd` file!
+
+1. Recompile the Yakindu model. (If you have a Yakindu license file, otherwise, skip this step.)
+2. Regenerate Java code from the new Crossroad composite model. (If you have a Yakindu license file, otherwise, skip this step.)
 3. Regenerate the formal UPPAAL model.
 4. Reexecute the formal verification process. If you have done everything correctly, the requirement should now be satisfied.
 
