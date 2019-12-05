@@ -93,7 +93,7 @@ Open `/model/Controller/Controller.ggen` to see what a Gamma generator model doe
 
 With the specified information, Gamma can now compile the Yakindu statecharts.
 
-Right-click the _.ggen_ files one by one and select _Gamma Commands > Compile Statechart_. This should create a new file for every statechart with the _.gcd_ extension. This is the textual representation of statecharts used internally by Gamma.
+Right-click the _.ggen_ files one by one and select _Gamma Commands > Generate Artefacts_. This should create a new file for every statechart with the _.gcd_ extension. This is the textual representation of statecharts used internally by Gamma.
 
 ## Creating the Composite Model
 
