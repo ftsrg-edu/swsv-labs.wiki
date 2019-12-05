@@ -1,7 +1,5 @@
 # Lab materials for the SWSV course
 
-**NOTE**: updates for 2019 are still in progress, wait for the first lab session before starting the exercises.
-
 Materials for the laboratory exercises:
 
 - **LAB0**: [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Travis, Sonar...).
