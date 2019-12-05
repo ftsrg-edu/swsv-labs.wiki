@@ -171,7 +171,7 @@ The counterexample returned by UPPAAL is not human-readable, and also has a lot 
 As the synchronous-reactive semantics is cycle-based, the file describes the states of the specified component (**component** _componentId_ after the **import** of its containing package at the beginning of the file) in each particular cycle in block **step**:
 * In block **act**, there are input events that need to be fed to the system ports in order to trigger the behavior. It can be either an
   * event **raise**,
-  * time **elapse** (in miliseconds) between the last and the current cycles, or
+  * time **elapse** (in milliseconds) between the last and the current cycles, or
   * the **schedul**ing of the component.
 * In block **assert**, the state of the component is specified:
   * Lines starting with **raise** list the output events observed on one of the system ports.
@@ -198,7 +198,7 @@ Run the test cases and make sure they are really present in the implementation. 
 
 ## Fixing the Controller
 
-As mentioned before, the problem is in the _crossroad controller_. As the last step of this lab, let us fix it and re-run the analysis. Fix the `/model/Controller/Controller.stc` Yakindu statechart to ensure it stays synchronized after a _police interruption_ is received.
+As mentioned before, the problem is in the _crossroad controller_. As the last step of this lab, let us fix it and re-run the analysis. Fix the `/model/Controller/Controller.sct` Yakindu statechart to ensure it stays synchronized after a _police interruption_ is received.
 
 Important: If you do not have a Yakindu license file, you will have to make the fix in the generated `Controller.gcd` file!
 
