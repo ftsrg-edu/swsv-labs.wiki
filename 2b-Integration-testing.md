@@ -79,10 +79,10 @@ Take some time to get to know the application:
    pwd
    git clone https://github.com/FTSRG-VIMIMA01/lab02-integration.git
    ```
-   * Note: The output of `pwd` shows where will your repository cloned.
+   * Note: The output of `pwd` shows where your repository will be cloned.
 1. Open Visual Studio Code and add the cloned repository to the workspace.
    * File -> Add Folder to Workspace...
-   * (You case use any other editor or IDE you are comfortable with.)
+   * (You can use any other editor or IDE you are comfortable with.)
 
 1. Claim a DarkSky API key (the external Weather API).
    * Sign up here [https://darksky.net/dev](https://darksky.net/dev) .
