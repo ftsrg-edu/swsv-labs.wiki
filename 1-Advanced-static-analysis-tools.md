@@ -1,10 +1,10 @@
 # Preparation
 
-If you are working on the virtual machine in the lab, all tools are prepared in the `/home/cloud/tools` directory and you can **skip this preparation step**. Otherwise, if you are working on your own computer, you have to download and install [Infer](http://fbinfer.com/docs/getting-started.html) and [CPAchecker](https://cpachecker.sosy-lab.org/download.php). *Note, that Infer has binaries for OS X and Linux, whereas CPAchecker has binares for Linux and Windows.*
+If you are working on the virtual machine in the lab, all tools are prepared in the `/home/cloud/tools` directory and you can **skip this preparation step**. Otherwise, if you are working on your own computer, you have to download and install [Infer](http://fbinfer.com/docs/getting-started) and [CPAchecker](https://cpachecker.sosy-lab.org/download.php). *Note, that Infer has binaries for OS X and Linux, whereas CPAchecker has binares for Linux and Windows.*
 
 # Infer
 
-Infer can be run in different ways depending on the build system of your project. For more information, take a quick look at the [workflow section of the documentation](http://fbinfer.com/docs/infer-workflow.html).
+Infer can be run in different ways depending on the build system of your project. For more information, take a quick look at the [workflow section of the documentation](http://fbinfer.com/docs/infer-workflow).
 
 ## Simple example
 
@@ -16,7 +16,7 @@ If you are only analyzing a few files (without a project) Infer can be executed 
 
 ## Algorithms project
 
-Infer supports various build systems, including Maven ([see full list](http://fbinfer.com/docs/analyzing-apps-or-projects.html)).
+Infer supports various build systems, including Maven ([see full list](http://fbinfer.com/docs/analyzing-apps-or-projects)).
 * Clone the Algorithms project located on [GitHub](https://github.com/pedrovgs/Algorithms)!
 * Check if the project can be compiled with `mvn compile`!
 * Make sure that the project is clean (`mvn clean`) before running Infer!
