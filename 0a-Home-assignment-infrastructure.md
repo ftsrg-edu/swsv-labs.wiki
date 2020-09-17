@@ -12,7 +12,7 @@ The goal of this lab session is to get familiar with all the tools we will use f
 
 ## Mandatory Exercises
 
-1. If you have not done yet, read the [[Home assignment page|https://inf.mit.bme.hu/en/edu/courses/swsv/assignment]] on the course website to understand the environment.
+1. If you have not done yet, read the Home assignment page on the course Moodle site to understand the environment.
 1. Once you got a notification that your team's repository have been created in the [[FTSRG-VIMIMA01|https://github.com/FTSRG-VIMIMA01]] GitHub organization, go there and look around.
 1. A couple of issues have been opened to guide you. To complete LAB0, finish all issues tagged with LAB0 in the team's repository.
 
