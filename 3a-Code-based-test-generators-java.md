@@ -130,11 +130,11 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
 
  * **Read** the [introduction](https://randoop.github.io/randoop/manual/index.html#Introduction) and [stages of test generaiton](https://randoop.github.io/randoop/manual/index.html#generation_stages) sections of Randoop's manual to get a quick overview about the tool.
 
- * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now it is `randoop-all-4.2.0.jar`.
+ * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now it is `randoop-all-4.2.4.jar`.
 
  * Set an environment variable pointing to the downloaded jar file. On Linux adjust the following command to point to the correct location:
 ```
-  export RANDOOP_JAR=/home/.../randoop-all-4.2.0.jar
+  export RANDOOP_JAR=/home/.../randoop-all-4.2.4.jar
 ```
 
  * Run the following command to print the help message for generating tests:
@@ -164,7 +164,7 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
    * Pay attention that in Windows the `;` character is the separator in the class path.
    * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main) or try to directly call `java.exe` from the `bin` folder of a JDK and not a JRE.
 ```
-  set RANDOOP_JAR="C:\code\randoop-all-4.2.0.jar"
+  set RANDOOP_JAR="C:\code\randoop-all-4.2.4.jar"
   java -cp build/classes/java/main;$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
 
