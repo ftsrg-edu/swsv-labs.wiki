@@ -11,7 +11,8 @@ Infer can be run in different ways depending on the build system of your project
 If you are only analyzing a few files (without a project) Infer can be executed based on the `javac` command.
 
 * Try Infer on the simple example files located in the [Java examples folder of the Infer repository](https://github.com/facebook/infer/tree/master/examples/java_hello)!  
-  `infer run -- javac Hello.java Pointers.java Resources.java`
+  `infer run -- javac Hello.java Pointers.java Resources.java`  
+  _Remark: by default, you have to type the full path to the `infer` binary. Alternatively you can [add the binaries folder to the PATH](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path) or [create an alias](https://alvinalexander.com/blog/post/linux-unix/create-aliases/)._
 * The results of the analysis are displayed in the console and also in the file `infer-out/bugs.txt`. Examine the results!
 
 ## Algorithms project
