@@ -114,7 +114,7 @@ Take some time to get to know the application:
    ```
    java -jar target/springtesting-0.1.0.jar
    ```
-   * Once you see in the log, the "ExampleApplication started", you can use it.
+   * Once you see "Started ExampleApplication" in the log, you can use it.
 
 1. Try out the REST services.
    * Open the following URL in a browser: `http://localhost:8080/hello`
