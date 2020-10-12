@@ -27,6 +27,8 @@ Note: These predefined attributes can be found in [application.properties](https
 
 We will use the following tools and technologies during the lab.
 
+### 2.1 Postman
+
 ![](images/integration-testing-services/postman_logo.svg)   
 
 [Postman](https://www.getpostman.com/) makes API development faster and easier. Postman is a tool used to send requests and receive responses through a REST API, and you can use it to organize and save your API tests.
@@ -35,6 +37,8 @@ We will use the following tools and technologies during the lab.
 
 The Postman example above shows a simple HTTP GET request to a NASA API with two attributes.
 
+### 2.2 WireMock
+
 ![](images/integration-testing-services/wiremock.jpg)   
 [WireMock](http://wiremock.org/) is a tool that can mimic the behaviour of an HTTP API and capture the HTTP requests sent to that API.
 We can use it
@@ -42,6 +46,8 @@ We can use it
  * when we write unit tests for classes which use HTTP APIs (external dependency) or
  * when we have to write integration, API, or end-to-end tests for features which use external HTTP APIs.
 For more details, see [Introduction to WireMock](https://www.baeldung.com/introduction-to-wiremock) tutorial.
+
+### 2.1 REST-assured
 
 ![](images/integration-testing-services/rest-assured-logo-green.png)   
 [REST-assured](https://github.com/rest-assured/rest-assured) is a library that gives you a DSL (domain-specific language) for firing real HTTP requests against an API and evaluating the responses you receive.
@@ -54,7 +60,7 @@ We changed and simplified the exercise for the current lab session, thus some pa
 
 **Use this SWSV version**: [CODE](https://github.com/FTSRG-VIMIMA01/lab02-integration) ([Travis page](https://travis-ci.com/FTSRG-VIMIMA01/lab02-integration))
 
-The application can store data about people (first name, last name), and offers some REST APIs to query people data, the actual weather (using an external weather API, Dark Sky) and information about locations (using Google Places API).
+The application can store data about people (first name, last name), and offers some REST APIs to query people data and the actual weather (using an external weather API, Dark Sky).
 
 Here are some useful diagram showing how the system was built up. The project was built using the [Spring framework](https://docs.spring.io).
 
