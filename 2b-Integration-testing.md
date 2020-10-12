@@ -5,9 +5,9 @@ If you are working on the virtual machine in the lab, all the tools are prepared
 Otherwise, if you are working on your computer you have to download and install the following:
  * git
  * PostgreSQL ([Install for Windows](http://www.postgresqltutorial.com/install-postgresql/))
- * Java JDK 1.8
+ * Java JDK 11
  * Visual Studio Code or any editor
- * Gradle
+ * Maven
  * Postman for Windows/Linux
 
 __1.1 Start a PostgreSQL database__
@@ -60,7 +60,7 @@ We changed and simplified the exercise for the current lab session, thus some pa
 
 **Use this SWSV version**: [CODE](https://github.com/FTSRG-VIMIMA01/lab02-integration) ([Travis page](https://travis-ci.com/FTSRG-VIMIMA01/lab02-integration))
 
-The application can store data about people (first name, last name), and offers some REST APIs to query people data and the actual weather (using an external weather API, Dark Sky).
+The application can store data about people (first name, last name), and offers some REST APIs to query people data and the actual weather (using an external weather API, OpenWeather).
 
 Here are some useful diagram showing how the system was built up. The project was built using the [Spring framework](https://docs.spring.io).
 
@@ -83,15 +83,15 @@ Take some time to get to know the application:
 1. If you are working at home, clone the repository to your machine.   
    ```
    pwd
-   git clone https://github.com/FTSRG-VIMIMA01/lab02-integration.git
+   git clone https://github.com/ ftsrg-vimima01/lab02-integration.git
    ```
    * Note: The output of `pwd` shows where your repository will be cloned.
 1. Open Visual Studio Code and add the cloned repository to the workspace.
    * File -> Add Folder to Workspace...
    * (You can use any other editor or IDE you are comfortable with.)
 
-1. Claim a DarkSky API key (the external Weather API).
-   * Sign up here [https://darksky.net/dev](https://darksky.net/dev) .
+1. Claim an OpenWeatherMap API key (the external weather API).
+   * Sign up here [https://openweathermap.org/guide](https://openweathermap.org/guide) .
    * Get your private API key. (A key like this: _a7f0fee465477b551444385b1\*\*\*\*\*\*\*_, intentionally redacted)
    * **IMPORTANT** Modify the `env.sample` file:
    ```
@@ -127,6 +127,8 @@ Take some time to get to know the application:
  
 __CHECK__ Create a screenshot with the REST API response.
 
+Even for deploying and starting such a simple application, numerous other services and configuration steps were necessary. This is the reason why integration and system level testing is much harder, than unit testing. In unit testing, we mostly mock any environmental dependecies, now we have to consider these dependencies in our tests.
+
 If you are done, stop the application. Let's test.
 
 ## 5. Existing tests
@@ -159,7 +161,7 @@ _Tests for the Weather API:_
 
  * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The external API call can be slow, expensive and return different responses each time. For this reason we are playing back a response saved in a file using WireMock. (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
  * Open. `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
-  * Note: the tests use their own `application.properties` file, where a test-specific API key is defined ("some-test-api-key"). Do not modify this, as all the test use this string in place of a real API key.
+  * Note: the tests use their own `application.properties` file, where a test-specific API key is defined ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
  * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called trough the application's REST API.
 
 **CHECK** run these tests and create a screenshot about the test results.
@@ -173,7 +175,7 @@ We extended the person entity with location of their home given with GPS coordin
 1. Add an E2E test inside `HelloE2ERestTest` to verify that the new REST API endpoint correctly returns the home location of a person.
 
 For the weather service:
-1. Capture a new request with Postman. Replace the saved request in `weatherApiResponse.json` with the new one. Verify that tests pass the new request.
+1. Capture a new request with Postman. Replace the saved request in `weatherApiResponse.json` with the new one. Verify that tests pass the new request, and fix them, if needed.
 
 **CHECK**: create a screenshot about test results from the new tests.
 
