@@ -117,9 +117,9 @@ Take some time to get to know the application:
    * Once you see "Started ExampleApplication" in the log, you can use it.
 
 1. Try out the REST services.
-   * Open the following URL in a browser: `http://localhost:8080/hello`
+   * Open the following URL in a browser: http://localhost:8080/hello
    * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database. Open the pgAdmin GUI, and connect to the database (see info for connection in the beginning). Locate the person table in the `public` schema of the `postgres` database. Add a person with first name "John" and last name "Doe" to the table (View Data / View All Data).
-   * Query the person just added: `http://localhost:8080/hello/Doe`
+   * Query the person just added: http://localhost:8080/hello/Doe
 
 1. Try out the REST services calling the external weather API.
    * Open Postman application. See help [here](https://medium.com/aubergine-solutions/api-testing-using-postman-323670c89f6d#b626) .
