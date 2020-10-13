@@ -21,7 +21,7 @@ __1.1 Start a PostgreSQL database__
 
  _(In a production system you shall use more secure usernames, passwords and authorization. For this lab we can use these non-secure authentication information.)_
 
-Note: These predefined attributes can be found in [application.properties](https://github.com/FTSRG-VIMIMA01/lab02-integration/blob/master/src/main/resources/application.properties), in case you need to modify them.
+Note: These predefined attributes can be found in [application.properties](https://github.com/ftsrg-vimima01/lab02-integration/blob/master/src/main/resources/application.properties), in case you need to modify them.
 
 ## 2. Technologies
 
@@ -58,7 +58,7 @@ This lab is created from the article [The Practical Test Pyramid](https://martin
 
 We changed and simplified the exercise for the current lab session, thus some parts of the code differ.
 
-**Use this SWSV version**: [CODE](https://github.com/FTSRG-VIMIMA01/lab02-integration) ([Travis page](https://travis-ci.com/FTSRG-VIMIMA01/lab02-integration))
+**Use this SWSV version**: [CODE](https://github.com/ftsrg-vimima01/lab02-integration) ([Travis page](https://travis-ci.com/ftsrg-vimima01/lab02-integration))
 
 The application can store data about people (first name, last name), and offers some REST APIs to query people data and the actual weather (using an external weather API, OpenWeather).
 
@@ -83,7 +83,7 @@ Take some time to get to know the application:
 1. If you are working at home, clone the repository to your machine.   
    ```
    pwd
-   git clone https://github.com/ ftsrg-vimima01/lab02-integration.git
+   git clone https://github.com/ftsrg-vimima01/lab02-integration.git
    ```
    * Note: The output of `pwd` shows where your repository will be cloned.
 1. Open Visual Studio Code and add the cloned repository to the workspace.
