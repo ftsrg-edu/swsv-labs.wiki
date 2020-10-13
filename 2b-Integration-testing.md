@@ -150,11 +150,11 @@ _Tests for the person functionality:_
 
 The following table summarizes the differences between these tests.
 
-Test                     | Weather API (external)  | Public API | Spring web | Controller class | Database
--------------------------|-------------------------|------------|------------|------------------|---------
-ExampleControllerTest    |     Mocked (Class)      |    No      |     No     |        Yes       | Mocked
-ExampleControllerAPITest |     Mocked (Bean)       |    No      |     Yes    |        Yes       | Mocked
-HelloE2ERestTest         |     (Not used)          |    Yes     |     Yes    |        Yes       | Called
+Test                     | Public API | Spring web | Controller class | Database | Weather API (external)  |
+-------------------------|------------|------------|------------------|----------|-------------------------|
+ExampleControllerTest    |    No      |     No     |        Yes       | Mocked   |     Mocked (Class)      |
+ExampleControllerAPITest |    No      |     Yes    |        Yes       | Mocked   |     Mocked (Bean)       |
+HelloE2ERestTest         |    Yes     |     Yes    |        Yes       | Called   |     Not used            |
 
 
 _Tests for the Weather API:_
