@@ -137,7 +137,7 @@ The original author made various tests to showcase the different testing levels 
 
 _Tests for the person functionality:_
 
- * Open `ExampleControllerTest.java`. This is a unit test for the Controller, where its methods are called directly, and the calls to the database trough PersonRepository are mocked with Mockito. In these tests the database is not called and the application is not started.
+ * Open `ExampleControllerTest.java`. This is a unit test for the Controller, where its methods are called directly, and the calls to the database through PersonRepository are mocked with Mockito. In these tests the database is not called and the application is not started.
 
  * Open `ExampleControllerAPITest`. This is an integration test, where the integration with parts of the Spring framework is tested (however, without starting a full web server yet). The database is still mocked.
    * The API of the Controller is called using the [Spring MVC Test Framework](https://docs.spring.io/spring-framework/docs/current/spring-framework-reference/testing.html#spring-mvc-test-framework) instead of calling the Java methods directly. In this way mappings are also tested.
@@ -164,7 +164,7 @@ _Tests for the Weather API:_
  * The next level is when we are playing back a previously recorded response saved in a JSON file (`test/resources/weatherApiResponse.json`). (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
    * Open `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
    * Note: the tests use their own `application.properties` file, where a test-specific API key is defined ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
-   * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called trough the application's REST API.
+   * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called through the application's REST API.
 
 **CHECK** run these tests and create a screenshot about the test results.
 
