@@ -159,10 +159,12 @@ HelloE2ERestTest         |    Yes     |     Yes    |        Yes       | Called  
 
 _Tests for the Weather API:_
 
- * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The external API call can be slow, expensive and return different responses each time. For this reason we are playing back a response saved in a file using WireMock. (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
- * Open. `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
-  * Note: the tests use their own `application.properties` file, where a test-specific API key is defined ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
- * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called trough the application's REST API.
+ * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The external API call can be slow, expensive and return different responses each time. For this reason we can mock the request at various levels.
+ * `WeatherClientTest` shows an example to mock the `RestTemplate` class making the API request using plain Mockito.
+ * The next level is when we are playing back a previously recorded response saved in a JSON file (`test/resources/weatherApiResponse.json`). (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
+   * Open `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
+   * Note: the tests use their own `application.properties` file, where a test-specific API key is defined ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
+   * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called trough the application's REST API.
 
 **CHECK** run these tests and create a screenshot about the test results.
 
