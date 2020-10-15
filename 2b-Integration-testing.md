@@ -1,13 +1,13 @@
 
 ## 1. Preparation steps
 
-__1.1__ Sign up for OpenWeatherMap
+### 1.1 Sign up for OpenWeatherMap
 
 We will use OpenWeatherMap, an external weather API during the lab, for which you need a personal access token.
 
 Sign up here https://openweathermap.org/guide (the confirmation and activation of the registration can take 10-15 minutes, thus start with this step).
 
-__1.2__ Installing the necessary environment
+### 1.2 Installing the necessary environment
 
 If you are working on the virtual machine in the BME cloud, all the tools are prepared in the `/home/cloud/tools` folder, and you can **skip the preparation step**.
 
