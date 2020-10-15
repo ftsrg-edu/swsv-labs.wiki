@@ -5,7 +5,7 @@
 
 We will use OpenWeatherMap, an external weather API during the lab, for which you need a personal access token.
 
-Sign up here https://openweathermap.org/guide (the confirmation and activation of the registration can take 10-15 minutes, thus start with this step).
+Sign up here: https://openweathermap.org/guide (the confirmation and activation of the registration can take 10-15 minutes, thus start with this step).
 
 ### 1.2 Installing the necessary environment
 
@@ -100,7 +100,6 @@ Take some time to get to know the application:
    * (You can use any other editor or IDE you are comfortable with.)
 
 1. Claim an OpenWeatherMap API key (the external weather API).
-   * Sign up here [https://openweathermap.org/guide](https://openweathermap.org/guide) .
    * Get your private API key. (A key like this: _a7f0fee465477b551444385b1\*\*\*\*\*\*\*_, intentionally redacted)
    * **IMPORTANT** Modify the `env.sample` file:
    ```
