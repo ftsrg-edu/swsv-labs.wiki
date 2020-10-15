@@ -1,7 +1,16 @@
 
-## 1. If you are working at home (preparation step)
+## 1. Preparation steps
 
-If you are working on the virtual machine in the lab, all the tools are prepared and you can **skip the preparation step**.
+__1.1__ Sign up for OpenWeatherMap
+
+We will use OpenWeatherMap, an external weather API during the lab, for which you need a personal access token.
+
+Sign up here https://openweathermap.org/guide (the confirmation and activation of the registration can take 10-15 minutes, thus start with this step).
+
+__1.2__ Installing the necessary environment
+
+If you are working on the virtual machine in the BME cloud, all the tools are prepared in the `/home/cloud/tools` folder, and you can **skip the preparation step**.
+
 Otherwise, if you are working on your computer you have to download and install the following:
  * git
  * PostgreSQL ([Install for Windows](http://www.postgresqltutorial.com/install-postgresql/))
@@ -10,7 +19,7 @@ Otherwise, if you are working on your computer you have to download and install 
  * Maven
  * Postman for Windows/Linux
 
-__1.1 Start a PostgreSQL database__
+__1.2.1 Start a PostgreSQL database__
 
  You need to install and configure a PostgreSQL database with the following configuration:
 
@@ -80,7 +89,7 @@ Take some time to get to know the application:
 
 ## 4. Build & deploy
 
-1. If you are working at home, clone the repository to your machine.   
+1. Clone the repository to your machine.   
    ```
    pwd
    git clone https://github.com/ftsrg-vimima01/lab02-integration.git
@@ -120,10 +129,11 @@ Take some time to get to know the application:
    * Open the following URL in a browser: http://localhost:8080/hello
    * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database. Open the pgAdmin GUI, and connect to the database (see info for connection in the beginning). Locate the person table in the `public` schema of the `postgres` database. Add a person with first name "John" and last name "Doe" to the table (View Data / View All Rows).
    * Query the person just added: http://localhost:8080/hello/Doe
+   * Try to query the weather: http://localhost:8080/weather
 
-1. Try out the REST services calling the external weather API.
+1. Try out calling the external weather API directly.
    * Open Postman application. See help [here](https://medium.com/aubergine-solutions/api-testing-using-postman-323670c89f6d#b626) .
-   * Create a new GET request, the URL is the following: _http://localhost:8080/weather_
+   * Create a new request to query the weather by the GPS coordinates of Budapest. See the API documentation here: https://openweathermap.org/current 
  
 __CHECK__ Create a screenshot with the REST API response.
 
@@ -150,11 +160,11 @@ _Tests for the person functionality:_
 
 The following table summarizes the differences between these tests.
 
-Test                     | Public API | Spring web | Controller class | Database | Weather API (external)  |
--------------------------|------------|------------|------------------|----------|-------------------------|
-ExampleControllerTest    |    No      |     No     |        Yes       | Mocked   |     Mocked (Class)      |
-ExampleControllerAPITest |    No      |     Yes    |        Yes       | Mocked   |     Mocked (Bean)       |
-HelloE2ERestTest         |    Yes     |     Yes    |        Yes       | Called   |     Not used            |
+Test                     | Public API | Spring web | Controller class |   Database  | Weather API (external)  |
+-------------------------|------------|------------|------------------|-------------|-------------------------|
+ExampleControllerTest    |    No      |     No     |        Yes       | Mocked      |     Mocked (Class)      |
+ExampleControllerAPITest |    No      |     Yes    |        Yes       | Mocked      |     Mocked (Bean)       |
+HelloE2ERestTest         |    Yes     |     Yes    |        Yes       | In-memory   |     Not used            |
 
 
 _Tests for the Weather API:_
@@ -179,7 +189,7 @@ We extended the person entity with location of their home given with GPS coordin
 For the weather service:
 1. Capture a new request with Postman. Replace the saved request in `weatherApiResponse.json` with the new one. Verify that tests pass the new request, and fix them, if needed.
 
-**CHECK**: create a screenshot about test results from the new tests.
+**CHECK**: create a screenshot about the code of the new test methods.
 
 # Exercise II. (optional)
 
