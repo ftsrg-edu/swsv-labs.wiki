@@ -88,7 +88,7 @@ SEE: [GraphWalker Maven](https://github.com/GraphWalker/graphwalker-project/wiki
 
 ## Exercises
 
-__IMPORTANT__: Use the latest version of GraphWalker, as preveious versions were not working on newer JDKs.
+__IMPORTANT__: Use the latest version of GraphWalker, as previous versions were not working on newer JDKs.
 
 ### Try out GraphWalker Studio
 
