@@ -15,8 +15,8 @@ GraphWalker in a nutshell: GraphWalker
 
  - Models are stored in _JSON_ format and can be created in GraphWalker Studio.
  - The model is a combination of a **Usage and System model** (according to the terminology used in the lecture). The SUT is modeled from a testing point of view:
-  - Edges represent the **input events** coming from the users or the environment of the SUT. Input events do not have parameters.
-  - Output actions of the SUT are not modeled, but the nodes of the model represent the **states**, where the SUT should move after the given input events.
+   - Edges represent the **input events** coming from the users or the environment of the SUT. Input events do not have parameters.
+   - Output actions of the SUT are not modeled, but the nodes of the model represent the **states**, where the SUT should move after the given input events.
  - The model can contain **variables** that can be initialized in nodes and manipulated in actions on edges. The variables are to be used in **guards** on edges.
  - GraphWalker can work with several models to create hierarchical models using the SHARED keyword in nodes.
  - Many GraphWalker examples use the `v_` prefix for nodes (vertex) and `e_` for edges, but it is not mandatory.
@@ -50,11 +50,11 @@ SEE: [Generators and stop conditions](https://github.com/GraphWalker/graphwalker
 
 An adaptation layer is required to concretize the abstract model elements and map them to the elements of the implementation.
 
-GraphWalker can use Java code for adaptation. From the adaptation code any test execution framework or tool can be called (e.g. simple Java code if the SUT is a Java library, [Selenium](http://www.seleniumhq.org/) if the SUT is a web application, [Sikuli](http://www.sikuli.org/) if the SUT is a desktop application, or [Appium](http://appium.io/) if the SUT is a mobile app).
+GraphWalker can use Java code for adaptation. From the adaptation code any test execution framework or tool can be called (e.g. simple Java code if the SUT is a Java library, [Selenium](http://www.seleniumhq.org/) if the SUT is a web application or [Appium](http://appium.io/) if the SUT is a mobile app).
 
 The structure of the adaptation code is the following:
  - GraphWalker generates an **interface** from the model, where for each node and edge there is a method without parameters.
- - Tests should **implement** this interface and call the SUT in the methods for edges, and verify the SUT's response or state using assert or verify calls in the methods for nodes.
+ - Tests should **implement** this interface and call the SUT in the methods for edges, and verify the SUT's response or state using `assert` or `verify` calls in the methods for nodes.
 
 ### Usage of GraphWalker
 
@@ -62,13 +62,13 @@ GraphWalker is quite flexible and can be used and configured in several ways.
 
 #### Command line interface (CLI)
 
-GraphWalker binary (graphwalker-cli-X.Y.Z.jar ) needs to be downloaded from the project's website, and called from the command line.
+GraphWalker binary (`graphwalker-cli-X.Y.Z.jar`) needs to be downloaded from the project's website, and called from the command line.
 
 The location of the model, the generator and stopping condition to use can be specified as parameters.
 
 #### Maven
 
-GraphWalker can be used directly in a Maven build just by adding GraphWalker as a dependency in the pom.xml. We will use this method in the current lab.
+GraphWalker can be used directly in a Maven build just by adding GraphWalker as a dependency in the `pom.xml`. We will use this method in the current lab.
 
 The models should be placed inside the `src/main/resources` or ``test/main/resources`` folder in a folder structure similar to the application's package hierarchy.
 
@@ -88,7 +88,7 @@ SEE: [GraphWalker Maven](https://github.com/GraphWalker/graphwalker-project/wiki
 
 ## Exercises
 
-__IMPORTANT__: Use Java 1.8, as some features are not working on newer JDKs yet.
+__IMPORTANT__: Use the latest version of GraphWalker, as preveious versions were not working on newer JDKs.
 
 ### Try out GraphWalker Studio
 
@@ -97,19 +97,19 @@ Check out the [home page of GraphWalker](https://graphwalker.github.io/), and wa
 - what is the basic usage process of the tool.
 
 Try out GraphWalker Studio:
- - Note: Studio was just recently released, and it still lacks some features.
- - Download the latest [GraphWalker studio](https://github.com/GraphWalker/graphwalker-project/releases/download/4.0.1/graphwalker-studio-4.0.1.jar).
+ - Download the latest GraphWalker studio.
  - Start it using the following command:
      ```
-     java -jar graphwalker-studio-4.0.1.jar
+     java -jar graphwalker-studio-4.3.0.jar
      ```
  - Open the following URL in your browser:
      ```
      http://localhost:9090/studio.html
      ```
  - Create a vertex, set it as start element. Create an other vertex, and connect them with and edge.
-  - __Remember__: `v` should be pressed while clicking for creating a vertex. `e` should be pressed while holding down the left button and dragging the cursor from one vertex to another for creating and edge. (Yes, really.)
-  - Some laptops disable the touchpad when a key is pressed. If you are using a laptop and creating a vertex or an edge does not work, try to use a mouse or check the configuration of your touchpad.
+   - __Remember__: `v` should be pressed while clicking for creating a vertex. `e` should be pressed while holding down the left button and dragging the cursor from one vertex to another for creating and edge. (Yes, really.)
+   - Some laptops disable the touchpad when a key is pressed. If you are using a laptopm and creating a vertex or an edge does not work, try to use a mouse or check the configuration of your touchpad.
+ - Simulate the model with the Play button.
  - Save the model. It will download it as `test.json` that can be later renamed.
 
 ### Windshield wiper exercise
