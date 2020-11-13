@@ -112,18 +112,18 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
       <plugin>
         <groupId>org.evosuite.plugins</groupId>
         <artifactId>evosuite-maven-plugin</artifactId>
-        <version>1.0.6</version>
+        <version>1.1.0</version>
       </plugin>
     </plugins>
   </build>
 ```
 
-* and set the compilation level to 1.8
+* and set the compilation level to Java 11
 ```
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-<maven.compiler.source>1.8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
   </properties>
 ```
  * EvoSuite works on Java bytecode, thus compile it first:
