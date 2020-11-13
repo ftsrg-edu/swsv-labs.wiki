@@ -26,7 +26,7 @@ We will try out two tools working on Java bytecode:
   java -cp $RANDOOP_JAR randoop.main.Main help
 ```
  
-### First exercise (error-revealing tests)
+### Exercise: error-revealing tests
 
  * Clone the Randoop [tutorial](https://github.com/randoop/tutorial-examples.git). The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
 
@@ -75,7 +75,7 @@ We will try out two tools working on Java bytecode:
 
  * See the fix in the source of the implementation and run again the test to validate the fixes.
 
-### Second exercise (regression tests)
+### Exercise: regression tests
 
  * See "3.3 Discovering a regression error" in the [original tutorial](https://rawgit.com/randoop/tutorial-examples/master/src/docs/text/randoop-tutorial.pdf) for using Randoop to detect regression errors.
 
