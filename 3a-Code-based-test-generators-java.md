@@ -83,10 +83,21 @@ We will try out two tools working on Java bytecode:
 
 **CHECK** Create a screenshot about the generated tests.
 
-If you have still time, play with changing the parameters of the test generaiton. More information can be found in the detailed manual of Randoop.
+### Exercise: changing the default parameters
 
+Explore the functionality of Randoop by changing the parameters of the test generation. More information can be found in the detailed [manual](https://randoop.github.io/randoop/manual/).
 
-## EvoSuite
+Some initial ideas:
+ - Change the limits (time, output). Is Randoop able to increase the coverage?
+ - Change the values used in tests (nulls, literals...).
+ - Change classification of tests (e.g. whether exceptions are considered errors).
+ - Try to specify expected code behavior with pre- and post-conditions.
+
+**CHECK** Create a screenshot the revised test generation commands.
+
+## EvoSuite (SKIP in 2020)
+
+The 1.1.0 version that supports JDK 9+ is not yet available on Maven Central and has some other bugs, therefore we do not use EvoSuite in 2020.
 
 **Read** the [short introduction](http://www.evosuite.org/evosuite/) about EvoSuite summarizing its main features.
 
@@ -187,19 +198,3 @@ EvoSuite can be used from the command line, from Maven, and it has a simple Inte
  * Run the tests again. Are the tests able to detect the fault?
 
 **CHECK**: Create a screenshot about the output of the tests.
-
-## JDK setup
-
-* Make sure that you have java 8 installed. First, get the current version of java:
-```
-java -version
-```
-
-* If your the current version is not "java 8" then install it by
-```
-sdk install java 8.0.232-zulu
-```
-and switch to this version by 
-```
-sdk use java 8.0.232-zulu
-```
