@@ -110,7 +110,7 @@ Right-click the _.ggen_ files one by one and select _Gamma Commands > Generate A
 
 Finish the _CrossroadComponent_ model in file _Crossroad.gcd_ in accordance with the descriptions and figure presented above. Content assist can be used while editing the model by pressing _Ctrl + Space_.
 
-By this time, none of the files in the `/model` folder should have any error markers.
+By this time, none of the files (apart from the Yakindu files) in the `/model` folder should have any error markers.
 
 **CHECK**: Create a screenshot of the finished _CrossroadComponent_ model.
 
@@ -131,7 +131,7 @@ After building the workspace, the last errors should vanish and the implementati
 To demonstrate the API of the generated code, there is a prepared test file in the `/test` folder.
 The file contains an embedded class (_CommandListener_) which implements a version of the _LightCommands_ interface. Expand the imports to see exactly what is implemented:
 
-    hu.bme.mit.gamma.interfaces.LightCommandsInterface.Listener.Provided
+    hu.bme.mit.gamma.tutorial.start.interfaces.LightCommandsInterface.Listener.Provided
 
 This Java interface is a listener for the output events of the _LightCommands_ interface in _provided_ mode. Other Java interfaces related to the _LightCommands_ interface are as follows.
 
