@@ -1,4 +1,4 @@
-The goal of this lab is to try out a tool for modeling composite architecture and verifying various properties on the architectural design.
+The goal of this lab is to try out a tool for modeling composite architectures and verifying various properties on the architectural design.
 
 # The Gamma Statechart Composition Framework
 
@@ -6,7 +6,7 @@ The goal of this lab is to try out a tool for modeling composite architecture an
 
 ## Installation
 
-There is a cloud VM in the KIFÜ-NIIF cloud (2020). If you are working on that machine, you can skip these steps.
+We have prepared a cloud VM in the [KIFÜ-NIIF cloud](https://cloud.bme.hu/) (SWSV-2020-LAB5). If you are working on that machine, you can skip these steps.
 
 Otherwise, install Gamma and its dependencies using the following instructions.
 
