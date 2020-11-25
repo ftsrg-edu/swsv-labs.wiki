@@ -6,23 +6,32 @@ The goal of this lab is to try out a tool for modeling composite architecture an
 
 ## Installation
 
-There is a cloud VM in the KIFÜ-NIIF cloud (2019). If you are working on that machine, you can skip these steps-
+There is a cloud VM in the KIFÜ-NIIF cloud (2020). If you are working on that machine, you can skip these steps.
 
 Otherwise, install Gamma and its dependencies using the following instructions.
 
-Gamma is tested to work with Eclipse Photon.
+You will need Java 11 to setup Gamma.
 
-- Download a new Eclipse IDE for [Java and DSL Developers package](https://www.eclipse.org/downloads/packages/release/2018-09/r/eclipse-ide-java-and-dsl-developers).
+Gamma has been implemented as a set of Eclipse plugins. To use the framework, you will need an Eclipse with the following plugins installed:
+* Eclipse Modeling Framework SDK 2.23.0.
+* Xtext Complete SDK 2.23.0. (It contains Xtend, no need for the additional download
+of Xtend.)
+* VIATRA SDK 2.4.1.
+* Yakindu Statechart Tools 3.5.13.
+
+We recommend to start-up from an Eclipse IDE for Java and DSL Developers as it contains EMF and Xtext so only VIATRA and Yakindu need to be downloaded.
+
+- Download a new Eclipse IDE for [Java and DSL Developers package](https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-java-and-dsl-developers).
 - Install the following two packages. The _Install_ window can be opened via the _Help > Install New Software..._ menu item. In the _Install_ window click _Add..._, and paste the necessary URL in the _Location_ text field. 
-  - Install VIATRA 2.1.0 from update site http://download.eclipse.org/viatra/updates/release/2.1.0
-    - Choose the whole _VIATRA Query and Transformation SDK_ package
- - Intall the Yakindu Statechart Tools 3.4.2. from update site: http://updates.yakindu.com/statecharts/releases/.
-   - From the Yakindu Standard Edition choose _Yakindu Statechart Tools_, _Yakindu Statechart Tools Base_ and _Yakindu Statechart Tools Java Code Generator_ subpackages in package _Yakindu Statechart Tools Standard Edition_.
-- Exit Eclipse and extract the [Gamma zip file](https://inf.mit.bme.hu/sites/default/files/gamma/2_1_3/gamma-tutorial-pack-2.1.3.zip) into the root folder of Eclipse (this will create the plugins directory in the dropins folder, containing the JAR file of the Gamma).
-- When starting Eclipse for the first time, you might need to start it with the `-clean_` flag.
-- Check if the plugin installed successfully in _Help > About Eclipse_ and by clicking _Installation Details_. On the _Plug-ins_ tab, sort the entries by _Plugin-in Id_ and look for entries starting with _hu.bme.mit.gamma_.
+ - Install VIATRA 2.4.1 from update site: http://download.eclipse.org/viatra/updates/release/2.4.1.
+    - Choose the whole _VIATRA Query and Transformation SDK_ package.
+ - Intall the Yakindu Statechart Tools 3.5.13. from update site: http://updates.yakindu.com/statecharts/releases/3.5.13. From the  _YAKINDU Statechart Tools Standard Edition_ package choose
+	- _YAKINDU Statechart Tools_,
+	- _YAKINDU Statechart Tools Base_,
+	- _YAKINDU Statechart Tools Java Code Generator_ and
+	- _YAKINDU License Integration For Standard Edition_ subpackages.
 
-_Tip: It is advised to turn on automatic refreshing for the workspace. The other option is to refresh it manually with F5 after every Gamma command._
+_Tip: It is advised to turn on automatic refreshing for the _runtime workspace_. The other option is to refresh it manually with F5 after every Gamma command._
 
 ![Workspace settings](images/verifying-architectural-design/workspace-settings.png "Workspace settings")
 
@@ -30,16 +39,18 @@ For formal verification, download and extract [UPPAAL](http://www.uppaal.org/). 
 
 ## Presenting the Models
 
-Download the [Gamma tutorial](http://inf.mit.bme.hu/sites/default/files/gamma/2_0_2/gamma-tutorial-2.0.2.zip), and extract its contents.
+if you are working on your personal computer, download the [Gamma tutorial](http://inf.mit.bme.hu/sites/default/files/gamma/2_4_0/gamma-tutorial-2.4.0.zip), extract its contents according to the README. If you are using the cloud, just launch the Eclipse on the desktop (denoted by the name Gamma).
 
-In this lab, we are going to design the controller of traffic lights in a crossroad. In each direction, the traffic lights are the standard 3-phase lights looping through the red-green-yellow-red sequence. As an extra, there is an interrupted mode that may be triggered by the police – in this state, the traffic lights will be blinking in yellow.
+In this lab, we are going to design the controller of traffic lights in a crossroads. In each direction, the traffic lights are the standard 3-phase lights looping through the red-green-yellow-red sequence. As an extra, there is an interrupted mode that may be triggered by the police – in this state, the traffic lights will be blinking in yellow.
 
 ![Crossroad states](images/verifying-architectural-design/crossroad-states.png "Crossroad states")
 
-- Import the skeleton of the crossroad model from `hu.bme.mit.gamma.tutorial.start.zip` as an existing project (browse the archive file then click _Finish_).
+- Import the skeleton of the crossroads model from `hu.bme.mit.gamma.tutorial.start.zip` as an existing project (browse the archive file then click _Finish_) if it has not been done before.
 - You will see a number of existing artifacts, including a JUnit test file in the `/test` folder and various models in subfolders of `/model`.
 
 At this point, the project should contain errors that have to be fixed in the lab.
+
+_Note: Yakindu now needs a license even for standard functionalities, such as model editing and code generation (this is shown by error markers on the Yakindu files). We set up the initial project in a way, so that you will not need to use any functionalities provided by Yakindu._
 
 ![Start project](images/verifying-architectural-design/start-project.png "Start project")
 
@@ -47,7 +58,7 @@ To reduce the complexity of the models, we divide the controller into submodules
 
 The models of the controllers should be easy to read. The _traffic light controllers_ start from the _Red_ state and will advance to the next state upon receiving a _toggle_ signal. In this example, we assume that timing comes from the _crossroad controller_ – in the form of such _toggle_ signals. The _crossroad controller_ will react to the passing of time, so that it can decide which traffic light(s) to toggle in the given step. This strategy separates the responsibility of handling the lights (through the _LightCommands_ interface) and coordinating the flow of traffic.
 
-As mentioned before, the police may interrupt the behavior of the crossroad at any time, switching all the lights to a blinking yellow state. This signal is sent through the _crossroad controller_, which will forward it to the _traffic light controllers_ (as the blinking yellow behavior is implemented there).
+As mentioned before, the police may interrupt the behavior of the crossroads at any time, switching all the lights to a blinking yellow state. This signal is sent through the _crossroad controller_, which will forward it to the _traffic light controllers_ (as the blinking yellow behavior is implemented there).
 
 There is also a monitor component (`/model/Monitor/Monitor.sct`) that can be used later.
 
@@ -75,9 +86,9 @@ To interpret the syntax, observe the following figure, which illustrates the sch
 
     `channel [<componentID>.<componentPortID>] -o)- [<componentID>.<componentPortID>]`
 
-_Note_: By default, channels are 1-to-1 connections and no port can connect through more than one channel. The only exception is ports that implement a broadcast interface, an interface which has only outgoing events, in provided mode. Such ports may be connected to multiple listeners, ports that implement the broadcast interface in required mode.
+_Note_: By default, channels are 1-to-1 connections and no port can connect through more than one channel. The only exception is ports that implement a broadcast interface, an interface that has only outgoing events, in provided mode. Such ports may be connected to multiple listeners, ports that implement the broadcast interface in required mode.
 
-_Note_: In this lab the synchronous-reactive semantics is utilized, which means that components are executed in cycles (just like the default behavior of Yakindu statecharts), all at the same time. In practice, the order of execution in each cycle is undefined, but this is not a problem, because communication over channels – the only legal way of communication in Gamma – is delayed by one cycle. This way, the causal relationship between the components is well-defined. It is also important to note that Gamma considers the pieces of information passed through channels as signals (or events). In contrast to messages, these signals are synchronous, not queued, not buffered, they have to be processed in the cycle they arrive. One of the consequences is the restriction on multiple source ports for a channel – there is no way in synchronous-reactive semantics to distinguish the source and the signals will overwrite themselves in an undefined order.
+_Note_: In this lab, the synchronous-reactive semantics is utilized, which means that components are executed in cycles (just like the default behavior of Yakindu statecharts), all at the same time. In practice, the order of execution in each cycle is undefined, but this is not a problem, because communication over channels – the only legal way of communication in Gamma – is delayed by one cycle. This way, the causal relationship between the components is well-defined. It is also important to note that Gamma considers the pieces of information passed through channels as signals (or events). In contrast to messages, these signals are synchronous, not queued, not buffered, they have to be processed in the cycle they arrive. One of the consequences is the restriction on multiple source ports for a channel – there is no way in synchronous-reactive semantics to distinguish the source and the signals will overwrite themselves in an undefined order.
 Additionally, Gamma supports cascade (also in the synchronous domain) and asynchronous-reactive (messages and message queues) composition as well.
 
 ## Compiling the Yakindu Statecharts
@@ -113,20 +124,20 @@ When Yakindu has finished code generation, let us generate the implementation of
 
 ![Menu: generate Java code](images/verifying-architectural-design/java-code-generation.png "Menu: generate Java code")
 
-After building the workspace, the last errors should vanish and the implementation of the crossroad should be in the `/src-gen` folder in various packages.
+After building the workspace, the last errors should vanish and the implementation of the crossroads should be in the `/src-gen` folder in various packages.
 
 ## Testing
 
 To demonstrate the API of the generated code, there is a prepared test file in the `/test` folder.
-The file contains an embedded class (_CommandListener_) which implements a version of the _LightCommands_ interface. Expand the imports to see exatly what is implemented:
+The file contains an embedded class (_CommandListener_) which implements a version of the _LightCommands_ interface. Expand the imports to see exactly what is implemented:
 
-    hu.bme.mit.gamma.impl.interfaces.LightCommandsInterface.Listener.Provided
+    hu.bme.mit.gamma.interfaces.LightCommandsInterface.Listener.Provided
 
 This Java interface is a listener for the output events of the _LightCommands_ interface in _provided_ mode. Other Java interfaces related to the _LightCommands_ interface are as follows.
 
 * _LightCommandsInterface.Listener.Required_: a listener for the output events of the interface in required mode.
-* _LightCommandsInterface.Provided_: contains method to raise input events of the interface in provided mode.
-* _LightCommandsInterface.Required_: contains method to raise input events of the interface in required mode.
+* _LightCommandsInterface.Provided_: contains methods to raise input events of the interface in provided mode.
+* _LightCommandsInterface.Required_: contains methods to raise input events of the interface in required mode.
 
 The _CommandListener_ will be used to cache the output events of the system and check them in assertions.
 The file also contains an initializer method (_init_), which demonstrates how to instantiate the composite component. Instantiation also initializes the component, but it can be reinitialized if we need to register listeners before starting it.
@@ -144,17 +155,17 @@ _Note: If the second test fails, try to re-run it a few times. As system timing 
 
 ## Model Checking
 
-It is time for a deeper analysis of the crossroad model. Gamma can use model checkers to analyze the behavior of composite systems. Currently, the timed model checker UPPAAL is supported as a verification backend.
+It is time for a deeper analysis of the crossroads model. Gamma can use model checkers to analyze the behavior of composite systems. Currently, the timed model checker UPPAAL is supported as a verification backend.
 
 We have to start by generating the formal model that will be the input of UPPAAL. To do this, right-click on `/model/Crossroad.gcd` and select _Gamma Commands > Generate Formal Composite Model_. This should create two more files, _Crossroad.xml_, which contains a model that can be opened with UPPAAL, and _Crossroad.q_, which contains a number of queries.
 
 For each state in each statechart component, Gamma generates a query that will check if that state is active in any reachable configuration of the system. The queries can be checked in UPPAAL, either as a form of "deep validation", or to obtain a set of test cases. This functionality is reachable via the _Generate Test Set_ button of the GUI.
 
-Model checking of requirements, on the other hand, is an automatic formal verification technique used to exhaustively analyze the possible behaviors of a system and see if a desired behavior is possible to achieve, or a bad behavior can never be executed. We will use this capability to check if the crossroad can get into a state where both directions get a green light.
+Model checking of requirements, on the other hand, is an automatic formal verification technique used to exhaustively analyze the possible behaviors of a system and see if a desired behavior is possible to achieve, or a bad behavior can never be executed. We will use this capability to check if the crossroads can get into a state where both directions get a green light.
 
 To specify the requirement, we need to use _temporal logics_. As temporal logic expressions are hard to read and even harder to write, Gamma provides a more intuitive way of formalizing requirements: fillable patterns.
 
-Right-click `/model/Crossroad.gcd` and select _Gamma Commands > Open Query Generator_ to open the requirement specification window. The top-left part of the window will let you select a template. There are five types of templates: _might eventually_, _must eventually_, _might always_, _must always_ and _leads to_. Upon selecting one, the textbox below will show the corresponding temporal logic operator and an English sentence describing the requirement. There is also an example requirement that would be typically formalized this way. The middle part contains one or two textboxes to formalize the condition mentioned in the patterns. The top-right part helps in assembling the condition formula: select something from the drop-down to insert it at the end of the textbox that last had focus. Note that the textboxes are editable, and the user has to take case of parentheses.
+Right-click `/model/Crossroad.gcd` and select _Gamma Commands > Open Query Generator_ to open the requirement specification window. The top-left part of the window will let you select a template. There are five types of templates: _might eventually_, _must eventually_, _might always_, _must always_ and _leads to_. Upon selecting one, the textbox below will show the corresponding temporal logic operator and an English sentence describing the requirement. There is also an example requirement that would be typically formalized this way. The middle part contains one or two textboxes to formalize the condition mentioned in the patterns. The top-right part helps in assembling the condition formula: select something from the drop-down to insert it at the end of the textbox that last had focus. Note that the textboxes are editable, and the user has to take care of parentheses.
 
 ![Query generator GUI](images/verifying-architectural-design/query-generator-gui.png "Query generator GUI")
 
@@ -172,7 +183,7 @@ As the synchronous-reactive semantics is cycle-based, the file describes the sta
 * In block **act**, there are input events that need to be fed to the system ports in order to trigger the behavior. It can be either an
   * event **raise**,
   * time **elapse** (in milliseconds) between the last and the current cycles, or
-  * the **schedul**ing of the component.
+  * the **scheduling** of the component.
 * In block **assert**, the state of the component is specified:
   * Lines starting with **raise** list the output events observed on one of the system ports.
   * In block **state** the active state configurations are specified in every component, including complex states.
@@ -181,7 +192,7 @@ _Note: In block state variable values can also be specified, but the UPPAAL back
 
 Based on this the problem is related to the _police interrupt_ signal and is detailed below.
 
-1.	The crossroad initializes and the _crossroad controller_ toggles the priority road to enter the _Green_ state.
+1.	The crossroads initializes and the _crossroad controller_ toggles the priority road to enter the _Green_ state.
 2.	A police interrupt arrives, gets relayed to the _traffic light controllers_ and switches every light to a blinking yellow state.
 3.	Two seconds after initializing, the _crossroad controller_ gets triggered. After sending out the toggle signals, it now thinks that the priority road has switched to the _Yellow_ state, but it is still blinking due to the previous police interrupt.
 4.	Another one second is elapsed. The _crossroad controller_ again sends out the toggle signals and now thinks that the priority road has red, while the secondary road got green light.
@@ -221,4 +232,4 @@ To practice the use of Gamma, we suggest the following exercises.
 7.	Generate the formal model of the composite system with the monitor.
 8.	Using the model checking functionality, check if the Monitor can every reach the _Error_ state during normal operation (assuming there is no hardware fault).
 9. _Advanced_: Extend the Monitor component with an additional interface. The Monitor should send an error signal when it enters the error state. Do not forget to recompile the interfaces and also the models building on the interface descriptions. Notice the Problems view during the refactoring.
-10.	_Advanced_: Create a new composite system (MonitoredCrossroad.gcd) consisting of a CrossroadComponent (defined during the tutorial, without the Monitor) and a Monitor component attached to one of the traffic light outputs and its error port published as a system port. Generate the implementation and the formal model, then check if the Monitor can reach the error state, and also if the crossroad controller can reach the SecondaryPrepares state.
+10.	_Advanced_: Create a new composite system (MonitoredCrossroad.gcd) consisting of a CrossroadComponent (defined during the tutorial, without the Monitor) and a Monitor component attached to one of the traffic light outputs and its error port published as a system port. Generate the implementation and the formal model, then check if the Monitor can reach the error state, and also if the crossroads controller can reach the SecondaryPrepares state.
