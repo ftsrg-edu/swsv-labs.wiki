@@ -16,31 +16,46 @@ We will try out two tools working on Java bytecode:
 
  * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now it is `randoop-all-4.2.4.jar`.
 
- * Set an environment variable pointing to the downloaded jar file. On Linux adjust the following command to point to the correct location:
-```
-  export RANDOOP_JAR=/home/.../randoop-all-4.2.4.jar
-```
+ * Set an environment variable pointing to the downloaded jar file.    
+   * On Linux adjust the following command to point to the correct location:
+   ```
+   export RANDOOP_JAR=/home/.../randoop-all-4.2.4.jar
+   ```
+   * On Windows, use the following syntax and adjust the file location:
+   ```
+   set RANDOOP_JAR=c:\tools\randoop-all-4.2.4.jar
+   ```
 
- * Run the following command to print the help message for generating tests in order to check that everything is working so far:
-```
-  java -cp $RANDOOP_JAR randoop.main.Main help
-```
+ * Run the following command to print the help message for generating tests in order to check that everything is working so far.
+   * Linux:
+   ```
+   java -cp $RANDOOP_JAR randoop.main.Main help
+   ```
+   * Windows:
+   ```
+   java -cp %RANDOOP_JAR% randoop.main.Main help
+   ```
+  * The rest of the text uses syntax for Linux, adjust it if you are using Windows.
+    * Use `cmd.exe` instead of a PowerShell shell, as PowerShall handles environment variables differently
+    * Environment variables can be referred as %RANDOOP_JAR%
+    * Pay attention that in Windows the `;` character is the separator in the class path.
+    * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main) or try to directly call `java.exe` from the `bin` folder of a JDK and not a JRE.
+    * There is no need to put `./` in the beginning of commands, as the current directory is in the path on Windows.
  
 ### Exercise: error-revealing tests
 
  * Clone the Randoop [tutorial](https://github.com/randoop/tutorial-examples.git). The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
 
  * Move to the first part of the tutorial.
-```
-  ./gradlew first
-```
+ ```
+ ./gradlew first
+ ```
  
  * Open the project in your favourite IDE, and examine `MyInteger` and the current tests in `MyIntegerTest`. The implementation is simple, but it seems to be fine.
  * Run the existing manually created tests:
-```
-
+ ```
   ./gradlew test
-```
+ ```
 
  * Generate tests for the MyInteger class. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not found it.
  * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/java/main/math`, and its fully qualified name is `math.MyInteger`. 
@@ -51,13 +66,6 @@ We will try out two tools working on Java bytecode:
    * The `--output-limit` parameter sets the limit for the number of generated tests.
 ```
   java -cp build/classes/java/main:$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
-```
-* **On Windows** you can use the following commands:
-   * Pay attention that in Windows the `;` character is the separator in the class path.
-   * If you encounter the error "Cannot find the Java compiler. Check that classpath includes tools.jar", see [this](https://randoop.github.io/randoop/manual/index.html#cannot-find-main) or try to directly call `java.exe` from the `bin` folder of a JDK and not a JRE.
-```
-  set RANDOOP_JAR="C:\code\randoop-all-4.2.4.jar"
-  java -cp build/classes/java/main;$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
 
  * Execute the generated tests (`./gradlew test`)
