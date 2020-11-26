@@ -81,7 +81,7 @@ We will try out two tools working on Java bytecode:
   ./gradlew second
 ```
 
- * See the fix in the source of the implementation and run again the test to validate the fixes.
+ * See the fix in the source of the implementation and run again the tests to validate the fixes.
 
 ### Exercise: regression tests
 
