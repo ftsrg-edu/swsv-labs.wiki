@@ -39,7 +39,7 @@ For formal verification, download and extract [UPPAAL](http://www.uppaal.org/). 
 
 ## Presenting the Models
 
-if you are working on your personal computer, download the [Gamma tutorial](http://inf.mit.bme.hu/sites/default/files/gamma/2_4_0/gamma-tutorial-2.4.0.zip), extract its contents according to the README. If you are using the cloud, just launch the Eclipse on the desktop (denoted by the name Gamma).
+if you are working on your personal computer, download the [Gamma tutorial](https://inf.mit.bme.hu/sites/default/files/gamma/2_4_0/gamma-tutorial-pack-2.4.0.zip), extract its contents according to the README. If you are using the cloud, just launch the Eclipse on the desktop (denoted by the name Gamma).
 
 In this lab, we are going to design the controller of traffic lights in a crossroads. In each direction, the traffic lights are the standard 3-phase lights looping through the red-green-yellow-red sequence. As an extra, there is an interrupted mode that may be triggered by the police – in this state, the traffic lights will be blinking in yellow.
 
