@@ -2,7 +2,7 @@
 
 Materials for the laboratory exercises:
 
-- **LAB0**: [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Travis, Sonar...).
+- **LAB0**: [[Familiarizing with the home assignment environment|0a-Home-assignment-infrastructure]] (GitHub, Maven, Sonar...).
 
 - **LAB1**: [[Advanced static analysis tools|1-Advanced-static-analysis-tools]]
 
