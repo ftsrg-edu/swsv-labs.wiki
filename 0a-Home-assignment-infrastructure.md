@@ -5,7 +5,7 @@
 The goal of this lab session is to get familiar with all the tools we will use for the home assignment projects. These include the following ones:
 
  - Git (for version control), GitHub (for collaboration and project management)
- - Java, Maven (for building), Travis (for continuous integration)
+ - Java, Maven (for building), GitHub Actions (for continuous integration)
  - SonarQube (for static analysis) or any other offline/online static analysis tools
    - The team can choose the tool they would use, but it is mandatory to use at least one.
    - We recommend to check out one or more of the followings: [[Errorprone|https://errorprone.info/index]] (integrated into local build), [[SonarLint|https://www.sonarlint.org/]] (integrated into the IDE), [[Codacy|https://www.codacy.com/]] (online, integrated into CI).
