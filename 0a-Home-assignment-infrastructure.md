@@ -16,7 +16,7 @@ The goal of this lab session is to get familiar with all the tools we will use f
 1. Once you got a notification that your team's repository have been created in the [[FTSRG-VIMIMA01|https://github.com/FTSRG-VIMIMA01]] GitHub organization, go there and look around.
 1. A couple of issues have been opened to guide you. To complete LAB0, finish all issues tagged with LAB0 in the team's repository.
 
-**CHECK**: for each team member, create a screenshot showing the updated team's repository after all issues have been finished and upload it in the lab branch of your team's repository. (This has to be done by all team members separately!)
+**CHECK**: for each team member, create a screenshot showing the updated team's repository after all issues have been finished and upload it to Moodle. (This has to be done by all team members separately!)
 
 Please take the time to practice these basic tools if you are not familiar with them, they would be essential for the subsequent phases of the home assignment.
 
