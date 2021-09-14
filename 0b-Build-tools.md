@@ -1,9 +1,9 @@
 **Prerequisites**
- * Java 1.8
- * Apache Maven 3.5.x
- * Eclipse Oxygen for Java Developers OR IntelliJ Community OR any other text editor / IDE
+ * Java 11+
+ * Apache Maven 3.5+
+ * Visual Studio Code OR IntelliJ Community OR any other text editor / IDE
 
-**NOTE**: If you are familiar with Maven or Travis, you can skip these exercises.
+**NOTE**: If you are familiar with Maven or Github , you can skip these exercises.
 
 # Build automation
 
@@ -110,7 +110,7 @@ See: [POM reference](https://maven.apache.org/pom.html)
 Maven can be invoked in several ways:
 
 - CLI: the `mvn` command is the command-line interface for Maven.
-- Eclipse: the M2Eclipse (or m2e for short) is a plugin for integrating Maven into the Eclipse IDE.
+- From an IDE (like Visual Studio Code or IntelliJ).
 
 #### Maven CLI
 
@@ -149,35 +149,6 @@ See: [Maven in 5 Minutes](https://maven.apache.org/guides/getting-started/maven-
 
 See: [Maven Getting Started Guide](https://maven.apache.org/guides/getting-started/index.html) for further details on how to add resources and configure plugins.
 
-#### Maven in Eclipse
-
-(If you are more familiar with the IntelliJ IDE, see the next section instead of this one.)
-
-1. Download/open an Eclipse IDE and install the [m2e](http://www.eclipse.org/m2e/) plugin if it is not already installed.
-1. Import the sample project generated with the CLI in the previous step: _File / Import... / Maven / Existing Maven Projects_ (**IMPORTANT**: always import it as a Maven project and not as a normal project!)
-1. You can invoke Maven builds from the _Run As_ menu (Figure 1)
-1. If you choose _3 Maven build_, then you can specify in the dialog window the goal to execute (e.g. compile or test). Otherwise, you can select one of the predefined goals from the list.
-1. Check the console output to see whether the build was successful.
-
-![Running Maven build inside Eclipse](images/maven/eclipse-maven-runas.png)
-
-Figure 1: Running Maven build inside Eclipse
-
-**CHECK: create a screenshot showing a successful Maven build inside Eclipse**
-
-##### Tips
-
-- _Problem_: The Maven compilation fails in Eclipse:
-
-  ```
-  [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project my-app: Compilation failure
-  [ERROR] No compiler is provided in this environment. Perhaps you are running on a JRE rather than a JDK?
-  ```
-
-  *Solution:* Modify the Eclipse settings so that it uses your JDK installation instead of JRE. See more [here]( http://stackoverflow.com/questions/19655184/no-compiler-is-provided-in-this-environment-perhaps-you-are-running-on-a-jre-ra).
-- If the `pom.xml` has errors on lines containing `<execution>` tags, press Ctrl+1 and click "Search for connectors" (or "Discover new m2e connectors" in other Eclipse versions). This will install "m2e connector for build-helper-maven-plugin".
-- If there is a problem try to go to the command line, clean then build the project to see whther the problem is with the pom.xml or if something was cached/not refreshed in Eclipse.
-
 #### Maven in IntelliJ
 
 1. Open IntelliJ and select _Import project_ from the start screen. Select the folder where the application's pom.xml is located.
@@ -195,6 +166,7 @@ If you update later the pom.xml (e.g. with new dependencies), do not forget to r
 
 See: [Maven in IntelliJ](https://www.jetbrains.com/help/idea/maven.html) for more details.
 
+
 # Continuous Integration
 
 Continuous Integration (CI) usually refers to integrating, building, and testing code frequently. It means a pipeline, that starts at the version control system and goes through on the building, testing and also deployment phases (sometimes called also continuous delivery or continuous deployment).
@@ -203,28 +175,26 @@ A continuous integration framework provides support to execute the required tool
 
 * **Hudson** and its fork **Jenkins** share the same code base and very similar set of features. Both are easy to extend, powerful and free. Their main advantage is in the number of plugins and community support. They are a self-hosted solution and use a web-based GUI to configure and execute the pipelines. Starting from version 2 they provide also support for declarative pipeline description by using a Jenkinsfile.
 * **Travis CI** is a hosted continuous integration service for the open source community and is very well integrated with GitHub. The main strength of Travis is its simplicity. Unlike Jenkins, which allows almost unlimited plugins, complicated flows, etc., Travis is based on a single file, `.travis.yml`, that resides in the root of your code and describes the build pipeline.
+* **GitHub Actions** is the built-in automation framework for GitHub that can be used for CI tasks. It uses a [YAML](https://yaml.org/) configuration file and offers many plugins and ready-to-use tasks.
 
-During the laboratory we'll use Travis to learn the basics of the CI frameworks.
+During the laboratory we'll use GitHub Actions to learn the basics of the CI frameworks.
 
-## Travis
+## GitHub Actions
 
-For most of the time, Travis knows what should be done without any need to explicitly define the flow. For example, if there is the `pom.xml` file, Travis will understand that it should be compiled, tested, etc. using Maven. It inspects your code and acts accordingly. One can switch from Ant to Maven to Gradle without making any changes to Travis or the configuration file.
+Keeping CI configuration (`.github/workflows/` directory) as integral part of the code brings advantages. Through that configuration, you tell it what to do and it does it.
 
-Travis has a strong dependency with Git. In cases when some other version controls system is used, Travis is not a good option. If, on the other hand, you are using Git, working with Travis is like forgetting that CI even exists. Whenever the code is pushed to the repo Travis will detect it and act depending on changes in the code (including `.travis.yml`). If there is a problem, you will be notified by email. Travis notifications can also be integrated to other services such as Slack.
+Read [Understanding GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions) to get to know the basics of Actions.
 
-Keeping CI configuration (`.travis.yml`) as integral part of the code brings advantages. Through that configuration, you tell it what to do and it does it.
-
-To use Travis CI four steps are needed:
+To use GitHub Actions the following steps are needed:
 
  1. Upload the sample project to a new public GitHub repository under your own account. (Or if you have a small public project, you can use that also.)
- 1. Register to [Travis CI](https://travis-ci.org) (for public projects) or [Travis CI](https://travis-ci.com) (for private projects).
- 1. Activate your GitHub Repositories in your Travis profile.
- 1. Add the `.travis.yml` file to your repository. Be sure to add it to the root of the repository.
- 1. See the [Getting started](https://docs.travis-ci.com/user/getting-started/) document for what to write in the file.
- 1. Trigger your first build with a new commit and `git push`.
+ 1. Click on the 'Actions' tab in the repository. 
+ 1. GitHub Actions will propose a few relevant workflows based on the content of the repository (e.g., if it finds a POM file, then it recommends 'Java with Maven').
+ 1. Check the yml (YAML) file. You can look up the syntax in the [referenced page](https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-maven).
+ 1. After you have finished, commit the file using the 'Start commit' button. This will trigger a new run for the workflow.
+ 1. Check the output of the executed workflow on the Actions tab (click on the name of the commit for the log files, search for the 'Build with Maven' step inside the build job). If you completed everything, then the project should compile.
 
-**CHECK: create a screenshot showing a successful Travis build**
+**CHECK: create a screenshot showing a successful GitHub Actions build**
 
-For more information see the following Travis tutorials:
-* [Travis CI for Complete Beginners](https://docs.travis-ci.com/user/for-beginners)
-* [Customizing the Build](https://docs.travis-ci.com/user/customizing-the-build) (until the *Breaking the Build* section)
+For more information see the following tutorials:
+* [About Continous Integration](https://docs.github.com/en/actions/guides/about-continuous-integration)
