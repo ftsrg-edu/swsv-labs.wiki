@@ -55,7 +55,7 @@ The error markers can be removed from the files by right-clicking on the project
 
 SonarQube is a quality management platform incorporating several functions. It runs different scanners performing code analysis, a database to store results and a web dashboard to view the results.
 
-See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/SONAR/Architecture+and+Integration)
+See: [SonarQube Architecture and Integration](https://docs.sonarqube.org/latest/architecture/architecture-integration/)
 
 ## Getting SonarQube
 
@@ -83,7 +83,7 @@ See: [SonarQube Architecture and Integration](http://docs.sonarqube.org/display/
 
 ## Running SonarQube from Maven
 
-SonarQube analysis can be easily integtrated into a Maven build.
+SonarQube analysis can be easily integrated into a Maven build.
 
 1. Open the _pom.xml_ of the json.simple project and understand it contents. Use the Maven documentation to identify a setting you are not familiar with.
 1. Build the project and run its tests
@@ -116,4 +116,4 @@ Click on the name of the project and inspect the results.
 
 The code analysis can be customized with additional parameters.
 
-See: [Analyzing with SonarQube Scanner for Maven](http://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner+for+Maven) and [Analysis Parameters](http://docs.sonarqube.org/display/SONAR/Analysis+Parameters).
+See: [Analyzing with SonarQube Scanner for Maven](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-maven/) and [Analysis Parameters](https://docs.sonarqube.org/latest/analysis/analysis-parameters/).
