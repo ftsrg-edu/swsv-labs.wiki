@@ -52,7 +52,10 @@ Infer supports various build systems, including Maven ([see full list](http://fb
 # CPAchecker
 
 * The commands for CPAchecker should be executed from its own directory (`/home/cloud/tools/cpa/` on the VM).
-* Run CPAchecker on the example program by `scripts/cpa.sh -config config/default.properties -spec config/specification/default.spc doc/examples/example.c`! This will run CPAchecker in the default configuration.
+* Run CPAchecker on the example program (this will run CPAchecker in the default configuration):
+
+  `./scripts/cpa.sh -default doc/examples/example.c` 
+
 * The result of verification appears on the console and additional files are generated in the `./output` folder. Examine the results, starting with the html file (`Report.html` or `Counterexample.html` depending on the result)!
   * The CFA (Control Flow Automata) tab contains the graphical representation of the program.
   * The ARG tab contains the abstract reachability graph, which represents the possible states of the program.
