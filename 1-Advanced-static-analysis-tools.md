@@ -19,6 +19,15 @@ If you are only analyzing a few files (without a project) Infer can be executed 
 
 Infer supports various build systems, including Maven ([see full list](http://fbinfer.com/docs/analyzing-apps-or-projects)).
 * Clone the Algorithms project located on [GitHub](https://github.com/pedrovgs/Algorithms)!
+* The configuration of the project is a bit outdated, add the following to the `pom.xml`:
+
+```
+<properties>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <maven.compiler.source>1.8</maven.compiler.source>
+</properties>
+```
+
 * Check if the project can be compiled with `mvn compile`!
 * Make sure that the project is clean (`mvn clean`) before running Infer!
 * Run Infer by `infer run -- mvn compile`! Note, that for the first run, it might take some minutes.
