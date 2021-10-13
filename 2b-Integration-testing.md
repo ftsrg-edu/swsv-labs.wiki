@@ -172,7 +172,7 @@ _Tests for the Weather API:_
  * `WeatherClientTest` shows an example to mock the `RestTemplate` class making the API request using plain Mockito.
  * The next level is when we are playing back a previously recorded response saved in a JSON file (`test/resources/weatherApiResponse.json`). (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
    * Open `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
-   * Note: the tests use their own `application.properties` file, where a test-specific API key is defined ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
+   * Note: the tests use their own hardcoded test-specific API key ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
    * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called through the application's REST API.
 
 **CHECK** run these tests and create a screenshot about the test results.
