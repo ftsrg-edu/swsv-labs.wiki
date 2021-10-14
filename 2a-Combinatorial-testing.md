@@ -1,4 +1,4 @@
-# Combinatorial testing
+# Combinatorial testing [Optional]
 
 We will try out combinatorial testing by creating a test input set satisfying n-wise coverage.
 
