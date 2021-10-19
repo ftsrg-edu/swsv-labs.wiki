@@ -150,14 +150,20 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   - Try to work in an iterative way: create first a model without the auto mode.
   - Did you find anything ambiguous or missing in the specification during model development?
 * Save the model in the same json file.
-* Change to the `wiper-test` folder and check the syntax of your model with the command `mvn graphwalker:validate-test-models`
+* Change to the `wiper-test` folder and check the syntax of your model with the command
+
+    `mvn graphwalker:validate-test-models`
+
 * Take a look at the `wiper-api` project. It consists of the following main parts:
   - Interface of the SUT: `WiperController`
   - Two enums used in the interface: `WiperMode`, `RainMode`
   - The SUT calls the wiper motor, which has the following interface: `WiperMotor`
 * Take a look at the `wiper-test` project. From now on work in this project.
   - A sample method in `WiperControllerTest` shows how the SUT can be instantiated (the implementation for the WiperMotor is not available, therefore some kind of test double needs to be used).
-* Generate an interface from the model with `mvn graphwalker:generate-test-sources`.
+* Generate an interface from the model with 
+
+  `mvn graphwalker:generate-test-sources`
+
   - It will create an interface in the `target` folder inside `generated-test-sources`.
   - Run the `mvn graphwalker:test` command. It will result in an error eventually ("No start context found"), but will compile the `WiperModel` interface that can be later used.
   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
@@ -176,7 +182,10 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   - As WiperMotor is not implemented yet, use Mockito to mock it.
 
 * Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
-* You can start generating tests with `mvn graphwalker:test`
+* You can start generating tests with
+
+  `mvn graphwalker:test`
+
 * Did you find any problems in the implementation?
 
 **CHECK**: create a screenshot of your final model.
