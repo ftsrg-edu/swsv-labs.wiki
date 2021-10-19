@@ -100,7 +100,7 @@ Try out GraphWalker Studio:
  - Download the latest GraphWalker studio.
  - Start it using the following command:
      ```
-     java -jar graphwalker-studio-4.3.0.jar
+     java -jar graphwalker-studio-4.3.1.jar
      ```
  - Open the following URL in your browser:
      ```
