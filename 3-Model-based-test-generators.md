@@ -93,7 +93,7 @@ __IMPORTANT__: Use the latest version of GraphWalker, as previous versions were 
 ### Try out GraphWalker Studio
 
 Check out the [home page of GraphWalker](https://graphwalker.github.io/), and watch the short animations and read the text to understand:
-- how models can be created in the Studio we app,
+- how models can be created in the Studio web app,
 - what is the basic usage process of the tool.
 
 Try out GraphWalker Studio:
@@ -108,7 +108,7 @@ Try out GraphWalker Studio:
      ```
  - Create a vertex, set it as start element. Create an other vertex, and connect them with and edge.
    - __Remember__: `v` should be pressed while clicking for creating a vertex. `e` should be pressed while holding down the left button and dragging the cursor from one vertex to another for creating and edge. (Yes, really.)
-   - Some laptops disable the touchpad when a key is pressed. If you are using a laptopm and creating a vertex or an edge does not work, try to use a mouse or check the configuration of your touchpad.
+   - Some laptops disable the touchpad when a key is pressed. If you are using a laptop, and creating a vertex or an edge does not work, try to use a mouse or check the configuration of your touchpad.
  - Simulate the model with the Play button.
  - Save the model. It will download it as `test.json` that can be later renamed.
 
