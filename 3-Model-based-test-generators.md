@@ -136,6 +136,8 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file   -Dfile=wiper-impl-1.0-SNAPSHOT.jar
   ```
 
+  (If you are using Windows, use a Command Prompt for these commands and not a PowerShell window as PowerShell will not interpret the parameters correctly.)
+
 * Change back to the `WindshieldWiper` folder and install the other projects in the local repository (in this way the test module will always find the api module).
 
   ```
