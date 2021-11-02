@@ -169,6 +169,7 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   - It will create an interface in the `target` folder inside `generated-test-sources`.
   - Run the `mvn graphwalker:test` command. It will result in an error eventually ("No start context found"), but will compile the `WiperModel` interface that can be later used.
   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
+  - Note: GraphWalker will not generate a method for the `start` vertex as this is more like an initial pseudo-state. Place your initialization code in the method generated for the edge going out from start.
 * The task is now to implement this interface in a test adaptation code.
   - Create a class called `WiperModelTest` under `src/test/java` in the proper package hierarchy.
   - Add the following annotation, extends and implements directives to the class:
