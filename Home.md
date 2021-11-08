@@ -12,7 +12,6 @@ Materials for the laboratory exercises:
 
 - **LAB3**: [[Model-based test generators|3-Model-based-test-generators]]
 
-- **LAB4**: 
-    - [[Code-based test generators (Java)|4a-Code-based-test-generators-java]]
+- **LAB4**: [[Code-based test generators (Java)|4a-Code-based-test-generators-java]]
 
 - **LAB5**: [[Verifying architectural and detailed designs|5-Verifying-architectural-and-detailed-designs]]
