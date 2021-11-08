@@ -14,6 +14,5 @@ Materials for the laboratory exercises:
 
 - **LAB4**: 
     - [[Code-based test generators (Java)|4a-Code-based-test-generators-java]]
-    - [[Code-based test generators (.NET) |old-Code-based-test-generators-dotnet]] [Optional]
 
 - **LAB5**: [[Verifying architectural and detailed designs|5-Verifying-architectural-and-detailed-designs]]
