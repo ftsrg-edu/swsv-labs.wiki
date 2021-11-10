@@ -14,16 +14,16 @@ We will try out two tools working on Java bytecode:
 
 ### Download and setup
 
- * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now it is `randoop-all-4.2.4.jar`.
+ * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now it is `randoop-all-4.2.6.jar`.
 
  * Set an environment variable pointing to the downloaded jar file.    
    * On Linux adjust the following command to point to the correct location:
    ```
-   export RANDOOP_JAR=/home/.../randoop-all-4.2.4.jar
+   export RANDOOP_JAR=/home/.../randoop-all-4.2.6.jar
    ```
    * On Windows, use the following syntax and adjust the file location:
    ```
-   set RANDOOP_JAR=c:\tools\randoop-all-4.2.4.jar
+   set RANDOOP_JAR=c:\tools\randoop-all-4.2.6.jar
    ```
 
  * Run the following command to print the help message for generating tests in order to check that everything is working so far.
