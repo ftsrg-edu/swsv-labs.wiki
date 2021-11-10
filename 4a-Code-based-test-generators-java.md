@@ -89,6 +89,8 @@ We will try out two tools working on Java bytecode:
 
  * Perform the steps in the tutorial to understand how generated regression tests can help to catch changes in the behavior of the code.
 
+ * On recent versions of Randoop, you might need to adjust test generation settings. See this issue for details: https://github.com/randoop/tutorial-examples/issues/2
+
 **CHECK** Create a screenshot about the generated tests.
 
 ### Exercise: changing the default parameters
