@@ -105,7 +105,7 @@ Some initial ideas:
  - Change classification of tests (e.g. whether exceptions are considered errors).
  - Try to specify expected code behavior with pre- and post-conditions.
 
-**CHECK** Create a screenshot the revised test generation commands.
+**CHECK** Create a screenshot of the revised test generation commands.
 
 ## EvoSuite (SKIP in 2021)
 
