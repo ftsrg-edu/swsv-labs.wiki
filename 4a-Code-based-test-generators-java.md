@@ -44,7 +44,9 @@ We will try out two tools working on Java bytecode:
  
 ### Exercise: error-revealing tests
 
- * Clone the Randoop [tutorial](https://github.com/randoop/tutorial-examples.git). The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
+ * Clone the Randoop [tutorial](https://github.com/randoop/tutorial-examples.git).
+   * Note: the documentation of the tutorial is a bit out of date, the syntax of some commands might have changed. Follow this guide, or check Randoop's manual about the actual syntax if you encounter an error.
+ * The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
 
  * Move to the first part of the tutorial.
  ```
