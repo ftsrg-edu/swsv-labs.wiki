@@ -87,7 +87,7 @@ We will try out two tools working on Java bytecode:
 
 ### Exercise: regression tests
 
- * See "3.3 Discovering a regression error" in the [original tutorial](https://rawgit.com/randoop/tutorial-examples/master/src/docs/text/randoop-tutorial.pdf) for using Randoop to detect regression errors.
+ * See "3.3 Discovering a regression error" in the [original tutorial](https://cdn.jsdelivr.net/gh/randoop/tutorial-examples@master/src/docs/text/randoop-tutorial.pdf) for using Randoop to detect regression errors.
 
  * Perform the steps in the tutorial to understand how generated regression tests can help to catch changes in the behavior of the code.
 
