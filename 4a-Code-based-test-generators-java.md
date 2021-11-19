@@ -10,7 +10,7 @@ We will try out two tools working on Java bytecode:
 
 ## Randoop
 
- * **Read** the [introduction](https://randoop.github.io/randoop/manual/index.html#Introduction) and [stages of test generaiton](https://randoop.github.io/randoop/manual/index.html#generation_stages) sections of Randoop's manual to get a quick overview about the tool.
+ * **Read** the [introduction](https://randoop.github.io/randoop/manual/index.html#Introduction) and [stages of test generation](https://randoop.github.io/randoop/manual/index.html#generation_stages) sections of Randoop's manual to get a quick overview about the tool.
 
 ### Download and setup
 
