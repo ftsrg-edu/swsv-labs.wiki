@@ -6,7 +6,7 @@ The goal of this lab is to try out a tool for modeling composite architectures a
 
 ## Installation
 
-We have prepared a cloud VM in the [KIFÜ-NIIF cloud](https://cloud.bme.hu/) (SWSV-2020-LAB5). If you are working on that machine, you can skip these steps.
+We have prepared a cloud VM in the [KIFÜ-NIIF cloud](https://cloud.bme.hu/) (SWSV-2021-LAB5). If you are working on that machine, you can skip these steps.
 
 Otherwise, install Gamma and its dependencies using the following instructions.
 
@@ -50,7 +50,7 @@ In this lab, we are going to design the controller of traffic lights in a crossr
 
 At this point, the project should contain errors that have to be fixed in the lab.
 
-_Note: Yakindu now needs a license even for standard functionalities, such as model editing and code generation (this is shown by error markers on the Yakindu files). We set up the initial project in a way, so that you will not need to use any functionalities provided by Yakindu._
+_Note: Yakindu now needs a license even for standard functionalities, such as model editing and code generation (this is shown by error markers on the Yakindu files). Moreover, the use of such license files on virtual machines (and thus, on cloud machines) is inhibited. Therefore, we set up the initial project in a way, so that you will not need to use any functionalities provided by Yakindu._
 
 ![Start project](images/verifying-architectural-design/start-project.png "Start project")
 
@@ -68,7 +68,7 @@ The interfaces used in the Yakindu statecharts of the controllers are defined se
 
 With the interfaces defined and components modeled, the last thing is to describe how the whole system is built. This is done in the textual syntax of Gamma. Open the composite system description in `/model/Crossroad.gcd` (the extension stands for Gamma Composite Definition). You should see the skeleton of a _synchronous composite component_, which you will have to fill in.
 
-To interpret the syntax, observe the following figure, which illustrates the schematic structure of the system. After importing the components, the file declares that we are specifying the _Crossroad_ system, which will consist of a _CrossroadComponent_ defined as follows.
+To interpret the syntax, observe the following figure, which illustrates the schematic structure of the system. After importing the components, the file declares that we are specifying the _Crossroad_ system, which will consist of a _Crossroad_ defined as follows.
 
 ![Crossroad component](images/verifying-architectural-design/crossroad-component.png "Crossroad component")
 
@@ -108,11 +108,11 @@ Right-click the _.ggen_ files one by one and select _Gamma Commands > Generate A
 
 ## Creating the Composite Model
 
-Finish the _CrossroadComponent_ model in file _Crossroad.gcd_ in accordance with the descriptions and figure presented above. Content assist can be used while editing the model by pressing _Ctrl + Space_.
+Finish the _Crossroad_ model in file _Crossroad.gcd_ in accordance with the descriptions and figure presented above. Content assist can be used while editing the model by pressing _Ctrl + Space_.
 
 By this time, none of the files (apart from the Yakindu files) in the `/model` folder should have any error markers.
 
-**CHECK**: Create a screenshot of the finished _CrossroadComponent_ model.
+**CHECK**: Create a screenshot of the finished _Crossroad_ model.
 
 ## Code Generation
 
@@ -188,8 +188,6 @@ As the synchronous-reactive semantics is cycle-based, the file describes the sta
   * Lines starting with **raise** list the output events observed on one of the system ports.
   * In block **state** the active state configurations are specified in every component, including complex states.
 
-_Note: In block state variable values can also be specified, but the UPPAAL back-annotator does not take variable values into consideration._
-
 Based on this the problem is related to the _police interrupt_ signal and is detailed below.
 
 1.	The crossroads initializes and the _crossroad controller_ toggles the priority road to enter the _Green_ state.
@@ -232,4 +230,4 @@ To practice the use of Gamma, we suggest the following exercises.
 7.	Generate the formal model of the composite system with the monitor.
 8.	Using the model checking functionality, check if the Monitor can every reach the _Error_ state during normal operation (assuming there is no hardware fault).
 9. _Advanced_: Extend the Monitor component with an additional interface. The Monitor should send an error signal when it enters the error state. Do not forget to recompile the interfaces and also the models building on the interface descriptions. Notice the Problems view during the refactoring.
-10.	_Advanced_: Create a new composite system (MonitoredCrossroad.gcd) consisting of a CrossroadComponent (defined during the tutorial, without the Monitor) and a Monitor component attached to one of the traffic light outputs and its error port published as a system port. Generate the implementation and the formal model, then check if the Monitor can reach the error state, and also if the crossroads controller can reach the SecondaryPrepares state.
+10.	_Advanced_: Create a new composite system (MonitoredCrossroad.gcd) consisting of a Crossroad (defined during the tutorial, without the Monitor) and a Monitor component attached to one of the traffic light outputs and its error port published as a system port. Generate the implementation and the formal model, then check if the Monitor can reach the error state, and also if the crossroads controller can reach the SecondaryPrepares state.
