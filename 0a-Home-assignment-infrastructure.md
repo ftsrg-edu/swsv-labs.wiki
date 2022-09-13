@@ -24,7 +24,7 @@ Please take the time to practice these basic tools if you are not familiar with 
 
 If you are not familiar with these tools, check out these detailed exercises. If you know how to use these tools, then these exercises are optional and you can proceed to the mandatory exercises.
 
- - [[Build tools (Maven, Travis)|0b-Build-tools]],
+ - [[Build tools (Maven, GitHub Actions)|0b-Build-tools]],
  - [[Source code analysis tools (SonarQube)|0c-Source-code-analysis-tools]],
  - [[Code review (GitHub pull requests)|0d-Code-review-in-GitHub]],
  - [[Development testing (JUnit, Mockito)|0e-Development-testing]].
