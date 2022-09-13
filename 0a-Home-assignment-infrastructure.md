@@ -6,14 +6,14 @@ The goal of this lab session is to get familiar with all the tools we will use f
 
  - Git (for version control), GitHub (for collaboration and project management)
  - Java, Maven (for building), GitHub Actions (for continuous integration)
- - SonarQube (for static analysis) or any other offline/online static analysis tools
+ - SonarLint/SonarCloud (for static analysis) or any other offline/online static analysis tools
    - The team can choose the tool they would use, but it is mandatory to use at least one.
-   - We recommend to check out one or more of the followings: [[Errorprone|https://errorprone.info/index]] (integrated into local build), [[SonarLint|https://www.sonarlint.org/]] (integrated into the IDE), [[Codacy|https://www.codacy.com/]] (online, integrated into CI).
+   - We recommend to check out one or more of the followings: [[SonarLint|https://www.sonarlint.org/]] (integrated into the IDE), [[SonarCloud|https://sonarcloud.io/]] (online, integrated into CI), [[Errorprone|https://errorprone.info/index]] (integrated into local build).
 
 ## Mandatory Exercises
 
 1. If you have not done yet, read the Home assignment page on the course Moodle site to understand the environment.
-1. Once you got a notification that your team's repository have been created in the [[FTSRG-VIMIMA01|https://github.com/FTSRG-VIMIMA01]] GitHub organization, go there and look around.
+1. Once you got a notification that your team's repository have been created in the [[FTSRG-VIMIMA01|https://github.com/ftsrg-vimima01]] GitHub organization, go there and look around.
 1. A couple of issues have been opened to guide you. To complete LAB0, finish all issues tagged with LAB0 in the team's repository.
 
 **CHECK**: Each team member shall create 1 screenshot about the team's repository Issue tab showing the closed issues. The screenshot shall be uploaded individually to Moodle. (This has to be done by all team members separately!)
