@@ -30,7 +30,7 @@ Infer supports various build systems, including Maven ([see full list](http://fb
 
 * Check if the project can be compiled with `mvn compile`!
 * Make sure that the project is clean (`mvn clean`) before running Infer!
-* Run Infer by `infer run - mvn compile`! Note, that for the first run, it might take some minutes.
+* Run Infer by `infer run -- mvn compile`! Note, that for the first run, it might take some minutes.
 * Examine the results!
   * Classify the bugs found! Are there any false alarms? If yes, was it trivial to detect that it is a false alarm?
   * Are there any potential bugs?
