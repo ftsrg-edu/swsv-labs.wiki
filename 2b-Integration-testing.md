@@ -5,7 +5,7 @@
 
 We will use OpenWeatherMap, an external weather API during the lab, for which you need a personal access token.
 
-Sign up here: https://openweathermap.org/guide (the confirmation and activation of the registration can take 10-15 minutes, thus start with this step).
+Sign up here: https://openweathermap.org/guide (the confirmation and activation of the registration can take 20 minutes, thus start with this step).
 
 ### 1.2 Installing the necessary environment
 
@@ -126,7 +126,11 @@ Take some time to get to know the application:
 
 1. Try out the REST services.
    * Open the following URL in a browser: http://localhost:8080/hello
-   * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database. Open the pgAdmin GUI, and connect to the database (see info for connection in the beginning). Locate the person table in the `public` schema of the `postgres` database. Add a person with first name "John" and last name "Doe" to the table (View Data / View All Rows).
+   * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database.
+      * Connect to the database (see connection info above) using:
+         * `psql -h «HOST» -p «PORT» -U «USER» -d «DATABASE»` command, or
+         * your IDE (in VS Code install necessary extensions, e.g. [SQLTools](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools) and its [driver](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-pg)).
+      * Add a person with first name "John" and last name "Doe" to the table.
    * Query the person just added: http://localhost:8080/hello/Doe
    * Try to query the weather: http://localhost:8080/weather
 
