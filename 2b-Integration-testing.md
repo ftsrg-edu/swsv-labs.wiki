@@ -128,7 +128,7 @@ Take some time to get to know the application:
    * Open the following URL in a browser: http://localhost:8080/hello
    * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database.
       * Connect to the database (see connection info above) using:
-         * `psql -h «HOST» -p «PORT» -U «USER» -d «DATABASE»` command, or
+         * `psql -h HOST -p PORT -U USER -d DATABASE` command, or
          * your IDE (in VS Code install necessary extensions, e.g. [SQLTools](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools) and its [driver](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-pg)).
       * Add a person with first name "John" and last name "Doe" to the table.
    * Query the person just added: http://localhost:8080/hello/Doe
