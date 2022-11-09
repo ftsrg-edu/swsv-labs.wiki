@@ -107,7 +107,7 @@ Some initial ideas:
 
 **CHECK** Create a screenshot of the revised test generation commands.
 
-## EvoSuite (SKIP in 2021)
+## EvoSuite (SKIP in 2022)
 
 The 1.1.0 version that supports JDK 9+ is not yet available on Maven Central and has some other bugs, therefore we do not use EvoSuite in 2020.
 
