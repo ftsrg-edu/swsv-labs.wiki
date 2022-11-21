@@ -6,7 +6,7 @@ The goal of this lab is to try out a tool for modeling composite architectures a
 
 ## Installation
 
-We have prepared a cloud VM in the [KIFÜ-NIIF cloud](https://cloud.bme.hu/) (SWSV-2021-LAB5). If you are working on that machine, you can skip these steps.
+We have prepared a cloud VM in the [KIFÜ-NIIF cloud](https://cloud.bme.hu/) (SWSV-2022-LAB5). If you are working on that machine, you can skip these steps.
 
 Otherwise, install Gamma and its dependencies using the following instructions.
 
@@ -50,7 +50,7 @@ In this lab, we are going to design the controller of traffic lights in a crossr
 
 At this point, the project should contain errors that have to be fixed in the lab.
 
-_Note: Yakindu now needs a license even for standard functionalities, such as model editing and code generation (this is shown by error markers on the Yakindu files). Moreover, the use of such license files on virtual machines (and thus, on cloud machines) is inhibited. Therefore, we set up the initial project in a way, so that you will not need to use any functionalities provided by Yakindu._
+_Note: Yakindu now needs a license even for standard functionalities, such as model editing and code generation (this is shown by error markers on the Yakindu files). Moreover, the use of such license files on virtual machines (and thus, on cloud machines) is inhibited. Therefore, we set up the initial project in such a way that you will not need to use any functionalities provided by Yakindu._
 
 ![Start project](images/verifying-architectural-design/start-project.png "Start project")
 
@@ -105,6 +105,8 @@ Open `/model/Controller/Controller.ggen` to see what a Gamma generator model doe
 With the specified information, Gamma can now compile the Yakindu statecharts.
 
 Right-click the _.ggen_ files one by one and select _Gamma Commands > Generate Artefacts_. This should create a new file for every statechart with the _.gcd_ extension. This is the textual representation of statecharts used internally by Gamma.
+
+_Hint: If the ggen (or any other Xtext) file contains errors even though the references (e.g., imported statechart URI) seem valid, then type any key (e.g., space) in the editor, delete it and save the file. The Xtext parser will parse the entire file again, resolve the references and the errors will hopefully disappear._ 
 
 ## Creating the Composite Model
 
